@@ -4,7 +4,7 @@
 
 A fire drill for the cloud: it attacks an Azure lab with real techniques, checks whether the alert fires, and blocks changes that break a detection.
 
-> **Status:** phase 1 in progress. Rules are tested against **synthetic** logs; the first run against Azure is still pending.
+> **Status:** first detection proven with a real attack on 29 December 2026. The log took 4.1 minutes to arrive and the alert fired after 10. Running it from GitHub is still pending.
 
 ## The problem
 

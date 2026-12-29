@@ -1,27 +1,27 @@
 {
-  "origen": "SINTETICO: escrito a mano con el esquema de AzureActivity y el ejemplo de Stratus. Sustituir por una captura real (simulacro capturar).",
+  "origen": "captura real anonimizada",
   "eventos": [
     {
-      "TimeGenerated": "2026-12-29T10:01:00Z",
-      "OperationName": "Delete management locks",
+      "TimeGenerated": "2026-12-29T20:51:50.3963743Z",
+      "OperationName": "",
       "OperationNameValue": "MICROSOFT.AUTHORIZATION/LOCKS/DELETE",
       "ActivityStatusValue": "Start",
-      "ResourceGroup": "stratus-red-team-lock-storage-abcd",
-      "CorrelationId": "00000000-0000-0000-0000-000000000010",
+      "ResourceGroup": "STRATUS-RED-TEAM-LOCK-STORAGE-8A173496",
+      "CorrelationId": "00000000-0000-0000-0000-000000000001",
       "Caller": "persona@ejemplo.com",
       "CallerIpAddress": "192.0.2.1",
-      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/stratus-red-team-lock-storage-abcd/providers/microsoft.authorization/locks/stratus-storage-lock-abcd"
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/stratus-red-team-lock-storage-8a173496/providers/microsoft.authorization/locks/stratus-storage-lock-8a173496"
     },
     {
-      "TimeGenerated": "2026-12-29T10:02:00Z",
-      "OperationName": "Delete management locks",
+      "TimeGenerated": "2026-12-29T20:51:50.4431762Z",
+      "OperationName": "",
       "OperationNameValue": "MICROSOFT.AUTHORIZATION/LOCKS/DELETE",
       "ActivityStatusValue": "Success",
-      "ResourceGroup": "stratus-red-team-lock-storage-abcd",
-      "CorrelationId": "00000000-0000-0000-0000-000000000010",
+      "ResourceGroup": "STRATUS-RED-TEAM-LOCK-STORAGE-8A173496",
+      "CorrelationId": "00000000-0000-0000-0000-000000000001",
       "Caller": "persona@ejemplo.com",
       "CallerIpAddress": "192.0.2.1",
-      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/stratus-red-team-lock-storage-abcd/providers/microsoft.authorization/locks/stratus-storage-lock-abcd"
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/stratus-red-team-lock-storage-8a173496/providers/microsoft.authorization/locks/stratus-storage-lock-8a173496"
     }
   ]
 }

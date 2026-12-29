@@ -65,13 +65,13 @@ La primera se escapa de la regla actual. Queda documentada como fallo conocido h
 ### Fase 1: un ataque de principio a fin
 
 - [x] Estructura del repositorio
-- [x] Terraform de la base (validado, sin aplicar)
+- [x] Terraform de la base, aplicado
 - [x] Regla Sigma y conversión a KQL
 - [x] Evaluador con pruebas
 - [x] Flujos de GitHub (revisados, sin ejecutar)
-- [ ] Cuenta de Azure y base aplicada
-- [ ] Primer ataque real y su rastro
-- [ ] Sustituir los registros sintéticos por reales
+- [x] Cuenta de Azure
+- [x] Primer ataque real: detectado a los 10 minutos
+- [x] Registros reales en las pruebas
 - [ ] Un botón lo hace todo
 
 ### Fase 2: diez ataques y bloqueo automático
@@ -82,13 +82,13 @@ La puerta ya funciona con un ataque. Falta añadir los otros nueve y proteger `m
 
 Sin empezar.
 
-## Por confirmar en Azure
+## Lo que enseñó el primer ataque real
 
-Estas suposiciones solo se comprueban con el primer ataque real:
-
-- El borrado llega con estado `Success` o `Succeeded`.
-- La alerta guarda el `CorrelationId` en `ExtendedProperties`.
-- La espera de 45 minutos es suficiente.
+- El borrado deja dos eventos, `Start` y `Success`, con el mismo `CorrelationId`.
+- `OperationName` llega vacío: una regla que usara esa columna no saltaría nunca.
+- La limpieza de Stratus disparó una segunda alerta idéntica, 3 segundos después de la buena. Sin comparar el `CorrelationId`, no se podrían distinguir.
+- El registro tardó 4,1 minutos y la alerta 10. El límite de 45 minutos deja margen de sobra.
+- Una suscripción nueva no puede crear recursos en cualquier región: West Europe la rechazó. Spain Central la acepta, pero no aparece entre las regiones de Sentinel.
 
 ## Fuentes
 

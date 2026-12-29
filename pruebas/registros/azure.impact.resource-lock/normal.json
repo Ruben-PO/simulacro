@@ -1,60 +1,181 @@
 {
-  "origen": "SINTETICO: escrito a mano con el esquema de AzureActivity y el ejemplo de Stratus. Sustituir por una captura real (simulacro capturar).",
+  "origen": "Captura real anonimizada (montaje del laboratorio y limpieza), salvo el último evento, un borrado fallido, que es sintético.",
   "eventos": [
     {
-      "TimeGenerated": "2026-12-29T10:05:00Z",
-      "OperationName": "Add management locks",
-      "OperationNameValue": "MICROSOFT.AUTHORIZATION/LOCKS/WRITE",
+      "TimeGenerated": "2026-12-29T20:34:42.405377Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.RESOURCES/SUBSCRIPTIONS/RESOURCEGROUPS/DELETE",
       "ActivityStatusValue": "Success",
-      "ResourceGroup": "rg-aplicacion",
-      "CorrelationId": "00000000-0000-0000-0000-000000000020",
+      "ResourceGroup": "RG-SIMULACRO",
+      "CorrelationId": "00000000-0000-0000-0000-000000000001",
       "Caller": "persona@ejemplo.com",
       "CallerIpAddress": "192.0.2.1",
-      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/rg-aplicacion/providers/microsoft.authorization/locks/proteger"
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/rg-simulacro"
+    },
+    {
+      "TimeGenerated": "2026-12-29T20:35:47.0278011Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.MANAGEDIDENTITY/USERASSIGNEDIDENTITIES/FEDERATEDIDENTITYCREDENTIALS/WRITE",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "RG-SIMULACRO",
+      "CorrelationId": "00000000-0000-0000-0000-000000000001",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/rg-simulacro/providers/microsoft.managedidentity/userassignedidentities/id-simulacro-atacante/federatedidentitycredentials/github-atacante"
+    },
+    {
+      "TimeGenerated": "2026-12-29T20:36:02.6876213Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.OPERATIONALINSIGHTS/WORKSPACES/WRITE",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "RG-SIMULACRO",
+      "CorrelationId": "00000000-0000-0000-0000-000000000001",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/rg-simulacro/providers/microsoft.operationalinsights/workspaces/log-simulacro"
+    },
+    {
+      "TimeGenerated": "2026-12-29T20:36:10.7720814Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.AUTHORIZATION/ROLEASSIGNMENTS/WRITE",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "RG-SIMULACRO",
+      "CorrelationId": "00000000-0000-0000-0000-000000000001",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/rg-simulacro/providers/microsoft.operationsmanagement/solutions/securityinsights(log-simulacro)/providers/microsoft.authorization/roleassignments/00000000-0000-0000-0000-000000000003"
+    },
+    {
+      "TimeGenerated": "2026-12-29T20:36:12.9174449Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.SECURITYINSIGHTS/ONBOARDINGSTATES/WRITE",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "RG-SIMULACRO",
+      "CorrelationId": "00000000-0000-0000-0000-000000000001",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/rg-simulacro/providers/microsoft.operationalinsights/workspaces/log-simulacro/providers/microsoft.securityinsights/onboardingstates/default"
+    },
+    {
+      "TimeGenerated": "2026-12-29T20:36:25.7175834Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.OPERATIONALINSIGHTS/WORKSPACES/SHAREDKEYS/ACTION",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "RG-SIMULACRO",
+      "CorrelationId": "00000000-0000-0000-0000-000000000004",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/rg-simulacro/providers/microsoft.operationalinsights/workspaces/log-simulacro"
+    },
+    {
+      "TimeGenerated": "2026-12-29T20:41:39.8168486Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.SECURITYINSIGHTS/ALERTRULES/WRITE",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "RG-SIMULACRO",
+      "CorrelationId": "00000000-0000-0000-0000-000000000005",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/rg-simulacro/providers/microsoft.operationalinsights/workspaces/log-simulacro/providers/microsoft.securityinsights/alertrules/00000000-0000-0000-0000-000000000006"
+    },
+    {
+      "TimeGenerated": "2026-12-29T20:45:21.4937227Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.MANAGEDIDENTITY/USERASSIGNEDIDENTITIES/WRITE",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "RG-SIMULACRO",
+      "CorrelationId": "00000000-0000-0000-0000-000000000001",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/rg-simulacro/providers/microsoft.managedidentity/userassignedidentities/id-simulacro-evaluador"
+    },
+    {
+      "TimeGenerated": "2026-12-29T20:46:05.0598134Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.OPERATIONSMANAGEMENT/SOLUTIONS/WRITE",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "RG-SIMULACRO",
+      "CorrelationId": "00000000-0000-0000-0000-000000000001",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/rg-simulacro/providers/microsoft.operationsmanagement/solutions/securityinsights(log-simulacro)"
+    },
+    {
+      "TimeGenerated": "2026-12-29T20:48:48.1453504Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.STORAGE/STORAGEACCOUNTS/WRITE",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "STRATUS-RED-TEAM-LOCK-STORAGE-8A173496",
+      "CorrelationId": "00000000-0000-0000-0000-000000000007",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/stratus-red-team-lock-storage-8a173496/providers/microsoft.storage/storageaccounts/stratusredteam8a173496"
+    },
+    {
+      "TimeGenerated": "2026-12-29T20:49:46.9804799Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.STORAGE/STORAGEACCOUNTS/LISTKEYS/ACTION",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "STRATUS-RED-TEAM-LOCK-STORAGE-8A173496",
+      "CorrelationId": "00000000-0000-0000-0000-000000000007",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/stratus-red-team-lock-storage-8a173496/providers/microsoft.storage/storageaccounts/stratusredteam8a173496"
+    },
+    {
+      "TimeGenerated": "2026-12-29T20:52:52.7765979Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.AUTHORIZATION/LOCKS/WRITE",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "STRATUS-RED-TEAM-LOCK-STORAGE-8A173496",
+      "CorrelationId": "00000000-0000-0000-0000-000000000008",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/stratus-red-team-lock-storage-8a173496/providers/microsoft.authorization/locks/stratus-storage-lock-8a173496"
+    },
+    {
+      "TimeGenerated": "2026-12-29T20:54:33.5938515Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.AUTHORIZATION/POLICYASSIGNMENTS/WRITE",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "",
+      "CorrelationId": "00000000-0000-0000-0000-000000000009",
+      "Caller": "00000000-0000-0000-0000-000000000010",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/providers/microsoft.authorization/policyassignments/securitycenterbuiltin"
+    },
+    {
+      "TimeGenerated": "2026-12-29T20:54:45.5192474Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.GUESTCONFIGURATION/REGISTER/ACTION",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "",
+      "CorrelationId": "00000000-0000-0000-0000-000000000011",
+      "Caller": "00000000-0000-0000-0000-000000000010",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": ""
+    },
+    {
+      "TimeGenerated": "2026-12-29T20:55:25.6834163Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.STORAGE/STORAGEACCOUNTS/DELETE",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "STRATUS-RED-TEAM-LOCK-STORAGE-8A173496",
+      "CorrelationId": "00000000-0000-0000-0000-000000000012",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/stratus-red-team-lock-storage-8a173496/providers/microsoft.storage/storageaccounts/stratusredteam8a173496"
     },
     {
       "TimeGenerated": "2026-12-29T10:06:00Z",
-      "OperationName": "Delete management locks",
+      "OperationName": "",
       "OperationNameValue": "MICROSOFT.AUTHORIZATION/LOCKS/DELETE",
       "ActivityStatusValue": "Failure",
-      "ResourceGroup": "rg-aplicacion",
-      "CorrelationId": "00000000-0000-0000-0000-000000000021",
+      "ResourceGroup": "RG-APLICACION",
+      "CorrelationId": "00000000-0000-0000-0000-0000000000ff",
       "Caller": "persona@ejemplo.com",
       "CallerIpAddress": "192.0.2.1",
-      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/rg-aplicacion/providers/microsoft.authorization/locks/proteger"
-    },
-    {
-      "TimeGenerated": "2026-12-29T10:07:00Z",
-      "OperationName": "Create/Update Storage Account",
-      "OperationNameValue": "MICROSOFT.STORAGE/STORAGEACCOUNTS/WRITE",
-      "ActivityStatusValue": "Success",
-      "ResourceGroup": "rg-aplicacion",
-      "CorrelationId": "00000000-0000-0000-0000-000000000022",
-      "Caller": "persona@ejemplo.com",
-      "CallerIpAddress": "192.0.2.1",
-      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/rg-aplicacion/providers/microsoft.storage/storageaccounts/datos"
-    },
-    {
-      "TimeGenerated": "2026-12-29T10:08:00Z",
-      "OperationName": "Delete Storage Account",
-      "OperationNameValue": "MICROSOFT.STORAGE/STORAGEACCOUNTS/DELETE",
-      "ActivityStatusValue": "Success",
-      "ResourceGroup": "rg-aplicacion",
-      "CorrelationId": "00000000-0000-0000-0000-000000000023",
-      "Caller": "persona@ejemplo.com",
-      "CallerIpAddress": "192.0.2.1",
-      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/rg-aplicacion/providers/microsoft.storage/storageaccounts/datos"
-    },
-    {
-      "TimeGenerated": "2026-12-29T10:09:00Z",
-      "OperationName": "Delete role assignment",
-      "OperationNameValue": "MICROSOFT.AUTHORIZATION/ROLEASSIGNMENTS/DELETE",
-      "ActivityStatusValue": "Success",
-      "ResourceGroup": "rg-aplicacion",
-      "CorrelationId": "00000000-0000-0000-0000-000000000024",
-      "Caller": "persona@ejemplo.com",
-      "CallerIpAddress": "192.0.2.1",
-      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/rg-aplicacion/providers/microsoft.authorization/roleassignments/x"
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-0000000000fe/resourcegroups/rg-aplicacion/providers/microsoft.authorization/locks/proteger"
     }
   ]
 }

@@ -14,8 +14,12 @@ uv sync
 
 Crea una cuenta **personal** nueva en <https://azure.microsoft.com/free>. Pide tarjeta. No uses la del trabajo ni la de clase.
 
+Azure exige verificación en dos pasos para crear o borrar recursos. Actívala en la cuenta y entra pidiéndola de forma explícita:
+
 ```bash
-az login
+az logout
+az login --tenant TU-DOMINIO.onmicrosoft.com --scope "https://management.core.windows.net//.default" \
+  --claims-challenge "$(printf '{"access_token":{"acrs":{"essential":true,"values":["p1"]}}}' | base64 -w0)"
 az account show --query "{nombre:name, id:id, usuario:user.name}"   # ¿es la del laboratorio?
 ```
 
@@ -32,6 +36,11 @@ Con GitHub Free, los *environments* y la protección de `main` del paso 5 solo f
 ## 4. Base del laboratorio
 
 ```bash
+# En una suscripción nueva estos servicios vienen apagados. Tardan unos minutos.
+for s in OperationalInsights SecurityInsights OperationsManagement ManagedIdentity Insights Storage; do
+  az provider register --namespace Microsoft.$s
+done
+
 cd infra
 cp laboratorio.tfvars.ejemplo terraform.tfvars   # y rellénalo
 mise x -- terraform init
@@ -54,6 +63,7 @@ Hazlo primero a mano, para ver el rastro con tus ojos:
 
 ```bash
 export AZURE_SUBSCRIPTION_ID=$(az account show --query id -o tsv)
+export ARM_SUBSCRIPTION_ID=$AZURE_SUBSCRIPTION_ID   # para el Terraform de Stratus
 A=azure.impact.resource-lock
 uv run simulacro instalar $A
 mise x -- uv run simulacro atacar $A

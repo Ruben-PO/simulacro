@@ -1,6 +1,6 @@
 # Mapeo propio: el conversor de KQL no trae ninguno para Azure Activity.
-# Ojo con OperationName: existe, pero lleva el nombre traducido
-# ("Delete management locks"). El identificador está en OperationNameValue.
+# Ojo con OperationName: existe, pero en los registros reales llega vacío.
+# El identificador de la operación está en OperationNameValue.
 name: Azure Activity a la tabla AzureActivity
 priority: 5
 transformations:

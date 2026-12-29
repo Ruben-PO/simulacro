@@ -14,8 +14,9 @@ variable "repositorio" {
 }
 
 variable "region" {
-  type    = string
-  default = "westeurope"
+  description = "Debe tener Sentinel (Spain Central no lo tiene) y admitir suscripciones nuevas (West Europe no lo hace)."
+  type        = string
+  default     = "francecentral"
 }
 
 variable "presupuesto_mensual" {
