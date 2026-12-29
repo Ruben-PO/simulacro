@@ -1,12 +1,12 @@
-# Plan revisado
+# Plan y decisiones
 
-Revisión del plan del 29 de diciembre de 2026. El objetivo y las tres fases se mantienen.
+Qué he cambiado de mi idea inicial al ponerme a construirla, y por qué. El objetivo y las tres fases se mantienen.
 
 ## Qué cambia y por qué
 
-### Errores que impedían que funcionase
+### Problemas que he encontrado
 
-| El plan decía | Problema | Solución |
+| Idea inicial | Problema | Solución |
 |---|---|---|
 | Convertir la regla con `sigma-cli` | El conversor no conoce Azure Activity y falla | Mapeo propio en `reglas/mapeo_azure_activity.yml` |
 | Instalar `sigma-cli` sin más | Las últimas versiones no son compatibles con el conversor de KQL | Versiones fijadas en `pyproject.toml` |
@@ -23,7 +23,7 @@ Revisión del plan del 29 de diciembre de 2026. El objetivo y las tres fases se 
 - El nombre de un área borrada queda reservado 14 días.
 - Azure Activity es gratis en Sentinel también después de los 31 días, así que la base en reposo no debería costar nada. Las auditorías de Entra ID sí se cobran.
 
-**La puerta usa registros guardados, no el ataque real.** El diagrama decía que un cambio solo entra si se detectan todos los ataques, y el texto que el ataque se lanza a mano. Vale lo segundo: Azure Activity tarda de 3 a 20 minutos en llegar, y Sentinel añade unos 10 más.
+**La puerta usa registros guardados, no el ataque real.** Mi primera idea era lanzar todos los ataques en cada cambio, pero Azure Activity tarda de 3 a 20 minutos en llegar, y Sentinel añade unos 10 más.
 
 **Hay un tercer veredicto, «sin conclusión».** Si el registro no llega, la regla no ha fallado.
 
@@ -51,7 +51,7 @@ La primera se escapa de la regla actual. Queda documentada como fallo conocido h
 
 ### Normativa
 
-- **ENS:** además de los artículos 24 y 25, cita las medidas concretas del anexo II: `op.mon.1` (detección de intrusión), `op.exp.8` (registro de la actividad) y `op.exp.7` (gestión de incidentes). Es lo que mira un auditor.
+- **ENS:** además de los artículos 24 y 25, el informe citará las medidas concretas del anexo II: `op.mon.1` (detección de intrusión), `op.exp.8` (registro de la actividad) y `op.exp.7` (gestión de incidentes). Es lo que mira un auditor.
 - **NIS2:** a 22 de diciembre de 2026 España no había publicado la ley que la transpone, según una fuente no oficial. El informe debe decirlo, y hay que comprobarlo en el BOE antes de publicarlo.
 
 ### Otros
