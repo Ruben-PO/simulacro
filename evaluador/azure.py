@@ -6,6 +6,7 @@ import subprocess
 import time
 import urllib.error
 import urllib.request
+import uuid
 
 ARM = "https://management.azure.com"
 LOGS = "https://api.loganalytics.io"
@@ -84,14 +85,22 @@ class Azure:
         nombres = [columna["name"] for columna in tabla["columns"]]
         return [dict(zip(nombres, fila)) for fila in tabla["rows"]]
 
-    def _ruta_regla(self, id_regla: str) -> str:
-        return f"{self._area}/providers/Microsoft.SecurityInsights/alertRules/{id_regla}"
+    @property
+    def _reglas(self) -> str:
+        return f"{self._area}/providers/Microsoft.SecurityInsights/alertRules"
 
-    def instalar_regla(self, id_regla: str, cuerpo: dict) -> None:
-        self.arm("PUT", self._ruta_regla(id_regla), API_SENTINEL, cuerpo)
+    def instalar_regla(self, cuerpo: dict) -> None:
+        # Identificador nuevo cada vez: Sentinel responde 409 si se reutiliza
+        # el de una regla borrada hace poco.
+        self.arm("PUT", f"{self._reglas}/{uuid.uuid4()}", API_SENTINEL, cuerpo)
 
-    def retirar_regla(self, id_regla: str) -> None:
-        self.arm("DELETE", self._ruta_regla(id_regla), API_SENTINEL)
+    def retirar_regla(self, titulo: str) -> int:
+        """Borra todas las reglas con ese título, también las de ejecuciones cortadas."""
+        reglas = self.arm("GET", self._reglas, API_SENTINEL)["value"]
+        sobran = [r["name"] for r in reglas if r["properties"].get("displayName") == titulo]
+        for nombre in sobran:
+            self.arm("DELETE", f"{self._reglas}/{nombre}", API_SENTINEL)
+        return len(sobran)
 
     def grupos(self, prefijo: str) -> list[str]:
         url = f"{ARM}/subscriptions/{self.suscripcion}/resourceGroups?api-version=2021-04-01"

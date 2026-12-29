@@ -59,7 +59,8 @@ def convertir(_args) -> int:
 def instalar(args) -> int:
     ataque, azure = buscar_ataque(args.ataque), Azure()
     azure.comprobar_laboratorio()
-    azure.instalar_regla(str(leer_regla(ataque.regla).id), ev.cuerpo_regla(ataque))
+    azure.retirar_regla(leer_regla(ataque.regla).title)
+    azure.instalar_regla(ev.cuerpo_regla(ataque))
     print("Regla instalada en Sentinel")
     return 0
 
@@ -67,8 +68,7 @@ def instalar(args) -> int:
 def retirar(args) -> int:
     ataque, azure = buscar_ataque(args.ataque), Azure()
     azure.comprobar_laboratorio()
-    azure.retirar_regla(str(leer_regla(ataque.regla).id))
-    print("Regla retirada de Sentinel")
+    print(f"Reglas retiradas de Sentinel: {azure.retirar_regla(leer_regla(ataque.regla).title)}")
     return 0
 
 

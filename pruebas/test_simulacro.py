@@ -5,6 +5,7 @@ import pytest
 from evaluador import ataque as modulo_ataque
 from evaluador import cli
 from evaluador import evaluar as ev
+from evaluador.azure import Azure
 from evaluador.catalogo import a_kql, a_sql, buscar_ataque, cargar_ataque, cargar_ataques
 from evaluador.cli import anonimizar
 from evaluador.sin_azure import eventos_detectados, validar_ataque
@@ -138,3 +139,21 @@ def test_capturar_no_saca_datos_personales(monkeypatch, tmp_path):
     assert consultas[0].count("| project") == 1 and "Claims" not in consultas[0]
     for dato in ("ana@", "2001:db8:1::7", CORR):
         assert dato not in guardado
+
+
+def test_instalar_no_repite_identificador_y_retirar_solo_borra_la_suya(monkeypatch):
+    llamadas = []
+    reglas = [{"name": "a", "properties": {"displayName": "Mía"}},
+              {"name": "b", "properties": {"displayName": "Otra"}}]
+
+    def arm(_self, metodo, ruta, _version, _cuerpo=None):
+        llamadas.append((metodo, ruta.rsplit("/", 1)[1]))
+        return {"value": reglas}
+
+    monkeypatch.setattr(Azure, "arm", arm)
+    azure = Azure("suscripcion")
+    azure.instalar_regla({})
+    azure.instalar_regla({})
+    assert llamadas[0] != llamadas[1]
+    assert azure.retirar_regla("Mía") == 1
+    assert [n for m, n in llamadas if m == "DELETE"] == ["a"]
