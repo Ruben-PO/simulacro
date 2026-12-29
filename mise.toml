@@ -1,0 +1,4 @@
+# Herramientas del proyecto: `mise trust && mise install` (no necesita sudo)
+[tools]
+terraform = "1.17.3"
+"github:DataDog/stratus-red-team" = "2.39.0"

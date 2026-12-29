@@ -1,0 +1,138 @@
+# El botón: instala la regla, ataca, comprueba la alerta y limpia.
+name: Simulacro real
+
+on:
+  workflow_dispatch:
+    inputs:
+      ataque:
+        description: Técnica que se lanza
+        type: choice
+        default: azure.impact.resource-lock
+        options:
+          - azure.impact.resource-lock
+  # Actívalo cuando el botón haya funcionado varias veces seguidas:
+  # schedule:
+  #   - cron: "17 2 * * *"
+
+permissions:
+  contents: read
+  id-token: write # para pedir el token OIDC con el que se entra en Azure
+
+# Dos simulacros a la vez se confundirían entre sí.
+concurrency:
+  group: simulacro
+  cancel-in-progress: false
+
+env:
+  ATAQUE: ${{ inputs.ataque || 'azure.impact.resource-lock' }}
+  AZURE_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+jobs:
+  instalar:
+    runs-on: ubuntu-latest
+    environment: evaluador
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.2
+      - uses: azure/login@v3.1.1
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - run: uv run --locked --no-dev simulacro instalar "$ATAQUE"
+
+  atacar:
+    needs: instalar
+    runs-on: ubuntu-latest
+    environment: atacante
+    timeout-minutes: 45
+    env:
+      # Para el Terraform que Stratus lleva dentro.
+      ARM_USE_OIDC: "true"
+      ARM_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+      ARM_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+      ARM_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.2
+      - name: Instalar Stratus Red Team
+        env:
+          VERSION: "2.39.0"
+          SHA256: c353f5d5618a9e833945e1ad6b6bb30f499776c3d5264db2bb9867bc18fabb51
+        run: |
+          curl -fsSL -o /tmp/stratus.tar.gz "https://github.com/DataDog/stratus-red-team/releases/download/v${VERSION}/stratus-red-team_Linux_x86_64.tar.gz"
+          echo "${SHA256}  /tmp/stratus.tar.gz" | sha256sum -c -
+          mkdir -p "$HOME/.local/bin"
+          tar xzf /tmp/stratus.tar.gz -C "$HOME/.local/bin" stratus
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - uses: azure/login@v3.1.1
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - run: uv run --locked --no-dev simulacro atacar "$ATAQUE"
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: ejecucion
+          path: salida/ejecucion.json # solo la técnica y las horas
+
+  evaluar:
+    needs: atacar
+    runs-on: ubuntu-latest
+    environment: evaluador
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.2
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          name: ejecucion
+          path: salida
+      - uses: azure/login@v3.1.1
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - run: uv run --locked --no-dev simulacro evaluar "$ATAQUE"
+      - if: always()
+        run: if [ -f salida/resumen.md ]; then cat salida/resumen.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: resultado
+          path: salida/resultado.json
+
+  # Red de seguridad: corre siempre y con una sesión nueva, por si el ataque
+  # se cortó antes de limpiar lo suyo.
+  barrer:
+    needs: atacar
+    if: always()
+    runs-on: ubuntu-latest
+    environment: atacante
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.2
+      - uses: azure/login@v3.1.1
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - run: uv run --locked --no-dev simulacro barrer
+
+  retirar:
+    needs: evaluar
+    if: always()
+    runs-on: ubuntu-latest
+    environment: evaluador
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.2
+      - uses: azure/login@v3.1.1
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - run: uv run --locked --no-dev simulacro retirar "$ATAQUE"

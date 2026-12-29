@@ -1,0 +1,31 @@
+title: Bloqueo de recursos de Azure eliminado
+id: 582d3143-931c-457a-b2f2-dafc5b9268ed
+status: experimental
+description: |
+    Detecta que alguien ha borrado un bloqueo de recursos (resource lock), la
+    protección que impide modificar o eliminar recursos por error. Un atacante
+    lo borra como paso previo a destruir datos.
+references:
+    - https://stratus-red-team.cloud/attack-techniques/azure/azure.impact.resource-lock/
+    - https://learn.microsoft.com/azure/azure-resource-manager/management/lock-resources
+author: Ruben-PO
+date: 2026-12-29
+tags:
+    - attack.impact
+    - attack.t1490
+logsource:
+    product: azure
+    service: activitylogs
+detection:
+    selection:
+        operationName: MICROSOFT.AUTHORIZATION/LOCKS/DELETE
+        # Cada operación deja varios eventos (inicio, fin...). Solo cuenta el
+        # que confirma el borrado; Azure usa las dos grafías según la vía.
+        resultType:
+            - Success
+            - Succeeded
+    condition: selection
+falsepositives:
+    - Mantenimiento autorizado
+    - Terraform u otra automatización que destruye recursos con bloqueo
+level: medium

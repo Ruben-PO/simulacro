@@ -1,0 +1,140 @@
+import json
+
+import pytest
+
+from evaluador import ataque as modulo_ataque
+from evaluador import cli
+from evaluador import evaluar as ev
+from evaluador.catalogo import a_kql, a_sql, buscar_ataque, cargar_ataque, cargar_ataques
+from evaluador.cli import anonimizar
+from evaluador.sin_azure import eventos_detectados, validar_ataque
+
+ATAQUE = buscar_ataque("azure.impact.resource-lock")
+CORR = "aaaaaaaa-0000-0000-0000-000000000001"
+EJECUCION = {"ataque": ATAQUE.id, "inicio": "2026-12-29T10:00:00+00:00",
+             "fin": "2026-12-29T10:01:00+00:00"}
+RASTRO = [{"TimeGenerated": "2026-12-29T10:00:30Z", "Llegada": "2026-12-29T10:06:30.123Z",
+           "CorrelationId": CORR, "ActivityStatusValue": "Success"}]
+
+
+def alerta(corr, hora="2026-12-29T10:12:30Z"):
+    detalles = json.dumps({"Custom Details": json.dumps({"Correlacion": [corr]})})
+    return {"TimeGenerated": hora, "ExtendedProperties": detalles}
+
+
+@pytest.mark.parametrize("ataque", cargar_ataques(), ids=lambda a: a.id)
+def test_cada_regla_aguanta(ataque):
+    assert validar_ataque(ataque) == []
+
+
+def regla_rota(tmp_path, antes, despues):
+    texto = ATAQUE.regla.read_text()
+    assert antes in texto
+    ruta = tmp_path / "rota.yml"
+    ruta.write_text(texto.replace(antes, despues))
+    return ruta
+
+
+def test_una_regla_estropeada_se_nota(tmp_path):
+    rota = regla_rota(tmp_path, "LOCKS/DELETE", "LOCKS/DELET")
+    evento = {"OperationNameValue": ATAQUE.operacion, "ActivityStatusValue": "Success"}
+    assert eventos_detectados(a_sql(ATAQUE.regla), [evento])
+    assert not eventos_detectados(a_sql(rota), [evento])
+
+
+def test_un_campo_sin_mapear_no_se_convierte(tmp_path):
+    rota = regla_rota(tmp_path, "operationName:", "campoInventado:")
+    with pytest.raises(Exception, match="campoInventado"):
+        a_kql(rota)
+
+
+def test_detectado_con_tiempos():
+    assert ev.juzgar(RASTRO, [alerta(CORR)]) == {
+        "veredicto": ev.DETECTADO, "retraso_registro_s": 360, "retraso_alerta_s": 720}
+
+
+def test_una_alerta_ajena_no_cuenta():
+    otra = alerta("bbbbbbbb-0000-0000-0000-000000000002")
+    assert ev.juzgar(RASTRO, [otra])["veredicto"] == ev.NO_DETECTADO
+
+
+def test_sin_registro_no_culpa_a_la_regla():
+    assert ev.juzgar([], [])["veredicto"] == ev.SIN_REGISTRO
+
+
+class AzureFalso:
+    def __init__(self, respuestas):
+        self.respuestas = iter(respuestas)
+
+    def consultar(self, _kql):
+        return next(self.respuestas)
+
+
+def test_reintenta_hasta_que_salta():
+    azure = AzureFalso([[], RASTRO, [], RASTRO, [alerta(CORR)]])
+    esperas = []
+    r = ev.evaluar(azure, ATAQUE, EJECUCION, reloj=lambda: 0, dormir=esperas.append)
+    assert r["veredicto"] == ev.DETECTADO and len(esperas) == 2
+    assert "Detectado" in ev.resumen_markdown(r)
+
+
+def test_se_rinde_al_llegar_al_limite():
+    horas = iter([0, 10, 10_000])
+    azure = AzureFalso([[], []])
+    r = ev.evaluar(azure, ATAQUE, EJECUCION, reloj=lambda: next(horas), dormir=lambda _: None)
+    assert r["veredicto"] == ev.SIN_REGISTRO
+    assert "Sin conclusión" in ev.resumen_markdown(r)
+
+
+def test_limpia_aunque_falle_el_ataque(monkeypatch):
+    ordenes = []
+
+    def falso(orden, _id):
+        ordenes.append(orden)
+        if orden == "detonate":
+            raise RuntimeError("fallo")
+
+    monkeypatch.setattr(modulo_ataque, "_stratus", falso)
+    with pytest.raises(RuntimeError):
+        modulo_ataque.atacar(ATAQUE, pausa=0)
+    assert ordenes == ["warmup", "detonate", "cleanup"]
+
+
+def test_no_acepta_un_prefijo_peligroso(tmp_path):
+    texto = (f"id: x\nnombre: x\nregla: {ATAQUE.regla.name}\n"
+             "rastro: {operacion: X, prefijo_grupo: rg-}\n")
+    (tmp_path / "x.yml").write_text(texto)
+    with pytest.raises(ValueError, match="prefijo_grupo"):
+        cargar_ataque(tmp_path / "x.yml")
+
+
+def test_cuerpo_de_la_regla():
+    p = ev.cuerpo_regla(ATAQUE)["properties"]
+    assert p["severity"] == "Medium" and p["tactics"] == ["Impact"]
+    assert p["queryFrequency"] == "PT5M" and p["queryPeriod"] == "PT1H"
+    assert "ingestion_time() > ago(5m)" in p["query"]
+
+
+def test_anonimizar_mantiene_relaciones():
+    limpio = anonimizar(f"{CORR} {CORR.upper()} ana@empresa.es 10.1.2.3")
+    a, b, correo, ip = limpio.split()
+    assert a == b != CORR and correo == "persona@ejemplo.com" and ip == "192.0.2.1"
+
+
+def test_capturar_no_saca_datos_personales(monkeypatch, tmp_path):
+    consultas = []
+
+    class Falso:
+        def consultar(self, kql):
+            consultas.append(kql)
+            return [{"Caller": "ana@empresa.es", "CallerIpAddress": "2001:db8:1::7",
+                     "CorrelationId": CORR}]
+
+    monkeypatch.setattr(cli, "Azure", Falso)
+    (tmp_path / "ejecucion.json").write_text(json.dumps(EJECUCION))
+    args = type("Args", (), {"ataque": ATAQUE.id, "salida": tmp_path})
+    assert cli.capturar(args) == 0
+    guardado = (tmp_path / "ataque.json").read_text()
+    assert consultas[0].count("| project") == 1 and "Claims" not in consultas[0]
+    for dato in ("ana@", "2001:db8:1::7", CORR):
+        assert dato not in guardado

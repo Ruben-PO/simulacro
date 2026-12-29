@@ -1,0 +1,27 @@
+{
+  "origen": "SINTETICO: escrito a mano con el esquema de AzureActivity y el ejemplo de Stratus. Sustituir por una captura real (simulacro capturar).",
+  "eventos": [
+    {
+      "TimeGenerated": "2026-12-29T10:01:00Z",
+      "OperationName": "Delete management locks",
+      "OperationNameValue": "MICROSOFT.AUTHORIZATION/LOCKS/DELETE",
+      "ActivityStatusValue": "Start",
+      "ResourceGroup": "stratus-red-team-lock-storage-abcd",
+      "CorrelationId": "00000000-0000-0000-0000-000000000010",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/stratus-red-team-lock-storage-abcd/providers/microsoft.authorization/locks/stratus-storage-lock-abcd"
+    },
+    {
+      "TimeGenerated": "2026-12-29T10:02:00Z",
+      "OperationName": "Delete management locks",
+      "OperationNameValue": "MICROSOFT.AUTHORIZATION/LOCKS/DELETE",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "stratus-red-team-lock-storage-abcd",
+      "CorrelationId": "00000000-0000-0000-0000-000000000010",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/stratus-red-team-lock-storage-abcd/providers/microsoft.authorization/locks/stratus-storage-lock-abcd"
+    }
+  ]
+}

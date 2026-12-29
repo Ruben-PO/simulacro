@@ -1,0 +1,8 @@
+# Copia este archivo como terraform.tfvars (Git lo ignora) y rellénalo.
+suscripcion   = "00000000-0000-0000-0000-000000000000"
+correo_avisos = "tu-correo@ejemplo.com"
+
+# Los repositorios creados después del 15 de julio de 2026 se identifican con
+# números además del nombre. Este comando imprime el valor exacto:
+#   gh api repos/Ruben-PO/simulacro --jq '"\(.owner.login)@\(.owner.id)/\(.name)@\(.id)"'
+repositorio = "Ruben-PO@0000000/simulacro@0000000"

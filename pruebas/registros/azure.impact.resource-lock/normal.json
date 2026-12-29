@@ -1,0 +1,60 @@
+{
+  "origen": "SINTETICO: escrito a mano con el esquema de AzureActivity y el ejemplo de Stratus. Sustituir por una captura real (simulacro capturar).",
+  "eventos": [
+    {
+      "TimeGenerated": "2026-12-29T10:05:00Z",
+      "OperationName": "Add management locks",
+      "OperationNameValue": "MICROSOFT.AUTHORIZATION/LOCKS/WRITE",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "rg-aplicacion",
+      "CorrelationId": "00000000-0000-0000-0000-000000000020",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/rg-aplicacion/providers/microsoft.authorization/locks/proteger"
+    },
+    {
+      "TimeGenerated": "2026-12-29T10:06:00Z",
+      "OperationName": "Delete management locks",
+      "OperationNameValue": "MICROSOFT.AUTHORIZATION/LOCKS/DELETE",
+      "ActivityStatusValue": "Failure",
+      "ResourceGroup": "rg-aplicacion",
+      "CorrelationId": "00000000-0000-0000-0000-000000000021",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/rg-aplicacion/providers/microsoft.authorization/locks/proteger"
+    },
+    {
+      "TimeGenerated": "2026-12-29T10:07:00Z",
+      "OperationName": "Create/Update Storage Account",
+      "OperationNameValue": "MICROSOFT.STORAGE/STORAGEACCOUNTS/WRITE",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "rg-aplicacion",
+      "CorrelationId": "00000000-0000-0000-0000-000000000022",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/rg-aplicacion/providers/microsoft.storage/storageaccounts/datos"
+    },
+    {
+      "TimeGenerated": "2026-12-29T10:08:00Z",
+      "OperationName": "Delete Storage Account",
+      "OperationNameValue": "MICROSOFT.STORAGE/STORAGEACCOUNTS/DELETE",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "rg-aplicacion",
+      "CorrelationId": "00000000-0000-0000-0000-000000000023",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/rg-aplicacion/providers/microsoft.storage/storageaccounts/datos"
+    },
+    {
+      "TimeGenerated": "2026-12-29T10:09:00Z",
+      "OperationName": "Delete role assignment",
+      "OperationNameValue": "MICROSOFT.AUTHORIZATION/ROLEASSIGNMENTS/DELETE",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "rg-aplicacion",
+      "CorrelationId": "00000000-0000-0000-0000-000000000024",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/rg-aplicacion/providers/microsoft.authorization/roleassignments/x"
+    }
+  ]
+}

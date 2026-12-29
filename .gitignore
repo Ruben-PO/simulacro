@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.pytest_cache/
+# Terraform: el estado contiene identificadores de la cuenta
+.terraform/
+*.tfstate*
+*.tfvars
+!*.tfvars.ejemplo
+tfplan
+# Resultados de ejecuciones reales: revisar antes de publicar
+salida/

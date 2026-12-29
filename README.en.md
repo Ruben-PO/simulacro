@@ -1,0 +1,56 @@
+# Simulacro
+
+[Español](README.md) · **English**
+
+A fire drill for the cloud: it attacks an Azure lab with real techniques, checks whether the alert fires, and blocks changes that break a detection.
+
+> **Status:** phase 1 in progress. Rules are tested against **synthetic** logs; the first run against Azure is still pending.
+
+## The problem
+
+Many companies have alerts but don't know whether they work. Nobody tests them until there is an incident, and a small change can break them unnoticed.
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[Change on GitHub] --> B{Does the rule detect<br/>the saved attack?}
+    B -- No --> X[Blocked]
+    B -- Yes --> C[Accepted]
+    C -. manual .-> D[Stratus attacks<br/>the lab]
+    D --> E[Azure Activity]
+    E --> F[Sentinel rule]
+    F --> G{Evaluator}
+    G --> H[Verdict<br/>and timings]
+    D --> I[Cleanup, always]
+```
+
+The evaluator returns one of three verdicts:
+
+- **Detected:** the alert fired and carries the same `CorrelationId` as the attack.
+- **Not detected:** Azure logged the attack and the rule did not fire.
+- **Inconclusive:** the log did not arrive in time, so the rule cannot be judged.
+
+## Try it without Azure
+
+You need [uv](https://docs.astral.sh/uv/).
+
+```bash
+uv sync
+uv run simulacro validar   # test every rule against saved logs
+uv run pytest
+```
+
+To see the gate at work, change `LOCKS/DELETE` in `reglas/azure_activity_bloqueo_eliminado.yml` and run `validar` again.
+
+## Built with
+
+Sigma and pySigma, Microsoft Sentinel (KQL), Stratus Red Team, Terraform, GitHub Actions with OIDC, and Python. The [setup guide](docs/PUESTA-EN-MARCHA.md) and the [plan](docs/PLAN.md) are in Spanish.
+
+## Warning
+
+It launches real attacks. Use it only in an empty subscription you own. It refuses to attack unless it finds the `simulacro=laboratorio` tag set by Terraform.
+
+## License
+
+[MIT](LICENSE)

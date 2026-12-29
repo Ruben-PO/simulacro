@@ -1,0 +1,8 @@
+id: azure.impact.resource-lock
+nombre: Borrar un bloqueo de recursos
+regla: azure_activity_bloqueo_eliminado.yml
+# El rastro que deja el ataque, escrito aparte de la regla a propósito: así el
+# evaluador distingue "la regla ha fallado" de "el registro no ha llegado".
+rastro:
+  operacion: MICROSOFT.AUTHORIZATION/LOCKS/DELETE
+  prefijo_grupo: stratus-red-team-lock-storage-

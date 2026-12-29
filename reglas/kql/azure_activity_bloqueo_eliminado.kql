@@ -1,0 +1,2 @@
+AzureActivity
+| where OperationNameValue =~ "MICROSOFT.AUTHORIZATION/LOCKS/DELETE" and (ActivityStatusValue in~ ("Success", "Succeeded"))
