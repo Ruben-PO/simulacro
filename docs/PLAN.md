@@ -68,15 +68,15 @@ La primera se escapa de la regla actual. Queda documentada como fallo conocido h
 - [x] Terraform de la base, aplicado
 - [x] Regla Sigma y conversión a KQL
 - [x] Evaluador con pruebas
-- [x] Flujos de GitHub (revisados, sin ejecutar)
+- [x] Flujos de GitHub
 - [x] Cuenta de Azure
 - [x] Primer ataque real: detectado a los 10 minutos
 - [x] Registros reales en las pruebas
-- [ ] Un botón lo hace todo
+- [x] Un botón lo hace todo: detectado en 10,7 minutos y sin restos
 
 ### Fase 2: diez ataques y bloqueo automático
 
-La puerta ya funciona con un ataque. Falta añadir los otros nueve y proteger `main`.
+La puerta ya funciona con un ataque. `main` está protegida. Falta añadir los otros nueve.
 
 ### Fase 3: variantes, panel e informe
 
