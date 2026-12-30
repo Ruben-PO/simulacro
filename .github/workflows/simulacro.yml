@@ -10,6 +10,7 @@ on:
         default: azure.impact.resource-lock
         options:
           - azure.impact.resource-lock
+          - azure.exfiltration.disk-export
   # Actívalo cuando el botón haya funcionado varias veces seguidas:
   # schedule:
   #   - cron: "17 2 * * *"

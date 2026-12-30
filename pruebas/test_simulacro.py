@@ -157,3 +157,16 @@ def test_instalar_no_repite_identificador_y_retirar_solo_borra_la_suya(monkeypat
     assert llamadas[0] != llamadas[1]
     assert azure.retirar_regla("Mía") == 1
     assert [n for m, n in llamadas if m == "DELETE"] == ["a"]
+
+
+def test_no_se_publica_el_enlace_de_descarga(monkeypatch, tmp_path, capsys):
+    falso = tmp_path / "stratus"
+    falso.write_text("#!/bin/sh\necho 'SAS URL at https://md-x.blob.net/abcd?sv=1&sig=SECRETO'\n"
+                     "[ $1 != detonate ]\n")
+    falso.chmod(0o755)
+    monkeypatch.setenv("PATH", f"{tmp_path}:/usr/bin:/bin")
+    modulo_ataque._stratus("warmup", "x")
+    salida = capsys.readouterr().out
+    assert "SAS URL at [enlace oculto]" in salida and "SECRETO" not in salida
+    with pytest.raises(modulo_ataque.subprocess.CalledProcessError):
+        modulo_ataque._stratus("detonate", "x")

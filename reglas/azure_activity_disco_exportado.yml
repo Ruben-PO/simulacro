@@ -1,0 +1,28 @@
+title: Disco de Azure exportado con un enlace
+id: 4177eba1-a269-4e17-9bf4-1e334ef70249
+status: experimental
+description: |
+    Detecta que alguien ha generado un enlace temporal (SAS) para descargar un
+    disco. Con ese enlace se copia el disco entero desde cualquier sitio, sin
+    iniciar sesión en Azure.
+references:
+    - https://stratus-red-team.cloud/attack-techniques/azure/azure.exfiltration.disk-export/
+author: Ruben-PO
+date: 2026-12-30
+tags:
+    - attack.exfiltration
+    - attack.t1537
+logsource:
+    product: azure
+    service: activitylogs
+detection:
+    selection:
+        operationName: MICROSOFT.COMPUTE/DISKS/BEGINGETACCESS/ACTION
+        resultType:
+            - Success
+            - Succeeded
+    condition: selection
+falsepositives:
+    - Copias de seguridad o migraciones que exportan discos
+    - Un administrador que descarga un disco desde el portal
+level: high
