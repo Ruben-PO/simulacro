@@ -4,12 +4,13 @@
 
 A fire drill for the cloud: it attacks an Azure lab with real techniques, checks whether the alert fires, and blocks changes that break a detection.
 
-> **Status:** first detection proven with a real attack on 29 December 2026. Phase 1 done: one button installs the rule, attacks, checks the alert and cleans up.
+> **Status:** first detection proven with a real attack on 29 December 2026. Phase 1 done, phase 2 under way with 2 of 10 attacks: one button installs the rule, attacks, checks the alert and cleans up.
 
-| Run | Log delay | Alert delay | Verdict |
-|---|---|---|---|
-| Manual, 29 Dec 2026 | 4.1 min | 10.0 min | Detected |
-| From GitHub, 29 Dec 2026 | 7.9 min | 10.7 min | Detected |
+| Attack | Run | Log delay | Alert delay | Verdict |
+|---|---|---|---|---|
+| Delete a lock | Manual, 29 Dec 2026 | 4.1 min | 10.0 min | Detected |
+| Delete a lock | From GitHub, 29 Dec 2026 | 7.9 min | 10.7 min | Detected |
+| Export a disk | Manual, 30 Dec 2026 | 2.5 min | 9.2 min | Detected |
 
 ## The problem
 

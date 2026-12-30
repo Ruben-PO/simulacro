@@ -1,38 +1,38 @@
 {
-  "origen": "SINTETICO, provisional hasta la captura real.",
+  "origen": "captura real anonimizada",
   "eventos": [
     {
-      "TimeGenerated": "2026-12-30T10:00:00Z",
-      "OperationName": "",
-      "OperationNameValue": "MICROSOFT.COMPUTE/DISKS/BEGINGETACCESS/ACTION",
-      "ActivityStatusValue": "Start",
-      "ResourceGroup": "STRATUS-RED-TEAM-DISK-EXPORT-RG-ABCD",
-      "CorrelationId": "00000000-0000-0000-0000-000000000001",
-      "Caller": "persona@ejemplo.com",
-      "CallerIpAddress": "192.0.2.1",
-      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/stratus-red-team-disk-export-rg-abcd/providers/microsoft.compute/disks/disco"
-    },
-    {
-      "TimeGenerated": "2026-12-30T10:00:00Z",
-      "OperationName": "",
-      "OperationNameValue": "MICROSOFT.COMPUTE/DISKS/BEGINGETACCESS/ACTION",
-      "ActivityStatusValue": "Accept",
-      "ResourceGroup": "STRATUS-RED-TEAM-DISK-EXPORT-RG-ABCD",
-      "CorrelationId": "00000000-0000-0000-0000-000000000001",
-      "Caller": "persona@ejemplo.com",
-      "CallerIpAddress": "192.0.2.1",
-      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/stratus-red-team-disk-export-rg-abcd/providers/microsoft.compute/disks/disco"
-    },
-    {
-      "TimeGenerated": "2026-12-30T10:00:00Z",
+      "TimeGenerated": "2026-12-30T18:44:31.3160828Z",
       "OperationName": "",
       "OperationNameValue": "MICROSOFT.COMPUTE/DISKS/BEGINGETACCESS/ACTION",
       "ActivityStatusValue": "Success",
-      "ResourceGroup": "STRATUS-RED-TEAM-DISK-EXPORT-RG-ABCD",
+      "ResourceGroup": "STRATUS-RED-TEAM-DISK-EXPORT-RG-FF161A7A",
       "CorrelationId": "00000000-0000-0000-0000-000000000001",
       "Caller": "persona@ejemplo.com",
       "CallerIpAddress": "192.0.2.1",
-      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/stratus-red-team-disk-export-rg-abcd/providers/microsoft.compute/disks/disco"
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/stratus-red-team-disk-export-rg-ff161a7a/providers/microsoft.compute/disks/stratus-red-team-disk-export-disk"
+    },
+    {
+      "TimeGenerated": "2026-12-30T18:44:14.9480736Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.COMPUTE/DISKS/BEGINGETACCESS/ACTION",
+      "ActivityStatusValue": "Start",
+      "ResourceGroup": "STRATUS-RED-TEAM-DISK-EXPORT-RG-FF161A7A",
+      "CorrelationId": "00000000-0000-0000-0000-000000000001",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/stratus-red-team-disk-export-rg-ff161a7a/providers/microsoft.compute/disks/stratus-red-team-disk-export-disk"
+    },
+    {
+      "TimeGenerated": "2026-12-30T18:44:15.1043178Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.COMPUTE/DISKS/BEGINGETACCESS/ACTION",
+      "ActivityStatusValue": "Accept",
+      "ResourceGroup": "STRATUS-RED-TEAM-DISK-EXPORT-RG-FF161A7A",
+      "CorrelationId": "00000000-0000-0000-0000-000000000001",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/stratus-red-team-disk-export-rg-ff161a7a/providers/microsoft.compute/disks/stratus-red-team-disk-export-disk"
     }
   ]
 }

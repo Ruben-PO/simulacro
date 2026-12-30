@@ -76,7 +76,12 @@ La primera se escapa de la regla actual. Queda documentada como fallo conocido h
 
 ### Fase 2: diez ataques y bloqueo automático
 
-La puerta ya funciona con un ataque. `main` está protegida. Falta añadir los otros nueve.
+La puerta ya funciona con un ataque. `main` está protegida. Van dos ataques; faltan ocho.
+
+- [x] 1, `resource-lock`
+- [x] 4, `disk-export`: detectado en 9,2 minutos
+
+El 4 se ha adelantado al 2 porque el rastro del 2 (`listKeys`) también lo deja Terraform al crear cualquier almacenamiento, y habrá que tratar esos falsos positivos.
 
 ### Fase 3: variantes, panel e informe
 

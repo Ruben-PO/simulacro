@@ -6,12 +6,13 @@
 
 Un simulacro de incendio para la nube: ataca un laboratorio de Azure con técnicas reales, comprueba si salta la alerta y bloquea los cambios que rompen una detección.
 
-> **Estado:** primera detección comprobada con un ataque real el 29 de diciembre de 2026. Fase 1 terminada: un solo botón instala la regla, ataca, comprueba la alerta y limpia.
+> **Estado:** primera detección comprobada con un ataque real el 29 de diciembre de 2026. Fase 1 terminada, y fase 2 en marcha con 2 de 10 ataques: un solo botón instala la regla, ataca, comprueba la alerta y limpia.
 
-| Ejecución | El registro tardó | La alerta tardó | Veredicto |
-|---|---|---|---|
-| A mano, 29 dic 2026 | 4,1 min | 10,0 min | Detectado |
-| Desde GitHub, 29 dic 2026 | 7,9 min | 10,7 min | Detectado |
+| Ataque | Ejecución | El registro tardó | La alerta tardó | Veredicto |
+|---|---|---|---|---|
+| Borrar un bloqueo | A mano, 29 dic 2026 | 4,1 min | 10,0 min | Detectado |
+| Borrar un bloqueo | Desde GitHub, 29 dic 2026 | 7,9 min | 10,7 min | Detectado |
+| Exportar un disco | A mano, 30 dic 2026 | 2,5 min | 9,2 min | Detectado |
 
 ## El problema
 
