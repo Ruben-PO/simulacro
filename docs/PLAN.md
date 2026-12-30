@@ -78,6 +78,7 @@ La primera se escapa de la regla actual. Queda documentada como fallo conocido h
 
 La puerta ya funciona con un ataque. `main` está protegida. Van dos ataques; faltan ocho.
 
+- [x] GitHub rechaza una regla estropeada a propósito: [propuesta 4](https://github.com/Ruben-PO/simulacro/pull/4)
 - [x] 1, `resource-lock`
 - [x] 4, `disk-export`: detectado en 9,2 minutos
 

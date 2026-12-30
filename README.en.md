@@ -37,6 +37,10 @@ The evaluator returns one of three verdicts:
 - **Not detected:** Azure logged the attack and the rule did not fire.
 - **Inconclusive:** the log did not arrive in time, so the rule cannot be judged.
 
+## The gate in action
+
+In [this pull request](https://github.com/Ruben-PO/simulacro/pull/4) the disk rule looks for `Completed` instead of `Success`. It looks right, but it would stop detecting a stolen disk. The check fails and GitHub won't let it be merged.
+
 ## Try it without Azure
 
 You need [uv](https://docs.astral.sh/uv/).

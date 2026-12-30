@@ -44,6 +44,10 @@ El evaluador da uno de tres veredictos:
 - **No detectado:** Azure registró el ataque y la regla no saltó.
 - **Sin conclusión:** el registro no llegó a tiempo, así que no se puede juzgar la regla.
 
+## La puerta en acción
+
+En [esta propuesta](https://github.com/Ruben-PO/simulacro/pull/4) la regla del disco busca `Completed` en vez de `Success`. Parece correcto, pero dejaría de detectar el robo de un disco. La comprobación falla y GitHub no deja incorporarla.
+
 ## Probarlo sin Azure
 
 ```bash
