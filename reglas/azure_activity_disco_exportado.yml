@@ -19,8 +19,7 @@ detection:
     selection:
         operationName: MICROSOFT.COMPUTE/DISKS/BEGINGETACCESS/ACTION
         resultType:
-            - Success
-            - Succeeded
+            - Completed
     condition: selection
 falsepositives:
     - Copias de seguridad o migraciones que exportan discos

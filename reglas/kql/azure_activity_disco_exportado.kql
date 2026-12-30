@@ -1,2 +1,2 @@
 AzureActivity
-| where OperationNameValue =~ "MICROSOFT.COMPUTE/DISKS/BEGINGETACCESS/ACTION" and (ActivityStatusValue in~ ("Success", "Succeeded"))
+| where OperationNameValue =~ "MICROSOFT.COMPUTE/DISKS/BEGINGETACCESS/ACTION" and ActivityStatusValue =~ "Completed"
