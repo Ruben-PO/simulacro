@@ -1,27 +1,137 @@
 {
-  "origen": "Sintético, a partir de la documentación de Stratus. Pendiente de sustituir por la captura real.",
+  "origen": "Captura real anonimizada (preparación y limpieza), salvo el último evento, un intento fallido, que es sintético.",
   "eventos": [
     {
-      "TimeGenerated": "2027-01-01T10:00:00Z",
+      "TimeGenerated": "2027-01-01T14:21:30.1118862Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.RESOURCES/SUBSCRIPTIONS/RESOURCEGROUPS/WRITE",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "SRT-VMCSE-RG-09F7AE45",
+      "CorrelationId": "00000000-0000-0000-0000-000000000001",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/srt-vmcse-rg-09f7ae45"
+    },
+    {
+      "TimeGenerated": "2027-01-01T14:22:05.2586032Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.NETWORK/VIRTUALNETWORKS/WRITE",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "SRT-VMCSE-RG-09F7AE45",
+      "CorrelationId": "00000000-0000-0000-0000-000000000001",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/srt-vmcse-rg-09f7ae45/providers/microsoft.network/virtualnetworks/srt-vmcse-vnet-09f7ae45"
+    },
+    {
+      "TimeGenerated": "2027-01-01T14:22:08.3436697Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.NETWORK/VIRTUALNETWORKS/SUBNETS/WRITE",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "SRT-VMCSE-RG-09F7AE45",
+      "CorrelationId": "00000000-0000-0000-0000-000000000001",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/srt-vmcse-rg-09f7ae45/providers/microsoft.network/virtualnetworks/srt-vmcse-vnet-09f7ae45/subnets/srt-vmcse-subnet-09f7ae45"
+    },
+    {
+      "TimeGenerated": "2027-01-01T14:22:14.4712659Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.NETWORK/NETWORKINTERFACES/WRITE",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "SRT-VMCSE-RG-09F7AE45",
+      "CorrelationId": "00000000-0000-0000-0000-000000000001",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/srt-vmcse-rg-09f7ae45/providers/microsoft.network/networkinterfaces/srt-vmcse-nic-09f7ae45"
+    },
+    {
+      "TimeGenerated": "2027-01-01T14:23:58.8819069Z",
       "OperationName": "",
       "OperationNameValue": "MICROSOFT.COMPUTE/VIRTUALMACHINES/WRITE",
       "ActivityStatusValue": "Success",
-      "ResourceGroup": "SRT-VMCSE-RG-ABCD",
-      "CorrelationId": "00000000-0000-0000-0000-000000000002",
+      "ResourceGroup": "SRT-VMCSE-RG-09F7AE45",
+      "CorrelationId": "00000000-0000-0000-0000-000000000001",
       "Caller": "persona@ejemplo.com",
       "CallerIpAddress": "192.0.2.1",
-      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000009/resourcegroups/srt-vmcse-rg-abcd/providers/microsoft.compute/virtualmachines/srt-vm-vmcse"
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/srt-vmcse-rg-09f7ae45/providers/microsoft.compute/virtualmachines/srt-vm-vmcse"
     },
     {
-      "TimeGenerated": "2027-01-01T10:00:00Z",
+      "TimeGenerated": "2027-01-01T14:27:33.406078Z",
       "OperationName": "",
       "OperationNameValue": "MICROSOFT.COMPUTE/VIRTUALMACHINES/EXTENSIONS/DELETE",
       "ActivityStatusValue": "Success",
-      "ResourceGroup": "SRT-VMCSE-RG-ABCD",
+      "ResourceGroup": "SRT-VMCSE-RG-09F7AE45",
       "CorrelationId": "00000000-0000-0000-0000-000000000003",
       "Caller": "persona@ejemplo.com",
       "CallerIpAddress": "192.0.2.1",
-      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000009/resourcegroups/srt-vmcse-rg-abcd/providers/microsoft.compute/virtualmachines/srt-vm-vmcse/extensions/customscriptextension-stratusredteam-example"
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/srt-vmcse-rg-09f7ae45/providers/microsoft.compute/virtualmachines/srt-vm-vmcse/extensions/customscriptextension-stratusredteam-example"
+    },
+    {
+      "TimeGenerated": "2027-01-01T14:28:33.7800742Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.COMPUTE/VIRTUALMACHINES/DELETE",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "SRT-VMCSE-RG-09F7AE45",
+      "CorrelationId": "00000000-0000-0000-0000-000000000004",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/srt-vmcse-rg-09f7ae45/providers/microsoft.compute/virtualmachines/srt-vm-vmcse"
+    },
+    {
+      "TimeGenerated": "2027-01-01T14:28:53.7378813Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.COMPUTE/DISKS/DELETE",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "SRT-VMCSE-RG-09F7AE45",
+      "CorrelationId": "00000000-0000-0000-0000-000000000004",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/srt-vmcse-rg-09f7ae45/providers/microsoft.compute/disks/srt-vm-vmcse_disk1_b96e5e2206fa47f7a4639dd6a9496f75"
+    },
+    {
+      "TimeGenerated": "2027-01-01T14:28:54.1410593Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.NETWORK/NETWORKINTERFACES/DELETE",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "SRT-VMCSE-RG-09F7AE45",
+      "CorrelationId": "00000000-0000-0000-0000-000000000004",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/srt-vmcse-rg-09f7ae45/providers/microsoft.network/networkinterfaces/srt-vmcse-nic-09f7ae45"
+    },
+    {
+      "TimeGenerated": "2027-01-01T14:29:03.4003671Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.NETWORK/VIRTUALNETWORKS/SUBNETS/DELETE",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "SRT-VMCSE-RG-09F7AE45",
+      "CorrelationId": "00000000-0000-0000-0000-000000000004",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/srt-vmcse-rg-09f7ae45/providers/microsoft.network/virtualnetworks/srt-vmcse-vnet-09f7ae45/subnets/srt-vmcse-subnet-09f7ae45"
+    },
+    {
+      "TimeGenerated": "2027-01-01T14:29:21.1148833Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.NETWORK/VIRTUALNETWORKS/DELETE",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "SRT-VMCSE-RG-09F7AE45",
+      "CorrelationId": "00000000-0000-0000-0000-000000000004",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/srt-vmcse-rg-09f7ae45/providers/microsoft.network/virtualnetworks/srt-vmcse-vnet-09f7ae45"
+    },
+    {
+      "TimeGenerated": "2027-01-01T14:29:35.8102878Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.RESOURCES/SUBSCRIPTIONS/RESOURCEGROUPS/DELETE",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "SRT-VMCSE-RG-09F7AE45",
+      "CorrelationId": "00000000-0000-0000-0000-000000000004",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/srt-vmcse-rg-09f7ae45"
     },
     {
       "TimeGenerated": "2027-01-01T10:00:00Z",
@@ -29,10 +139,10 @@
       "OperationNameValue": "MICROSOFT.COMPUTE/VIRTUALMACHINES/EXTENSIONS/WRITE",
       "ActivityStatusValue": "Failure",
       "ResourceGroup": "SRT-VMCSE-RG-ABCD",
-      "CorrelationId": "00000000-0000-0000-0000-000000000004",
+      "CorrelationId": "00000000-0000-0000-0000-000000000005",
       "Caller": "persona@ejemplo.com",
       "CallerIpAddress": "192.0.2.1",
-      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000009/resourcegroups/srt-vmcse-rg-abcd/providers/microsoft.compute/virtualmachines/srt-vm-vmcse/extensions/customscriptextension-stratusredteam-example"
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000006/resourcegroups/srt-vmcse-rg-abcd/providers/microsoft.compute/virtualmachines/srt-vm-vmcse/extensions/customscriptextension-stratusredteam-example"
     }
   ]
 }

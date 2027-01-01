@@ -82,14 +82,14 @@ La primera se escapa de la regla actual. Queda documentada como fallo conocido h
 
 ### Fase 2: diez ataques y bloqueo automático
 
-La puerta ya funciona con un ataque. `main` está protegida. Van tres ataques; faltan siete.
+La puerta ya funciona con un ataque. `main` está protegida. Van cinco ataques; faltan cinco.
 
 - [x] GitHub rechaza una regla estropeada a propósito: [propuesta 4](https://github.com/Ruben-PO/simulacro/pull/4)
 - [x] 1, `resource-lock`
 - [x] 3, `backdoor-managed-identity-fic`: detectado en 12,3 minutos
 - [x] 4, `disk-export`: detectado en 9,2 minutos
-- [ ] 5, `vm-run-command`: regla y pruebas listas, falta el ataque real
-- [ ] 6, `vm-custom-script-extension`: regla y pruebas listas, falta el ataque real
+- [x] 5, `vm-run-command`: detectado en 12,5 minutos
+- [x] 6, `vm-custom-script-extension`: detectado en 12,3 minutos
 
 El 4 se ha adelantado al 2 porque el rastro del 2 (`listKeys`) también lo deja Terraform al crear cualquier almacenamiento, y habrá que tratar esos falsos positivos.
 

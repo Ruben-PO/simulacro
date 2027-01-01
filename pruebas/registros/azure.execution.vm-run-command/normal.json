@@ -1,27 +1,126 @@
 {
-  "origen": "Sintético, a partir de la documentación de Stratus. Pendiente de sustituir por la captura real.",
+  "origen": "Captura real anonimizada (preparación y limpieza), salvo el último evento, un intento fallido, que es sintético.",
   "eventos": [
     {
-      "TimeGenerated": "2027-01-01T10:00:00Z",
+      "TimeGenerated": "2027-01-01T14:21:29.9520742Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.RESOURCES/SUBSCRIPTIONS/RESOURCEGROUPS/WRITE",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "SRT-VMRC-RG-EDA51B2E",
+      "CorrelationId": "00000000-0000-0000-0000-000000000001",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/srt-vmrc-rg-eda51b2e"
+    },
+    {
+      "TimeGenerated": "2027-01-01T14:22:05.1033008Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.NETWORK/VIRTUALNETWORKS/WRITE",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "SRT-VMRC-RG-EDA51B2E",
+      "CorrelationId": "00000000-0000-0000-0000-000000000001",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/srt-vmrc-rg-eda51b2e/providers/microsoft.network/virtualnetworks/srt-vmrc-vnet-eda51b2e"
+    },
+    {
+      "TimeGenerated": "2027-01-01T14:22:09.3539358Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.NETWORK/VIRTUALNETWORKS/SUBNETS/WRITE",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "SRT-VMRC-RG-EDA51B2E",
+      "CorrelationId": "00000000-0000-0000-0000-000000000001",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/srt-vmrc-rg-eda51b2e/providers/microsoft.network/virtualnetworks/srt-vmrc-vnet-eda51b2e/subnets/srt-vmrc-subnet-eda51b2e"
+    },
+    {
+      "TimeGenerated": "2027-01-01T14:22:12.5748102Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.NETWORK/NETWORKINTERFACES/WRITE",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "SRT-VMRC-RG-EDA51B2E",
+      "CorrelationId": "00000000-0000-0000-0000-000000000001",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/srt-vmrc-rg-eda51b2e/providers/microsoft.network/networkinterfaces/srt-vmrc-nic-eda51b2e"
+    },
+    {
+      "TimeGenerated": "2027-01-01T14:23:45.0304675Z",
       "OperationName": "",
       "OperationNameValue": "MICROSOFT.COMPUTE/VIRTUALMACHINES/WRITE",
       "ActivityStatusValue": "Success",
-      "ResourceGroup": "SRT-VMRC-RG-ABCD",
-      "CorrelationId": "00000000-0000-0000-0000-000000000002",
+      "ResourceGroup": "SRT-VMRC-RG-EDA51B2E",
+      "CorrelationId": "00000000-0000-0000-0000-000000000001",
       "Caller": "persona@ejemplo.com",
       "CallerIpAddress": "192.0.2.1",
-      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000009/resourcegroups/srt-vmrc-rg-abcd/providers/microsoft.compute/virtualmachines/srt-vm-vmrc"
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/srt-vmrc-rg-eda51b2e/providers/microsoft.compute/virtualmachines/srt-vm-vmrc"
     },
     {
-      "TimeGenerated": "2027-01-01T10:00:00Z",
+      "TimeGenerated": "2027-01-01T14:27:50.843021Z",
       "OperationName": "",
       "OperationNameValue": "MICROSOFT.COMPUTE/VIRTUALMACHINES/DELETE",
       "ActivityStatusValue": "Success",
-      "ResourceGroup": "SRT-VMRC-RG-ABCD",
+      "ResourceGroup": "SRT-VMRC-RG-EDA51B2E",
       "CorrelationId": "00000000-0000-0000-0000-000000000003",
       "Caller": "persona@ejemplo.com",
       "CallerIpAddress": "192.0.2.1",
-      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000009/resourcegroups/srt-vmrc-rg-abcd/providers/microsoft.compute/virtualmachines/srt-vm-vmrc"
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/srt-vmrc-rg-eda51b2e/providers/microsoft.compute/virtualmachines/srt-vm-vmrc"
+    },
+    {
+      "TimeGenerated": "2027-01-01T14:28:05.0881729Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.NETWORK/NETWORKINTERFACES/DELETE",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "SRT-VMRC-RG-EDA51B2E",
+      "CorrelationId": "00000000-0000-0000-0000-000000000003",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/srt-vmrc-rg-eda51b2e/providers/microsoft.network/networkinterfaces/srt-vmrc-nic-eda51b2e"
+    },
+    {
+      "TimeGenerated": "2027-01-01T14:28:07.7381912Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.COMPUTE/DISKS/DELETE",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "SRT-VMRC-RG-EDA51B2E",
+      "CorrelationId": "00000000-0000-0000-0000-000000000003",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/srt-vmrc-rg-eda51b2e/providers/microsoft.compute/disks/srt-vm-vmrc_disk1_807c6895336446a180d22696ef528cb8"
+    },
+    {
+      "TimeGenerated": "2027-01-01T14:28:17.8317566Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.NETWORK/VIRTUALNETWORKS/SUBNETS/DELETE",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "SRT-VMRC-RG-EDA51B2E",
+      "CorrelationId": "00000000-0000-0000-0000-000000000003",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/srt-vmrc-rg-eda51b2e/providers/microsoft.network/virtualnetworks/srt-vmrc-vnet-eda51b2e/subnets/srt-vmrc-subnet-eda51b2e"
+    },
+    {
+      "TimeGenerated": "2027-01-01T14:28:34.7621329Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.NETWORK/VIRTUALNETWORKS/DELETE",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "SRT-VMRC-RG-EDA51B2E",
+      "CorrelationId": "00000000-0000-0000-0000-000000000003",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/srt-vmrc-rg-eda51b2e/providers/microsoft.network/virtualnetworks/srt-vmrc-vnet-eda51b2e"
+    },
+    {
+      "TimeGenerated": "2027-01-01T14:28:49.5531217Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.RESOURCES/SUBSCRIPTIONS/RESOURCEGROUPS/DELETE",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "SRT-VMRC-RG-EDA51B2E",
+      "CorrelationId": "00000000-0000-0000-0000-000000000003",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/srt-vmrc-rg-eda51b2e"
     },
     {
       "TimeGenerated": "2027-01-01T10:00:00Z",
@@ -32,7 +131,7 @@
       "CorrelationId": "00000000-0000-0000-0000-000000000004",
       "Caller": "persona@ejemplo.com",
       "CallerIpAddress": "192.0.2.1",
-      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000009/resourcegroups/srt-vmrc-rg-abcd/providers/microsoft.compute/virtualmachines/srt-vm-vmrc"
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000005/resourcegroups/srt-vmrc-rg-abcd/providers/microsoft.compute/virtualmachines/srt-vm-vmrc"
     }
   ]
 }
