@@ -4,7 +4,7 @@
 
 A fire drill for the cloud: it attacks an Azure lab with real techniques, checks whether the alert fires, and blocks changes that break a detection.
 
-> **Status:** finished, all three phases done. All 10 planned attacks are detected with a real attack; one button installs the rule, attacks, checks the alert and cleans up (the five Entra ID ones by hand). It also tries variants of each attack to measure a rule's resistance, which feed a dashboard and a management report. First detection: 29 December 2026.
+> **Status:** finished, all three phases done. All 10 planned attacks are detected with a real attack; one button installs the rule, attacks, checks the alert and cleans up (the five Entra ID ones by hand). Four of them are also tried with a variant, to see whether the rule holds. The results feed a dashboard and a management report. First detection: 29 December 2026.
 
 | Attack | Run | Log delay | Alert delay | Verdict |
 |---|---|---|---|---|
@@ -17,10 +17,10 @@ A fire drill for the cloud: it attacks an Azure lab with real techniques, checks
 | Generate a link to storage | Manual, 1 Jan 2027 | 7.3 min | 11.9 min | Detected |
 | Add a password to an application | Manual, 1 Jan 2027 | 3.9 min | 9.0 min | Detected |
 | Add a password to a service principal | Manual, 1 Jan 2027 | 3.5 min | 9.0 min | Detected |
-| Backdoor an application (FIC) | Manual, 1 Jan 2027 | 2.4 min | 12.3 min | Detected |
+| Backdoor an application (FIC) | Manual, 1 Jan 2027 | 2.4 min | 12.4 min | Detected |
 | Take over every subscription | Manual, 1 Jan 2027 | 2.8 min | 5.1 min | Detected |
 
-**Variants.** Trying each attack by another route that achieves the same thing exposed three blind spots. Two were closed by widening the rule; the lock one is left on purpose:
+**Variants.** Trying four attacks by another route with a similar effect exposed three blind spots. Two were closed by widening the rule; the lock one is left on purpose:
 
 | Rule | Variant tried | Before | Now |
 |---|---|---|---|
@@ -29,7 +29,9 @@ A fire drill for the cloud: it attacks an Azure lab with real techniques, checks
 | Generate a link to storage | Ask for an account SAS, no keys | Escaped | **Caught** |
 | Delete a lock | Downgrade it to "cannot delete" (`locks/write`) | Escapes | Escapes (on purpose) |
 
-The lock is not covered because creating a legitimate lock is the same operation (`locks/write`): the rule would fire constantly. A rule's "resistance" — how many of those forms it catches — is measured by `simulacro resistencia` with real attacks.
+The lock is not covered because creating a legitimate lock is the same operation (`locks/write`): the rule would fire on those too. Downgrading it allows changing the resource, but not deleting it. A rule's "resistance" — how many of those forms it catches — is measured by `simulacro resistencia` with real attacks.
+
+Still untested: a link signed with a user identity, which needs neither the keys nor `ListAccountSas`.
 
 The full history, failed attempts included, is in [`resultados/`](resultados/). It feeds the [management report](docs/INFORME.md) and the dashboard (`docs/panel.html`, open it in a browser), both in Spanish.
 

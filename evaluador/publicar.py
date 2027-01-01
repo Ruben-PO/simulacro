@@ -100,6 +100,7 @@ def reunir(resultados: list[dict]) -> list[dict]:
             "tecnica": next(t[7:].upper() for t in etiquetas if t.startswith("attack.t")),
             "estado": estado(huella(ataque.regla), pruebas, medida),
             "pruebas": pruebas, "medida": medida,
+            "casos": [c for m in medidas for c in m["casos"]],
             "riesgo": textos["riesgo"], "accion": textos["accion"],
         })
     return filas
@@ -185,8 +186,8 @@ Si la regla cambia después, deja de contar hasta repetir el ataque.</p>
 def informe(filas: list[dict]) -> str:
     bien = sum(f["estado"] in (DETECTADO, HUECO) for f in filas)
     fechas = [p["inicio"] for f in filas for p in f["pruebas"]]
-    tiempos = [f["pruebas"][-1]["retraso_alerta_s"] for f in filas
-               if f["pruebas"] and f["pruebas"][-1].get("retraso_alerta_s")]
+    medidos = [r for f in filas for r in f["pruebas"] + f["casos"]]
+    tiempos = [r["retraso_alerta_s"] for r in medidos if r.get("retraso_alerta_s")]
     lineas = ["# Informe para dirección", "",
               "> Lo genera `simulacro publicar` con los resultados de los ataques. No lo edites a mano.",
               "", f"**{bien} de {len(filas)} ataques hacen saltar la alerta.**"]
@@ -194,14 +195,14 @@ def informe(filas: list[dict]) -> str:
         lineas.append(f"Pruebas del {_fecha(min(fechas))} al {_fecha(max(fechas))}, "
                       "en un laboratorio propio de Azure.")
     if tiempos:
-        lineas.append(f"En la última prueba de cada ataque, la alerta tardó entre "
+        lineas.append(f"Cuando la alerta saltó, tardó entre "
                       f"{_minutos(min(tiempos))} y {_minutos(max(tiempos))}.")
     variantes = [c for f in filas if f["medida"]
                  for c in f["medida"]["casos"] if c["id"] != "original"]
     if variantes:
         pilladas = sum(c["veredicto"] == DETECTADO for c in variantes)
-        lineas.append(f"Probando además otras formas de conseguir lo mismo, las reglas "
-                      f"detectan {pilladas} de {len(variantes)}.")
+        lineas.append(f"Además se probaron {len(variantes)} variantes, otras formas de conseguir "
+                      f"un efecto parecido: las reglas detectan {pilladas}.")
     lineas += ["", "## Qué requiere atención", ""]
     pendientes = [f for f in filas if f["estado"] != DETECTADO]
     for f in pendientes:
@@ -228,7 +229,8 @@ def informe(filas: list[dict]) -> str:
                "no recoge ninguna ley española que la transponga.", "",
                "## Límites", "",
                "- Es un laboratorio con poca actividad: no mide cuántas falsas alarmas habría en una empresa.",
-               "- Que se detecten estos ataques no significa que se detecten otros.",
+               "- Que se detecten estos ataques no significa que se detecten otros, ni todas sus variantes.",
+               "- Sin probar: el enlace a un almacenamiento firmado con identidad de usuario.",
                "- La alerta avisa, pero no detiene el ataque.", ""]
     return "\n".join(lineas)
 

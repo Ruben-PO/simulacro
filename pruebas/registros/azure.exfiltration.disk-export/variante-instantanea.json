@@ -1,0 +1,38 @@
+{
+  "origen": "captura real anonimizada",
+  "eventos": [
+    {
+      "TimeGenerated": "2027-01-01T20:05:26.0326564Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.COMPUTE/SNAPSHOTS/BEGINGETACCESS/ACTION",
+      "ActivityStatusValue": "Start",
+      "ResourceGroup": "SRT-DISCO-VARIANTE-FFF798C6",
+      "CorrelationId": "00000000-0000-0000-0000-000000000001",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/srt-disco-variante-fff798c6/providers/microsoft.compute/snapshots/copia"
+    },
+    {
+      "TimeGenerated": "2027-01-01T20:05:26.1264935Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.COMPUTE/SNAPSHOTS/BEGINGETACCESS/ACTION",
+      "ActivityStatusValue": "Accept",
+      "ResourceGroup": "SRT-DISCO-VARIANTE-FFF798C6",
+      "CorrelationId": "00000000-0000-0000-0000-000000000001",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/srt-disco-variante-fff798c6/providers/microsoft.compute/snapshots/copia"
+    },
+    {
+      "TimeGenerated": "2027-01-01T20:05:41.5488596Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.COMPUTE/SNAPSHOTS/BEGINGETACCESS/ACTION",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "SRT-DISCO-VARIANTE-FFF798C6",
+      "CorrelationId": "00000000-0000-0000-0000-000000000001",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/srt-disco-variante-fff798c6/providers/microsoft.compute/snapshots/copia"
+    }
+  ]
+}

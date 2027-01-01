@@ -6,7 +6,7 @@
 
 Un simulacro de incendio para la nube: ataca un laboratorio de Azure con técnicas reales, comprueba si salta la alerta y bloquea los cambios que rompen una detección.
 
-> **Estado:** proyecto terminado, con las tres fases cerradas. Los 10 ataques del plan se detectan con un ataque real; un solo botón instala la regla, ataca, comprueba la alerta y limpia (los cinco de Entra ID, a mano). Se prueban además variantes de cada ataque para medir la resistencia de la regla, y de ahí salen un panel y un informe para dirección. Primera detección: 29 de diciembre de 2026.
+> **Estado:** proyecto terminado, con las tres fases cerradas. Los 10 ataques del plan se detectan con un ataque real; un solo botón instala la regla, ataca, comprueba la alerta y limpia (los cinco de Entra ID, a mano). En cuatro de ellos se prueba además una variante, para ver si la regla resiste. Los resultados alimentan un panel y un informe para dirección. Primera detección: 29 de diciembre de 2026.
 
 | Ataque | Ejecución | El registro tardó | La alerta tardó | Veredicto |
 |---|---|---|---|---|
@@ -19,10 +19,10 @@ Un simulacro de incendio para la nube: ataca un laboratorio de Azure con técnic
 | Generar un enlace a un almacenamiento | A mano, 1 ene 2027 | 7,3 min | 11,9 min | Detectado |
 | Añadir una contraseña a una aplicación | A mano, 1 ene 2027 | 3,9 min | 9,0 min | Detectado |
 | Añadir una contraseña a una entidad de servicio | A mano, 1 ene 2027 | 3,5 min | 9,0 min | Detectado |
-| Puerta trasera en una aplicación (FIC) | A mano, 1 ene 2027 | 2,4 min | 12,3 min | Detectado |
+| Puerta trasera en una aplicación (FIC) | A mano, 1 ene 2027 | 2,4 min | 12,4 min | Detectado |
 | Tomar el control de todas las suscripciones | A mano, 1 ene 2027 | 2,8 min | 5,1 min | Detectado |
 
-**Variantes.** Probar cada ataque por otra vía que consigue lo mismo destapó tres puntos ciegos. Dos se cerraron ampliando la regla; el del bloqueo se deja a propósito:
+**Variantes.** Probar cuatro ataques por otra vía, con un efecto parecido, destapó tres puntos ciegos. Dos se cerraron ampliando la regla; el del bloqueo se deja a propósito:
 
 | Regla | Variante probada | Antes | Ahora |
 |---|---|---|---|
@@ -31,7 +31,9 @@ Un simulacro de incendio para la nube: ataca un laboratorio de Azure con técnic
 | Generar un enlace a un almacenamiento | Pedir un SAS de la cuenta, sin las claves | Se escapaba | **Detectada** |
 | Borrar un bloqueo | Rebajarlo a «no borrar» (`locks/write`) | Se escapa | Se escapa (a propósito) |
 
-El bloqueo no se cubre porque crear un bloqueo legítimo es la misma operación (`locks/write`): la regla saltaría a todas horas. La «resistencia» de una regla —cuántas de esas formas detecta— la mide `simulacro resistencia` con ataques reales.
+El bloqueo no se cubre porque crear un bloqueo legítimo es la misma operación (`locks/write`): la regla saltaría también con ellos. Rebajarlo permite modificar el recurso, pero no borrarlo. La «resistencia» de una regla —cuántas de esas formas detecta— la mide `simulacro resistencia` con ataques reales.
+
+Queda sin probar el enlace firmado con identidad de usuario, que no pide las claves ni usa `ListAccountSas`.
 
 El historial completo, con los intentos fallidos, está en [`resultados/`](resultados/). De ahí salen el [informe para dirección](docs/INFORME.md) y el panel (`docs/panel.html`, se abre en el navegador).
 
@@ -94,6 +96,7 @@ ataques/    un YAML por ataque: qué regla lo cubre y qué rastro deja
 reglas/     reglas Sigma, su mapeo a Azure Activity y el KQL generado
 evaluador/  Python: compara ataques y alertas
 pruebas/    registros guardados y tests
+resultados/ historial de ataques reales, también los fallidos
 docs/       plan revisado y puesta en marcha
 ```
 

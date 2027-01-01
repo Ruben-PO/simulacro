@@ -7,7 +7,8 @@ from evaluador import cli
 from evaluador import evaluar as ev
 from evaluador import publicar as pub
 from evaluador.azure import Azure, ErrorAzure
-from evaluador.catalogo import a_kql, a_sql, buscar_ataque, cargar_ataque, cargar_ataques, como_ataque
+from evaluador.catalogo import (REGISTROS, a_kql, a_sql, buscar_ataque, cargar_ataque,
+                                cargar_ataques, como_ataque)
 from evaluador.cli import anonimizar
 from evaluador.sin_azure import eventos_detectados, falsos_conocidos, validar_ataque
 
@@ -292,24 +293,14 @@ def test_lo_publicado_coincide_con_los_resultados(tmp_path):
         assert archivo.read_text() == (pub.RAIZ / "docs" / archivo.name).read_text()
 
 
-def _evento(op, estado="Success"):
-    return {"OperationNameValue": op, "ActivityStatusValue": estado}
-
-
-def test_la_regla_de_disco_caza_la_instantanea():
-    """La variante exporta una instantánea; tras endurecerla, la regla la ve."""
-    sql = a_sql(buscar_ataque("azure.exfiltration.disk-export").regla)
-    caza = _evento("MICROSOFT.COMPUTE/SNAPSHOTS/BEGINGETACCESS/ACTION")
-    disco = _evento("MICROSOFT.COMPUTE/DISKS/BEGINGETACCESS/ACTION")
-    assert eventos_detectados(sql, [caza]) == [caza]
-    assert eventos_detectados(sql, [disco]) == [disco]  # sigue cazando el original
-    assert eventos_detectados(sql, [_evento("MICROSOFT.COMPUTE/SNAPSHOTS/READ")]) == []
-
-
-def test_la_regla_de_almacenamiento_caza_el_sas_de_cuenta():
-    sql = a_sql(buscar_ataque("azure.exfiltration.storage-sas-export").regla)
-    sas = _evento("MICROSOFT.STORAGE/STORAGEACCOUNTS/LISTACCOUNTSAS/ACTION")
-    claves = _evento("MICROSOFT.STORAGE/STORAGEACCOUNTS/LISTKEYS/ACTION")
-    assert eventos_detectados(sql, [sas]) == [sas]
-    assert eventos_detectados(sql, [claves]) == [claves]
-    assert eventos_detectados(sql, [_evento("MICROSOFT.STORAGE/STORAGEACCOUNTS/READ")]) == []
+@pytest.mark.parametrize("id_ataque, variante", [
+    ("azure.exfiltration.disk-export", "instantanea"),
+    ("azure.exfiltration.storage-sas-export", "sas-cuenta"),
+])
+def test_la_regla_detecta_la_variante_capturada(id_ataque, variante):
+    """Con el registro real de la variante: salta el evento con éxito, no el inicio."""
+    ruta = REGISTROS / id_ataque / f"variante-{variante}.json"
+    eventos = json.loads(ruta.read_text(encoding="utf-8"))["eventos"]
+    saltan = eventos_detectados(a_sql(buscar_ataque(id_ataque).regla), eventos)
+    assert [e["ActivityStatusValue"] for e in saltan] == ["Success"]
+    assert len(eventos) > 1

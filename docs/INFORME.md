@@ -4,8 +4,8 @@
 
 **10 de 10 ataques hacen saltar la alerta.**
 Pruebas del 29/12/2026 al 01/01/2027, en un laboratorio propio de Azure.
-En la última prueba de cada ataque, la alerta tardó entre 5,1 min y 12,5 min.
-Probando además otras formas de conseguir lo mismo, las reglas detectan 3 de 4.
+Cuando la alerta saltó, tardó entre 5,1 min y 18,5 min.
+Además se probaron 4 variantes, otras formas de conseguir un efecto parecido: las reglas detectan 3.
 
 ## Qué requiere atención
 
@@ -44,5 +44,6 @@ Este informe orienta: no certifica el cumplimiento de ninguna norma.
 ## Límites
 
 - Es un laboratorio con poca actividad: no mide cuántas falsas alarmas habría en una empresa.
-- Que se detecten estos ataques no significa que se detecten otros.
+- Que se detecten estos ataques no significa que se detecten otros, ni todas sus variantes.
+- Sin probar: el enlace a un almacenamiento firmado con identidad de usuario.
 - La alerta avisa, pero no detiene el ataque.

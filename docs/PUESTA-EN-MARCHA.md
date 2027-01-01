@@ -81,7 +81,7 @@ La primera vez, los registros pueden tardar más de lo normal en empezar a llega
 Para medir si una regla resiste cuando el ataque se hace de otra forma:
 
 ```bash
-uv run simulacro resistencia $A      # lanza el original y sus variantes, y las compara
+mise x -- uv run simulacro resistencia $A --salida salida/$A   # lanza el original y sus variantes
 uv run simulacro archivar $A salida/$A/resistencia.json   # guarda el resultado en resultados/
 uv run simulacro publicar            # regenera docs/panel.html y docs/INFORME.md
 ```

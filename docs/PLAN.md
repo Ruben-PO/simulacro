@@ -115,6 +115,7 @@ Lo que enseñaron los ataques a Entra ID (7 a 10):
 - [x] `runCommands/write`: **la caza** (la regla ya la cubría; confirmado con ataque real, 2 de 2)
 - [x] Instantánea de disco: **se escapa** (la regla solo mira discos, no instantáneas)
 - [x] SAS de la cuenta (`ListAccountSas`) en vez de `listKeys`: **se escapa**
+- [ ] SAS firmado con identidad de usuario, la variante prevista al principio: **sin probar**. En su lugar se probó `ListAccountSas`
 - [x] `resistencia --reutilizar-original`: evita relanzar el original cuando la limpieza de Stratus falla
 - [x] Panel e informe generados desde `resultados/`
 - [x] Un «detectado» caduca si la regla cambia después de la prueba
