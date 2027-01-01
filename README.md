@@ -6,13 +6,14 @@
 
 Un simulacro de incendio para la nube: ataca un laboratorio de Azure con técnicas reales, comprueba si salta la alerta y bloquea los cambios que rompen una detección.
 
-> **Estado:** primera detección comprobada con un ataque real el 29 de diciembre de 2026. Fase 1 terminada, y fase 2 en marcha con 2 de 10 ataques: un solo botón instala la regla, ataca, comprueba la alerta y limpia.
+> **Estado:** primera detección comprobada con un ataque real el 29 de diciembre de 2026. Fase 1 terminada, y fase 2 en marcha con 3 de 10 ataques: un solo botón instala la regla, ataca, comprueba la alerta y limpia.
 
 | Ataque | Ejecución | El registro tardó | La alerta tardó | Veredicto |
 |---|---|---|---|---|
 | Borrar un bloqueo | A mano, 29 dic 2026 | 4,1 min | 10,0 min | Detectado |
 | Borrar un bloqueo | Desde GitHub, 29 dic 2026 | 7,9 min | 10,7 min | Detectado |
 | Exportar un disco | A mano, 30 dic 2026 | 2,5 min | 9,2 min | Detectado |
+| Puerta trasera en una identidad | A mano, 1 ene 2027 | 8,7 min | 12,3 min | Detectado |
 
 ## El problema
 
@@ -43,6 +44,10 @@ El evaluador da uno de tres veredictos:
 - **Detectado:** la alerta saltó y lleva el mismo `CorrelationId` que el ataque.
 - **No detectado:** Azure registró el ataque y la regla no saltó.
 - **Sin conclusión:** el registro no llegó a tiempo, así que no se puede juzgar la regla.
+
+## Falsos positivos conocidos
+
+Azure no registra en qué emisor confía una credencial federada. Por eso, conectar GitHub con Azure deja el mismo rastro que la puerta trasera, y la regla salta en los dos casos. Los dos que dejó este laboratorio están guardados, y `validar` los cuenta en vez de esconderlos.
 
 ## La puerta en acción
 

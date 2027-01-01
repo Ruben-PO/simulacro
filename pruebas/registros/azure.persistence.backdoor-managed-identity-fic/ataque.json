@@ -1,27 +1,27 @@
 {
-  "origen": "Sintético, a partir de la documentación de Stratus. Pendiente de sustituir por la captura real.",
+  "origen": "captura real anonimizada",
   "eventos": [
     {
-      "TimeGenerated": "2027-01-01T10:00:00Z",
+      "TimeGenerated": "2027-01-01T12:40:03.6497362Z",
       "OperationName": "",
       "OperationNameValue": "MICROSOFT.MANAGEDIDENTITY/USERASSIGNEDIDENTITIES/FEDERATEDIDENTITYCREDENTIALS/WRITE",
       "ActivityStatusValue": "Start",
-      "ResourceGroup": "STRATUS-FIC-MI-ABCD",
+      "ResourceGroup": "STRATUS-FIC-MI-7DF068B7",
       "CorrelationId": "00000000-0000-0000-0000-000000000001",
       "Caller": "persona@ejemplo.com",
       "CallerIpAddress": "192.0.2.1",
-      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/stratus-fic-mi-abcd/providers/microsoft.managedidentity/userassignedidentities/stratus-victim-mi-abcd/federatedidentitycredentials/stratus-red-team-oidc-fic-abcd"
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/stratus-fic-mi-7df068b7/providers/microsoft.managedidentity/userassignedidentities/stratus-victim-mi-7df068b7/federatedidentitycredentials/stratus-red-team-oidc-fic-7df068b7"
     },
     {
-      "TimeGenerated": "2027-01-01T10:00:00Z",
+      "TimeGenerated": "2027-01-01T12:40:05.2903972Z",
       "OperationName": "",
       "OperationNameValue": "MICROSOFT.MANAGEDIDENTITY/USERASSIGNEDIDENTITIES/FEDERATEDIDENTITYCREDENTIALS/WRITE",
       "ActivityStatusValue": "Success",
-      "ResourceGroup": "STRATUS-FIC-MI-ABCD",
+      "ResourceGroup": "STRATUS-FIC-MI-7DF068B7",
       "CorrelationId": "00000000-0000-0000-0000-000000000001",
       "Caller": "persona@ejemplo.com",
       "CallerIpAddress": "192.0.2.1",
-      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/stratus-fic-mi-abcd/providers/microsoft.managedidentity/userassignedidentities/stratus-victim-mi-abcd/federatedidentitycredentials/stratus-red-team-oidc-fic-abcd"
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/stratus-fic-mi-7df068b7/providers/microsoft.managedidentity/userassignedidentities/stratus-victim-mi-7df068b7/federatedidentitycredentials/stratus-red-team-oidc-fic-7df068b7"
     }
   ]
 }

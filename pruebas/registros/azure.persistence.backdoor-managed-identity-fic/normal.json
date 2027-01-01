@@ -1,60 +1,115 @@
 {
-  "origen": "Captura real anonimizada (crear identidades), salvo los dos últimos eventos, un borrado y un intento fallido, que son sintéticos.",
+  "origen": "Captura real anonimizada (preparación y limpieza), salvo el último evento, un intento fallido, que es sintético.",
   "eventos": [
     {
-      "TimeGenerated": "2026-12-29T20:35:20.6828207Z",
+      "TimeGenerated": "2027-01-01T12:32:41.3371261Z",
       "OperationName": "",
-      "OperationNameValue": "MICROSOFT.MANAGEDIDENTITY/USERASSIGNEDIDENTITIES/WRITE",
+      "OperationNameValue": "MICROSOFT.RESOURCES/SUBSCRIPTIONS/RESOURCEGROUPS/WRITE",
       "ActivityStatusValue": "Success",
-      "ResourceGroup": "RG-SIMULACRO",
+      "ResourceGroup": "STRATUS-FIC-MI-7DF068B7",
       "CorrelationId": "00000000-0000-0000-0000-000000000001",
       "Caller": "persona@ejemplo.com",
       "CallerIpAddress": "192.0.2.1",
-      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/rg-simulacro/providers/microsoft.managedidentity/userassignedidentities/id-simulacro-atacante"
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/stratus-fic-mi-7df068b7"
     },
     {
-      "TimeGenerated": "2026-12-29T20:35:20.834842Z",
+      "TimeGenerated": "2027-01-01T12:33:10.2518782Z",
       "OperationName": "",
       "OperationNameValue": "MICROSOFT.MANAGEDIDENTITY/USERASSIGNEDIDENTITIES/WRITE",
       "ActivityStatusValue": "Success",
-      "ResourceGroup": "RG-SIMULACRO",
+      "ResourceGroup": "STRATUS-FIC-MI-7DF068B7",
       "CorrelationId": "00000000-0000-0000-0000-000000000001",
       "Caller": "persona@ejemplo.com",
       "CallerIpAddress": "192.0.2.1",
-      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/rg-simulacro/providers/microsoft.managedidentity/userassignedidentities/id-simulacro-evaluador"
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/stratus-fic-mi-7df068b7/providers/microsoft.managedidentity/userassignedidentities/stratus-victim-mi-7df068b7"
     },
     {
-      "TimeGenerated": "2026-12-29T20:45:20.5193375Z",
+      "TimeGenerated": "2027-01-01T12:33:25.5266374Z",
       "OperationName": "",
-      "OperationNameValue": "MICROSOFT.MANAGEDIDENTITY/USERASSIGNEDIDENTITIES/WRITE",
+      "OperationNameValue": "MICROSOFT.STORAGE/STORAGEACCOUNTS/WRITE",
       "ActivityStatusValue": "Success",
-      "ResourceGroup": "RG-SIMULACRO",
+      "ResourceGroup": "STRATUS-FIC-MI-7DF068B7",
       "CorrelationId": "00000000-0000-0000-0000-000000000001",
       "Caller": "persona@ejemplo.com",
       "CallerIpAddress": "192.0.2.1",
-      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/rg-simulacro/providers/microsoft.managedidentity/userassignedidentities/id-simulacro-atacante"
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/stratus-fic-mi-7df068b7/providers/microsoft.storage/storageaccounts/stratusficmi7df068b7"
     },
     {
-      "TimeGenerated": "2026-12-29T20:45:21.4937227Z",
+      "TimeGenerated": "2027-01-01T12:33:27.0600032Z",
       "OperationName": "",
-      "OperationNameValue": "MICROSOFT.MANAGEDIDENTITY/USERASSIGNEDIDENTITIES/WRITE",
+      "OperationNameValue": "MICROSOFT.STORAGE/STORAGEACCOUNTS/LISTKEYS/ACTION",
       "ActivityStatusValue": "Success",
-      "ResourceGroup": "RG-SIMULACRO",
+      "ResourceGroup": "STRATUS-FIC-MI-7DF068B7",
       "CorrelationId": "00000000-0000-0000-0000-000000000001",
       "Caller": "persona@ejemplo.com",
       "CallerIpAddress": "192.0.2.1",
-      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/rg-simulacro/providers/microsoft.managedidentity/userassignedidentities/id-simulacro-evaluador"
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/stratus-fic-mi-7df068b7/providers/microsoft.storage/storageaccounts/stratusficmi7df068b7"
     },
     {
-      "TimeGenerated": "2027-01-01T10:00:00Z",
+      "TimeGenerated": "2027-01-01T12:34:33.7842873Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.AUTHORIZATION/ROLEASSIGNMENTS/WRITE",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "STRATUS-FIC-MI-7DF068B7",
+      "CorrelationId": "00000000-0000-0000-0000-000000000001",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/stratus-fic-mi-7df068b7/providers/microsoft.storage/storageaccounts/stratusficmi7df068b7/providers/microsoft.authorization/roleassignments/00000000-0000-0000-0000-000000000003"
+    },
+    {
+      "TimeGenerated": "2027-01-01T12:41:40.41534Z",
       "OperationName": "",
       "OperationNameValue": "MICROSOFT.MANAGEDIDENTITY/USERASSIGNEDIDENTITIES/FEDERATEDIDENTITYCREDENTIALS/DELETE",
       "ActivityStatusValue": "Success",
-      "ResourceGroup": "STRATUS-FIC-MI-ABCD",
-      "CorrelationId": "00000000-0000-0000-0000-000000000003",
+      "ResourceGroup": "STRATUS-FIC-MI-7DF068B7",
+      "CorrelationId": "00000000-0000-0000-0000-000000000004",
       "Caller": "persona@ejemplo.com",
       "CallerIpAddress": "192.0.2.1",
-      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000004/resourcegroups/stratus-fic-mi-abcd/providers/microsoft.managedidentity/userassignedidentities/stratus-victim-mi-abcd/federatedidentitycredentials/stratus-red-team-oidc-fic-abcd"
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/stratus-fic-mi-7df068b7/providers/microsoft.managedidentity/userassignedidentities/stratus-victim-mi-7df068b7/federatedidentitycredentials/stratus-red-team-oidc-fic-7df068b7"
+    },
+    {
+      "TimeGenerated": "2027-01-01T12:42:21.7845575Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.AUTHORIZATION/ROLEASSIGNMENTS/DELETE",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "STRATUS-FIC-MI-7DF068B7",
+      "CorrelationId": "00000000-0000-0000-0000-000000000005",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/stratus-fic-mi-7df068b7/providers/microsoft.storage/storageaccounts/stratusficmi7df068b7/providers/microsoft.authorization/roleassignments/00000000-0000-0000-0000-000000000003"
+    },
+    {
+      "TimeGenerated": "2027-01-01T12:42:24.0806864Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.STORAGE/STORAGEACCOUNTS/DELETE",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "STRATUS-FIC-MI-7DF068B7",
+      "CorrelationId": "00000000-0000-0000-0000-000000000005",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/stratus-fic-mi-7df068b7/providers/microsoft.storage/storageaccounts/stratusficmi7df068b7"
+    },
+    {
+      "TimeGenerated": "2027-01-01T12:42:25.0877601Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.MANAGEDIDENTITY/USERASSIGNEDIDENTITIES/DELETE",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "STRATUS-FIC-MI-7DF068B7",
+      "CorrelationId": "00000000-0000-0000-0000-000000000005",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/stratus-fic-mi-7df068b7/providers/microsoft.managedidentity/userassignedidentities/stratus-victim-mi-7df068b7"
+    },
+    {
+      "TimeGenerated": "2027-01-01T12:42:38.9577191Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.RESOURCES/SUBSCRIPTIONS/RESOURCEGROUPS/DELETE",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "STRATUS-FIC-MI-7DF068B7",
+      "CorrelationId": "00000000-0000-0000-0000-000000000005",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/stratus-fic-mi-7df068b7"
     },
     {
       "TimeGenerated": "2027-01-01T10:00:00Z",
@@ -62,10 +117,10 @@
       "OperationNameValue": "MICROSOFT.MANAGEDIDENTITY/USERASSIGNEDIDENTITIES/FEDERATEDIDENTITYCREDENTIALS/WRITE",
       "ActivityStatusValue": "Failure",
       "ResourceGroup": "STRATUS-FIC-MI-ABCD",
-      "CorrelationId": "00000000-0000-0000-0000-000000000005",
+      "CorrelationId": "00000000-0000-0000-0000-000000000006",
       "Caller": "persona@ejemplo.com",
       "CallerIpAddress": "192.0.2.1",
-      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000004/resourcegroups/stratus-fic-mi-abcd/providers/microsoft.managedidentity/userassignedidentities/stratus-victim-mi-abcd/federatedidentitycredentials/stratus-red-team-oidc-fic-abcd"
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000007/resourcegroups/stratus-fic-mi-abcd/providers/microsoft.managedidentity/userassignedidentities/stratus-victim-mi-abcd/federatedidentitycredentials/stratus-red-team-oidc-fic-abcd"
     }
   ]
 }
