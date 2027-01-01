@@ -5,14 +5,10 @@
 **10 de 10 ataques hacen saltar la alerta.**
 Pruebas del 29/12/2026 al 01/01/2027, en un laboratorio propio de Azure.
 En la última prueba de cada ataque, la alerta tardó entre 5,1 min y 12,5 min.
-Probando además otras formas de conseguir lo mismo, las reglas detectan 1 de 4.
+Probando además otras formas de conseguir lo mismo, las reglas detectan 3 de 4.
 
 ## Qué requiere atención
 
-- **Exportar un disco con un enlace**: detectado, con un hueco.
-  - Se escapa: Exportar una instantánea del disco.
-- **Generar un enlace a un almacenamiento**: detectado, con un hueco.
-  - Se escapa: Pedir un SAS de la cuenta en vez de las claves.
 - **Borrar un bloqueo de recursos**: detectado, con un hueco.
   - Se escapa: Rebajar el bloqueo de solo lectura a «no borrar».
 
@@ -22,8 +18,8 @@ Probando además otras formas de conseguir lo mismo, las reglas detectan 1 de 4.
 |---|---|---|---|
 | Ejecutar código con una extensión | Detectado | Alguien instala código en un servidor con el máximo permiso | Aislar la máquina y retirar la extensión |
 | Ejecutar órdenes en una máquina | Detectado | Alguien ejecuta órdenes en un servidor con el máximo permiso | Aislar la máquina y revisar la orden ejecutada |
-| Exportar un disco con un enlace | Detectado, con un hueco | Alguien puede descargar un disco entero con sus datos | Revocar el acceso al disco y averiguar quién lo pidió |
-| Generar un enlace a un almacenamiento | Detectado, con un hueco | Con las claves se pueden leer o copiar los datos del almacenamiento | Renovar las claves y revisar los accesos |
+| Exportar un disco con un enlace | Detectado | Alguien puede descargar un disco entero con sus datos | Revocar el acceso al disco y averiguar quién lo pidió |
+| Generar un enlace a un almacenamiento | Detectado | Con las claves se pueden leer o copiar los datos del almacenamiento | Renovar las claves y revisar los accesos |
 | Borrar un bloqueo de recursos | Detectado, con un hueco | Se pierde la protección que impide borrar copias o datos | Reponer el bloqueo y revisar qué se borró después |
 | Dejar una puerta trasera en una identidad | Detectado | Un tercero puede entrar sin contraseña como una identidad de la empresa | Quitar la confianza añadida y revisar qué hizo la identidad |
 | Tomar el control de todas las suscripciones | Detectado | Una sola cuenta pasa a controlar los permisos de todas las suscripciones | Retirar el acceso y comprobar que la cuenta no está robada |

@@ -24,14 +24,16 @@ Un simulacro de incendio para la nube: ataca un laboratorio de Azure con técnic
 
 **Variantes.** Cambiando de método para conseguir lo mismo, tres reglas tienen un punto ciego y una no:
 
-| Regla | Variante probada | ¿La caza? |
-|---|---|---|
-| Borrar un bloqueo | Rebajarlo a «no borrar» (`locks/write`) | No |
-| Exportar un disco | Exportar una instantánea del disco | No |
-| Generar un enlace a un almacenamiento | Pedir un SAS de la cuenta, sin las claves | No |
-| Ejecutar órdenes en una máquina | `runCommands/write` en vez de `runCommand` | **Sí** |
+Probar con variantes destapó tres puntos ciegos. Dos se cerraron ampliando la regla; el del bloqueo se deja a propósito:
 
-La «resistencia» de una regla es cuántas de esas formas detecta. La mide `simulacro resistencia`, con ataques reales.
+| Regla | Variante probada | Antes | Ahora |
+|---|---|---|---|
+| Ejecutar órdenes en una máquina | `runCommands/write` en vez de `runCommand` | Detectada | Detectada |
+| Exportar un disco | Exportar una instantánea del disco | Se escapaba | **Detectada** |
+| Generar un enlace a un almacenamiento | Pedir un SAS de la cuenta, sin las claves | Se escapaba | **Detectada** |
+| Borrar un bloqueo | Rebajarlo a «no borrar» (`locks/write`) | Se escapa | Se escapa (a propósito) |
+
+El bloqueo no se cubre porque crear un bloqueo legítimo es la misma operación (`locks/write`): la regla saltaría a todas horas. La «resistencia» de una regla —cuántas de esas formas detecta— la mide `simulacro resistencia` con ataques reales.
 
 El historial completo, con los intentos fallidos, está en [`resultados/`](resultados/). De ahí salen el [informe para dirección](docs/INFORME.md) y el panel (`docs/panel.html`, se abre en el navegador).
 

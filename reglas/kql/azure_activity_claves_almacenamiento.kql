@@ -1,2 +1,2 @@
 AzureActivity
-| where OperationNameValue =~ "MICROSOFT.STORAGE/STORAGEACCOUNTS/LISTKEYS/ACTION" and (ActivityStatusValue in~ ("Success", "Succeeded"))
+| where (OperationNameValue in~ ("MICROSOFT.STORAGE/STORAGEACCOUNTS/LISTKEYS/ACTION", "MICROSOFT.STORAGE/STORAGEACCOUNTS/LISTACCOUNTSAS/ACTION")) and (ActivityStatusValue in~ ("Success", "Succeeded"))

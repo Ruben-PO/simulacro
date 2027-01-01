@@ -267,6 +267,19 @@ def test_un_detectado_caduca_si_cambia_la_regla():
     assert pub.estado("a", [], None) == pub.SIN_PROBAR
 
 
+def test_la_resistencia_da_por_probado_el_original_con_la_regla_de_hoy():
+    """Tras endurecer una regla, la resistencia basta: no hace falta repetir la prueba suelta."""
+    vieja = {"veredicto": ev.DETECTADO, "huella_regla": "vieja"}
+    medida = {"huella_regla": "nueva", "casos": [
+        {"id": "original", "veredicto": ev.DETECTADO},
+        {"id": "variante", "veredicto": ev.DETECTADO}]}
+    assert pub.estado("nueva", [vieja], medida) == ev.DETECTADO
+    hueco = {"huella_regla": "nueva", "casos": [
+        {"id": "original", "veredicto": ev.DETECTADO},
+        {"id": "variante", "veredicto": ev.NO_DETECTADO}]}
+    assert pub.estado("nueva", [vieja], hueco) == pub.HUECO
+
+
 def test_archivar_no_publica_campos_desconocidos(tmp_path):
     archivo = pub.archivar({"ataque": ATAQUE.id, "inicio": EJECUCION["inicio"],
                             "suscripcion": "secreta"}, ATAQUE.regla, tmp_path)
@@ -277,3 +290,26 @@ def test_lo_publicado_coincide_con_los_resultados(tmp_path):
     """Como con el KQL: si alguien edita el panel a mano, la puerta lo rechaza."""
     for archivo in pub.publicar(tmp_path):
         assert archivo.read_text() == (pub.RAIZ / "docs" / archivo.name).read_text()
+
+
+def _evento(op, estado="Success"):
+    return {"OperationNameValue": op, "ActivityStatusValue": estado}
+
+
+def test_la_regla_de_disco_caza_la_instantanea():
+    """La variante exporta una instantánea; tras endurecerla, la regla la ve."""
+    sql = a_sql(buscar_ataque("azure.exfiltration.disk-export").regla)
+    caza = _evento("MICROSOFT.COMPUTE/SNAPSHOTS/BEGINGETACCESS/ACTION")
+    disco = _evento("MICROSOFT.COMPUTE/DISKS/BEGINGETACCESS/ACTION")
+    assert eventos_detectados(sql, [caza]) == [caza]
+    assert eventos_detectados(sql, [disco]) == [disco]  # sigue cazando el original
+    assert eventos_detectados(sql, [_evento("MICROSOFT.COMPUTE/SNAPSHOTS/READ")]) == []
+
+
+def test_la_regla_de_almacenamiento_caza_el_sas_de_cuenta():
+    sql = a_sql(buscar_ataque("azure.exfiltration.storage-sas-export").regla)
+    sas = _evento("MICROSOFT.STORAGE/STORAGEACCOUNTS/LISTACCOUNTSAS/ACTION")
+    claves = _evento("MICROSOFT.STORAGE/STORAGEACCOUNTS/LISTKEYS/ACTION")
+    assert eventos_detectados(sql, [sas]) == [sas]
+    assert eventos_detectados(sql, [claves]) == [claves]
+    assert eventos_detectados(sql, [_evento("MICROSOFT.STORAGE/STORAGEACCOUNTS/READ")]) == []

@@ -2,9 +2,10 @@ title: Claves de un almacenamiento de Azure consultadas
 id: eb8d2dcb-2e00-4fcf-993e-cbc377a00fe3
 status: experimental
 description: |
-    Detecta que alguien ha pedido las claves de una cuenta de almacenamiento. Con
-    ellas se firman enlaces (SAS) que dan acceso a los datos desde cualquier
-    sitio, y crear esos enlaces no deja rastro en Azure Activity.
+    Detecta que alguien ha pedido las claves de una cuenta de almacenamiento, o un
+    SAS de la cuenta directamente (ListAccountSas). Con cualquiera de los dos se
+    accede a los datos desde cualquier sitio; pedir el SAS de la cuenta es otra
+    forma de conseguir lo mismo sin tocar las claves.
     Muchas herramientas legítimas piden las claves a diario: la alerta sirve para
     investigar junto con otras, no para actuar por sí sola.
 references:
@@ -20,7 +21,9 @@ logsource:
     service: activitylogs
 detection:
     selection:
-        operationName: MICROSOFT.STORAGE/STORAGEACCOUNTS/LISTKEYS/ACTION
+        operationName:
+            - MICROSOFT.STORAGE/STORAGEACCOUNTS/LISTKEYS/ACTION
+            - MICROSOFT.STORAGE/STORAGEACCOUNTS/LISTACCOUNTSAS/ACTION
         resultType:
             - Success
             - Succeeded

@@ -62,15 +62,25 @@ def ultimo_original(ataque_id: str, huella_regla: str, origen: Path = RESULTADOS
 
 
 def estado(huella_actual: str, pruebas: list[dict], medida: dict | None) -> str:
-    """El último resultado manda, y solo vale si probó la regla de hoy."""
-    if not pruebas:
+    """El último resultado manda, y solo vale si probó la regla de hoy.
+
+    Una medición de resistencia con la regla de hoy también prueba el original
+    (es uno de sus casos): así, tras endurecer una regla, basta la resistencia
+    para dar el ataque por detectado sin repetir la prueba suelta.
+    """
+    medida_actual = medida if medida and medida["huella_regla"] == huella_actual else None
+    evidencia = [p for p in pruebas if p["huella_regla"] == huella_actual]
+    if medida_actual:
+        original = next((c for c in medida_actual["casos"] if c.get("id") == "original"), None)
+        if original:
+            evidencia.append(original)
+    if not pruebas and not medida:
         return SIN_PROBAR
-    if pruebas[-1]["huella_regla"] != huella_actual:
-        return CAMBIADA
-    if pruebas[-1]["veredicto"] != DETECTADO:
-        return pruebas[-1]["veredicto"]
-    if medida and medida["huella_regla"] == huella_actual and any(
-            c["veredicto"] == NO_DETECTADO for c in medida["casos"]):
+    if not evidencia:
+        return CAMBIADA  # hay resultados, pero todos con una regla anterior
+    if evidencia[-1]["veredicto"] != DETECTADO:
+        return evidencia[-1]["veredicto"]
+    if medida_actual and any(c["veredicto"] == NO_DETECTADO for c in medida_actual["casos"]):
         return HUECO
     return DETECTADO
 

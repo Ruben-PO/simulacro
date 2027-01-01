@@ -22,14 +22,16 @@ A fire drill for the cloud: it attacks an Azure lab with real techniques, checks
 
 **Variants.** Switching method to achieve the same thing, three rules have a blind spot and one does not:
 
-| Rule | Variant tried | Caught? |
-|---|---|---|
-| Delete a lock | Downgrade it to "cannot delete" (`locks/write`) | No |
-| Export a disk | Export a snapshot of the disk instead | No |
-| Generate a link to storage | Ask for an account SAS, no keys | No |
-| Run commands on a VM | `runCommands/write` instead of `runCommand` | **Yes** |
+Testing with variants exposed three blind spots. Two were closed by widening the rule; the lock one is left on purpose:
 
-A rule's "resistance" is how many of those forms it catches. `simulacro resistencia` measures it with real attacks.
+| Rule | Variant tried | Before | Now |
+|---|---|---|---|
+| Run commands on a VM | `runCommands/write` instead of `runCommand` | Caught | Caught |
+| Export a disk | Export a snapshot of the disk instead | Escaped | **Caught** |
+| Generate a link to storage | Ask for an account SAS, no keys | Escaped | **Caught** |
+| Delete a lock | Downgrade it to "cannot delete" (`locks/write`) | Escapes | Escapes (on purpose) |
+
+The lock is not covered because creating a legitimate lock is the same operation (`locks/write`): the rule would fire constantly. A rule's "resistance" — how many of those forms it catches — is measured by `simulacro resistencia` with real attacks.
 
 The full history, failed attempts included, is in [`resultados/`](resultados/). It feeds the [management report](docs/INFORME.md) and the dashboard (`docs/panel.html`, open it in a browser), both in Spanish.
 

@@ -108,10 +108,10 @@ Lo que enseñaron los ataques a Entra ID (7 a 10):
 
 - [x] Medir la resistencia de una regla con ataques reales
 - [x] Rebajar un bloqueo: **se escapa**. Resistencia de la regla 1: 1 de 2
-- [ ] **Decisión pendiente (de Rubén): endurecer las reglas con puntos ciegos.** Tres de cuatro se escapan:
-  - Bloqueo → `locks/write`: cubrirlo daría falsos positivos, porque crear un bloqueo legítimo es la misma operación. Mejor dejarlo documentado.
-  - Disco → instantánea (`snapshots/beginGetAccess`): cubrirlo es limpio y de bajo riesgo; exportar una instantánea es tan sospechoso como exportar el disco.
-  - Almacenamiento → `ListAccountSas`: cubrirlo es limpio; pedir un SAS de la cuenta es tan sospechoso como pedir las claves.
+- [x] **Endurecidas las reglas con punto ciego cerrable**, y re-medidas en vivo a 2 de 2:
+  - Disco → ahora cubre `snapshots/beginGetAccess` (exportar una instantánea).
+  - Almacenamiento → ahora cubre `ListAccountSas` (pedir un SAS de la cuenta).
+  - Bloqueo → **no** se cubre a propósito: crear un bloqueo legítimo es la misma operación (`locks/write`) y daría falsos positivos. Queda documentado.
 - [x] `runCommands/write`: **la caza** (la regla ya la cubría; confirmado con ataque real, 2 de 2)
 - [x] Instantánea de disco: **se escapa** (la regla solo mira discos, no instantáneas)
 - [x] SAS de la cuenta (`ListAccountSas`) en vez de `listKeys`: **se escapa**

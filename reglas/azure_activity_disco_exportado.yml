@@ -3,8 +3,9 @@ id: 4177eba1-a269-4e17-9bf4-1e334ef70249
 status: experimental
 description: |
     Detecta que alguien ha generado un enlace temporal (SAS) para descargar un
-    disco. Con ese enlace se copia el disco entero desde cualquier sitio, sin
-    iniciar sesión en Azure.
+    disco o una instantánea. Con ese enlace se copian los datos enteros desde
+    cualquier sitio, sin iniciar sesión en Azure. Se vigilan las dos operaciones:
+    exportar la instantánea es otra forma de sacar lo mismo.
 references:
     - https://stratus-red-team.cloud/attack-techniques/azure/azure.exfiltration.disk-export/
 author: Ruben-PO
@@ -17,12 +18,14 @@ logsource:
     service: activitylogs
 detection:
     selection:
-        operationName: MICROSOFT.COMPUTE/DISKS/BEGINGETACCESS/ACTION
+        operationName:
+            - MICROSOFT.COMPUTE/DISKS/BEGINGETACCESS/ACTION
+            - MICROSOFT.COMPUTE/SNAPSHOTS/BEGINGETACCESS/ACTION
         resultType:
             - Success
             - Succeeded
     condition: selection
 falsepositives:
-    - Copias de seguridad o migraciones que exportan discos
+    - Copias de seguridad o migraciones que exportan discos o instantáneas
     - Un administrador que descarga un disco desde el portal
 level: high

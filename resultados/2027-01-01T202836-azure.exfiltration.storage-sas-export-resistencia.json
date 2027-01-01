@@ -1,0 +1,26 @@
+{
+  "ataque": "azure.exfiltration.storage-sas-export",
+  "inicio": "2027-01-01T20:28:36.427784+00:00",
+  "nombre": "Generar un enlace a un almacenamiento",
+  "regla": "Claves de un almacenamiento de Azure consultadas",
+  "resistencia": 1.0,
+  "detectadas": 2,
+  "lanzadas": 2,
+  "casos": [
+    {
+      "id": "original",
+      "nombre": "Generar un enlace a un almacenamiento",
+      "veredicto": "detectado",
+      "retraso_registro_s": 279,
+      "retraso_alerta_s": 706
+    },
+    {
+      "id": "sas-cuenta",
+      "nombre": "Pedir un SAS de la cuenta en vez de las claves",
+      "veredicto": "detectado",
+      "retraso_registro_s": 449,
+      "retraso_alerta_s": 853
+    }
+  ],
+  "huella_regla": "bdda742485c5"
+}
