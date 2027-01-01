@@ -20,7 +20,16 @@ A fire drill for the cloud: it attacks an Azure lab with real techniques, checks
 | Backdoor an application (FIC) | Manual, 1 Jan 2027 | 2.4 min | 12.3 min | Detected |
 | Take over every subscription | Manual, 1 Jan 2027 | 2.8 min | 5.1 min | Detected |
 
-**Variants:** the lock rule catches a deleted lock, but not one downgraded from read-only to "cannot delete". It catches 1 of 2 forms.
+**Variants.** Switching method to achieve the same thing, three rules have a blind spot and one does not:
+
+| Rule | Variant tried | Caught? |
+|---|---|---|
+| Delete a lock | Downgrade it to "cannot delete" (`locks/write`) | No |
+| Export a disk | Export a snapshot of the disk instead | No |
+| Generate a link to storage | Ask for an account SAS, no keys | No |
+| Run commands on a VM | `runCommands/write` instead of `runCommand` | **Yes** |
+
+A rule's "resistance" is how many of those forms it catches. `simulacro resistencia` measures it with real attacks.
 
 The full history, failed attempts included, is in [`resultados/`](resultados/). It feeds the [management report](docs/INFORME.md) and the dashboard (`docs/panel.html`, open it in a browser), both in Spanish.
 

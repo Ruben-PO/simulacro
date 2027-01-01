@@ -22,7 +22,16 @@ Un simulacro de incendio para la nube: ataca un laboratorio de Azure con técnic
 | Puerta trasera en una aplicación (FIC) | A mano, 1 ene 2027 | 2,4 min | 12,3 min | Detectado |
 | Tomar el control de todas las suscripciones | A mano, 1 ene 2027 | 2,8 min | 5,1 min | Detectado |
 
-**Variantes:** la regla del bloqueo detecta que se borre, pero no que se rebaje de «solo lectura» a «no borrar». Detecta 1 de 2 formas.
+**Variantes.** Cambiando de método para conseguir lo mismo, tres reglas tienen un punto ciego y una no:
+
+| Regla | Variante probada | ¿La caza? |
+|---|---|---|
+| Borrar un bloqueo | Rebajarlo a «no borrar» (`locks/write`) | No |
+| Exportar un disco | Exportar una instantánea del disco | No |
+| Generar un enlace a un almacenamiento | Pedir un SAS de la cuenta, sin las claves | No |
+| Ejecutar órdenes en una máquina | `runCommands/write` en vez de `runCommand` | **Sí** |
+
+La «resistencia» de una regla es cuántas de esas formas detecta. La mide `simulacro resistencia`, con ataques reales.
 
 El historial completo, con los intentos fallidos, está en [`resultados/`](resultados/). De ahí salen el [informe para dirección](docs/INFORME.md) y el panel (`docs/panel.html`, se abre en el navegador).
 

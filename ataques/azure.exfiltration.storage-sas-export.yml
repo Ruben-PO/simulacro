@@ -10,3 +10,10 @@ rastro:
 # Textos del informe para dirección.
 riesgo: Con las claves se pueden leer o copiar los datos del almacenamiento
 accion: Renovar las claves y revisar los accesos
+variantes:
+  - id: sas-cuenta
+    nombre: Pedir un SAS de la cuenta en vez de las claves
+    lanzador: sas_de_cuenta
+    rastro:
+      operacion: MICROSOFT.STORAGE/STORAGEACCOUNTS/LISTACCOUNTSAS/ACTION
+      prefijo_grupo: srt-sas-variante-

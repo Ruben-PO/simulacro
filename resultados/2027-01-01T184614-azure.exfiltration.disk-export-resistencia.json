@@ -1,0 +1,25 @@
+{
+  "ataque": "azure.exfiltration.disk-export",
+  "inicio": "2027-01-01T18:46:14.653843+00:00",
+  "nombre": "Exportar un disco con un enlace",
+  "regla": "Disco de Azure exportado con un enlace",
+  "resistencia": 0.5,
+  "detectadas": 1,
+  "lanzadas": 2,
+  "casos": [
+    {
+      "id": "original",
+      "nombre": "Exportar un disco con un enlace",
+      "veredicto": "detectado",
+      "retraso_registro_s": 412,
+      "retraso_alerta_s": 855
+    },
+    {
+      "id": "instantanea",
+      "nombre": "Exportar una instantánea del disco",
+      "veredicto": "no_detectado",
+      "retraso_registro_s": 340
+    }
+  ],
+  "huella_regla": "7fc038402ca8"
+}

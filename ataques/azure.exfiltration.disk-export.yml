@@ -7,3 +7,10 @@ rastro:
 # Textos del informe para dirección.
 riesgo: Alguien puede descargar un disco entero con sus datos
 accion: Revocar el acceso al disco y averiguar quién lo pidió
+variantes:
+  - id: instantanea
+    nombre: Exportar una instantánea del disco
+    lanzador: instantanea_de_disco
+    rastro:
+      operacion: MICROSOFT.COMPUTE/SNAPSHOTS/BEGINGETACCESS/ACTION
+      prefijo_grupo: srt-disco-variante-

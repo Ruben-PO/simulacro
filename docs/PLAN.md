@@ -108,8 +108,14 @@ Lo que enseñaron los ataques a Entra ID (7 a 10):
 
 - [x] Medir la resistencia de una regla con ataques reales
 - [x] Rebajar un bloqueo: **se escapa**. Resistencia de la regla 1: 1 de 2
-- [ ] Decidir si la regla 1 debe cubrirlo: crear un bloqueo legítimo también es `locks/write`, y Azure Activity no siempre permite distinguirlos
-- [ ] `runCommands/write`, instantánea de disco y SAS con identidad de usuario
+- [ ] **Decisión pendiente (de Rubén): endurecer las reglas con puntos ciegos.** Tres de cuatro se escapan:
+  - Bloqueo → `locks/write`: cubrirlo daría falsos positivos, porque crear un bloqueo legítimo es la misma operación. Mejor dejarlo documentado.
+  - Disco → instantánea (`snapshots/beginGetAccess`): cubrirlo es limpio y de bajo riesgo; exportar una instantánea es tan sospechoso como exportar el disco.
+  - Almacenamiento → `ListAccountSas`: cubrirlo es limpio; pedir un SAS de la cuenta es tan sospechoso como pedir las claves.
+- [x] `runCommands/write`: **la caza** (la regla ya la cubría; confirmado con ataque real, 2 de 2)
+- [x] Instantánea de disco: **se escapa** (la regla solo mira discos, no instantáneas)
+- [x] SAS de la cuenta (`ListAccountSas`) en vez de `listKeys`: **se escapa**
+- [x] `resistencia --reutilizar-original`: evita relanzar el original cuando la limpieza de Stratus falla
 - [x] Panel e informe generados desde `resultados/`
 - [x] Un «detectado» caduca si la regla cambia después de la prueba
 

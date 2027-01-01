@@ -7,3 +7,10 @@ rastro:
 # Textos del informe para dirección.
 riesgo: Alguien ejecuta órdenes en un servidor con el máximo permiso
 accion: Aislar la máquina y revisar la orden ejecutada
+variantes:
+  - id: runcommands
+    nombre: Ejecutar la orden con runCommands/write
+    lanzador: orden_con_runcommands
+    rastro:
+      operacion: MICROSOFT.COMPUTE/VIRTUALMACHINES/RUNCOMMANDS/WRITE
+      prefijo_grupo: srt-orden-variante-

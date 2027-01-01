@@ -246,6 +246,18 @@ def test_resistencia_cuenta_la_variante_que_se_escapa():
     assert r["resistencia"] == 0.5 and "50%" in ev.resumen_resistencia_markdown(r)
 
 
+def test_resistencia_reutiliza_un_original_sin_consultarlo():
+    """El original resuelto no llega a Azure; solo se consulta la variante."""
+    variante = como_ataque(ATAQUE, ATAQUE.variantes[0])
+    casos = [{"id": "original", "nombre": "a", "ejecucion": {"inicio": EJECUCION["inicio"]},
+              "resuelto": {"inicio": EJECUCION["inicio"], "veredicto": ev.DETECTADO,
+                           "retraso_alerta_s": 600}},
+             {"id": "rebajar", "nombre": "b", "ataque": variante, "ejecucion": EJECUCION}]
+    azure = AzureFalso([RASTRO, [alerta(CORR)]])  # una sola ronda: solo la variante
+    r = ev.resistencia(azure, ATAQUE, casos, dormir=lambda _: None)
+    assert r["resistencia"] == 1.0 and r["casos"][0]["retraso_alerta_s"] == 600
+
+
 def test_un_detectado_caduca_si_cambia_la_regla():
     prueba = {"veredicto": ev.DETECTADO, "huella_regla": "a"}
     escapa = {"huella_regla": "a", "casos": [{"veredicto": ev.NO_DETECTADO}]}

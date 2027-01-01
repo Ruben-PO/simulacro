@@ -11,7 +11,7 @@ from .ataque import atacar
 from .azure import Azure, ErrorAzure
 from .catalogo import (ACTIVIDAD, ENTRA, a_kql, buscar_ataque, cargar_ataques,
                         como_ataque, leer_regla, tabla)
-from .publicar import archivar, publicar
+from .publicar import archivar, huella, publicar, ultimo_original
 from .sin_azure import falsos_conocidos, reglas_huerfanas, ruta_kql, validar_ataque
 from .variante import lanzar_variante
 
@@ -103,9 +103,20 @@ def resistencia(args) -> int:
     azure.instalar_regla(ev.cuerpo_regla(ataque))
     casos = []
     try:
-        ej = atacar(ataque)
-        casos.append({"id": "original", "nombre": ataque.nombre, "ataque": ataque,
-                      "ejecucion": {**ej, "ataque": ataque.id}})
+        if args.reutilizar_original:
+            previo = ultimo_original(ataque.id, huella(ataque.regla))
+            if not previo:
+                raise ValueError("no hay un original detectado con esta regla en resultados/; "
+                                 "lánzalo sin --reutilizar-original")
+            casos.append({"id": "original", "nombre": ataque.nombre,
+                          "ejecucion": {"inicio": previo["inicio"]},
+                          "resuelto": {k: previo[k] for k in
+                                       ("inicio", "veredicto", "retraso_registro_s", "retraso_alerta_s")
+                                       if k in previo}})
+        else:
+            ej = atacar(ataque)
+            casos.append({"id": "original", "nombre": ataque.nombre, "ataque": ataque,
+                          "ejecucion": {**ej, "ataque": ataque.id}})
         for v in ataque.variantes:
             ej = lanzar_variante(azure, v)
             atq = como_ataque(ataque, v)
@@ -197,6 +208,8 @@ def main() -> None:
     e.add_argument("--limite", type=int, default=45, help="minutos de espera")
     r = orden("resistencia", resistencia, "mide cuántas variantes detecta la regla", True, True)
     r.add_argument("--limite", type=int, default=20, help="minutos de espera")
+    r.add_argument("--reutilizar-original", action="store_true",
+                   help="usa el último original detectado de resultados/ en vez de relanzarlo")
     orden("capturar", capturar, "guarda los registros del ataque, anonimizados", True, True)
     g = orden("archivar", guardar_resultado, "añade un resultado al historial público", True)
     g.add_argument("archivo", type=Path, help="resultado.json o resistencia.json")

@@ -146,8 +146,11 @@ def resistencia(azure, ataque, casos: list[dict], limite_min: int = 20,
     en cada ronda, así la espera es la de uno, no la suma.
     """
     titulo = leer_regla(ataque.regla).title
-    pendientes = {c["id"]: c for c in casos}
-    hecho: dict[str, dict] = {}
+    # Un caso con "resuelto" trae ya su veredicto (p. ej. el original reutilizado
+    # de una prueba anterior): no se vuelve a consultar ni a lanzar.
+    hecho: dict[str, dict] = {c["id"]: {"id": c["id"], "nombre": c["nombre"], **c["resuelto"]}
+                             for c in casos if "resuelto" in c}
+    pendientes = {c["id"]: c for c in casos if "resuelto" not in c}
     limite = reloj() + limite_min * 60
     while pendientes:
         for cid, caso in list(pendientes.items()):
@@ -163,7 +166,8 @@ def resistencia(azure, ataque, casos: list[dict], limite_min: int = 20,
     resultados = [hecho[c["id"]] for c in casos]
     detectadas = sum(r["veredicto"] == DETECTADO for r in resultados)
     return {
-        "ataque": ataque.id, "inicio": casos[0]["ejecucion"]["inicio"],
+        "ataque": ataque.id, "inicio": casos[0]["ejecucion"].get("inicio")
+        or casos[0].get("resuelto", {}).get("inicio"),
         "nombre": ataque.nombre, "regla": titulo,
         "resistencia": round(detectadas / len(resultados), 2),
         "detectadas": detectadas, "lanzadas": len(resultados), "casos": resultados,

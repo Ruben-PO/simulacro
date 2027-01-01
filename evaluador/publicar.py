@@ -53,6 +53,14 @@ def leer_resultados(origen: Path = RESULTADOS) -> list[dict]:
     return sorted(datos, key=lambda r: r["inicio"])
 
 
+def ultimo_original(ataque_id: str, huella_regla: str, origen: Path = RESULTADOS) -> dict | None:
+    """El último ataque (no variante) detectado con esta misma regla, si lo hay."""
+    propios = [r for r in leer_resultados(origen)
+               if r["ataque"] == ataque_id and "casos" not in r
+               and r.get("veredicto") == DETECTADO and r.get("huella_regla") == huella_regla]
+    return propios[-1] if propios else None
+
+
 def estado(huella_actual: str, pruebas: list[dict], medida: dict | None) -> str:
     """El último resultado manda, y solo vale si probó la regla de hoy."""
     if not pruebas:
@@ -172,6 +180,12 @@ def informe(filas: list[dict]) -> str:
     if tiempos:
         lineas.append(f"En la última prueba de cada ataque, la alerta tardó entre "
                       f"{_minutos(min(tiempos))} y {_minutos(max(tiempos))}.")
+    variantes = [c for f in filas if f["medida"]
+                 for c in f["medida"]["casos"] if c["id"] != "original"]
+    if variantes:
+        pilladas = sum(c["veredicto"] == DETECTADO for c in variantes)
+        lineas.append(f"Probando además otras formas de conseguir lo mismo, las reglas "
+                      f"detectan {pilladas} de {len(variantes)}.")
     lineas += ["", "## Qué requiere atención", ""]
     pendientes = [f for f in filas if f["estado"] != DETECTADO]
     for f in pendientes:

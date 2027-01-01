@@ -1,0 +1,26 @@
+{
+  "ataque": "azure.execution.vm-run-command",
+  "inicio": "2027-01-01T18:47:03.097229+00:00",
+  "nombre": "Ejecutar órdenes en una máquina",
+  "regla": "Orden ejecutada en una máquina virtual desde Azure",
+  "resistencia": 1.0,
+  "detectadas": 2,
+  "lanzadas": 2,
+  "casos": [
+    {
+      "id": "original",
+      "nombre": "Ejecutar órdenes en una máquina",
+      "veredicto": "detectado",
+      "retraso_registro_s": 459,
+      "retraso_alerta_s": 1111
+    },
+    {
+      "id": "runcommands",
+      "nombre": "Ejecutar la orden con runCommands/write",
+      "veredicto": "detectado",
+      "retraso_registro_s": 121,
+      "retraso_alerta_s": 656
+    }
+  ],
+  "huella_regla": "b658de6a77d1"
+}
