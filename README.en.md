@@ -4,7 +4,7 @@
 
 A fire drill for the cloud: it attacks an Azure lab with real techniques, checks whether the alert fires, and blocks changes that break a detection.
 
-> **Status:** first detection proven with a real attack on 29 December 2026. Phase 1 done, phase 2 under way with 5 of 10 attacks: one button installs the rule, attacks, checks the alert and cleans up.
+> **Status:** first detection proven with a real attack on 29 December 2026. Phase 1 done, phase 2 under way with 10 of 10 attacks: all ten: one button installs the rule, attacks, checks the alert and cleans up.
 
 | Attack | Run | Log delay | Alert delay | Verdict |
 |---|---|---|---|---|
@@ -14,6 +14,11 @@ A fire drill for the cloud: it attacks an Azure lab with real techniques, checks
 | Backdoor an identity | Manual, 1 Jan 2027 | 8.7 min | 12.3 min | Detected |
 | Run commands on a VM | Manual, 1 Jan 2027 | 2.8 min | 12.5 min | Detected |
 | Run code through a VM extension | Manual, 1 Jan 2027 | 5.7 min | 12.3 min | Detected |
+| Generate a link to storage | Manual, 1 Jan 2027 | 7.3 min | 11.9 min | Detected |
+| Add a password to an application | Manual, 1 Jan 2027 | 3.2 min | 9.0 min | Detected |
+| Add a password to a service principal | Manual, 1 Jan 2027 | 4.2 min | 9.0 min | Detected |
+| Backdoor an application (FIC) | Manual, 1 Jan 2027 | 2.4 min | 7.4 min | Detected |
+| Take over every subscription | Manual, 1 Jan 2027 | 2.8 min | 5.1 min | Detected |
 
 ## The problem
 
@@ -42,7 +47,10 @@ The evaluator returns one of three verdicts:
 
 ## Known false positives
 
-Azure doesn't log which issuer a federated credential trusts. Connecting GitHub to Azure therefore leaves the same trace as the backdoor, and the rule fires on both. The two cases from this lab are saved, and `validar` counts them instead of hiding them.
+Some legitimate activity leaves the same trace as an attack. It is saved in `falsos-conocidos.json`, and `validar` counts it instead of hiding it.
+
+- **Federated credential:** connecting GitHub to Azure fires the rule. Azure Activity doesn't say which issuer is trusted; the Entra ID audit log does.
+- **Storage account keys:** Terraform requested them 8 times to create and delete a single account.
 
 ## The gate in action
 

@@ -1,0 +1,8 @@
+id: entra-id.persistence.backdoor-application-sp
+nombre: Añadir una contraseña a una entidad de servicio
+regla: entra_contrasena_en_entidad_de_servicio.yml
+# Solo a mano: cambia Entra ID, y la identidad de GitHub no debe poder hacerlo.
+espera_tras_preparar: 60
+rastro:
+  operacion: Add service principal credentials
+  objetivo: Stratus Red Team sample application

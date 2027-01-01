@@ -1,0 +1,26 @@
+title: Credencial añadida a una entidad de servicio de Entra ID
+id: 6ec56896-1439-4c72-8c1f-5186f2fc1544
+status: experimental
+description: |
+    Detecta que alguien ha añadido una contraseña o un certificado a una entidad
+    de servicio, en vez de a su aplicación. El portal de Azure no muestra estas
+    credenciales, así que es un buen escondite para un atacante.
+references:
+    - https://stratus-red-team.cloud/attack-techniques/entra-id/entra-id.persistence.backdoor-application-sp/
+author: Ruben-PO
+date: 2027-01-01
+tags:
+    - attack.persistence
+    - attack.t1098.001
+logsource:
+    product: azure
+    service: auditlogs
+detection:
+    selection:
+        operationName|startswith: Add service principal credentials
+        result: success
+    condition: selection
+falsepositives:
+    - Herramientas antiguas que ponen la credencial en la entidad de servicio
+    - Configurar el inicio de sesión único con SAML
+level: high

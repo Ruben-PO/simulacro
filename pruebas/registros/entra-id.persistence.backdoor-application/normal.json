@@ -1,0 +1,23 @@
+{
+  "origen": "Captura real anonimizada: borrar la credencial (limpieza) y crear la aplicación (preparación). Ninguna debe disparar la regla.",
+  "eventos": [
+    {
+      "TimeGenerated": "2027-01-01T16:16:09.8642852Z",
+      "OperationName": "Update application – Certificates and secrets management ",
+      "Result": "success",
+      "Category": "ApplicationManagement",
+      "LoggedByService": "Core Directory",
+      "CorrelationId": "00000000-0000-0000-0000-000000000001",
+      "TargetResources": "[{\"id\":\"00000000-0000-0000-0000-000000000002\",\"displayName\":\"Stratus Red Team sample application 164fa856\",\"type\":\"Application\",\"modifiedProperties\":[{\"displayName\":\"KeyDescription\",\"oldValue\":\"[\\\"[KeyIdentifier=00000000-0000-0000-0000-000000000003,KeyType=Password,KeyUsage=Verify,DisplayName=]\\\"]\",\"newValue\":\"[]\"},{\"displayName\":\"Included Updated Properties\",\"oldValue\":null,\"newValue\":\"\\\"KeyDescription\\\"\"}],\"administrativeUnits\":[],\"agentType\":\"notAgentic\"}]"
+    },
+    {
+      "TimeGenerated": "2027-01-01T16:13:57.9497537Z",
+      "OperationName": "Create application – Certificates and secrets management ",
+      "Result": "success",
+      "Category": "ApplicationManagement",
+      "LoggedByService": "Core Directory",
+      "CorrelationId": "00000000-0000-0000-0000-000000000004",
+      "TargetResources": "[{\"id\":\"00000000-0000-0000-0000-000000000002\",\"displayName\":\"Stratus Red Team sample application 164fa856\",\"type\":\"Application\",\"modifiedProperties\":[{\"displayName\":\"KeyDescription\",\"oldValue\":\"[]\",\"newValue\":\"[]\"},{\"displayName\":\"Included Updated Properties\",\"oldValue\":null,\"newValue\":\"\\\"KeyDescription\\\"\"}],\"administrativeUnits\":[],\"agentType\":\"notAgentic\"}]"
+    }
+  ]
+}

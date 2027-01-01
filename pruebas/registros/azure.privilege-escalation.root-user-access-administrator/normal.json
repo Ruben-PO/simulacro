@@ -1,0 +1,23 @@
+{
+  "origen": "Captura real anonimizada: operaciones de administración de Entra ID que no son la elevación de acceso.",
+  "eventos": [
+    {
+      "TimeGenerated": "2027-01-01T16:13:59.9554387Z",
+      "OperationName": "Update service principal",
+      "Result": "success",
+      "Category": "ApplicationManagement",
+      "LoggedByService": "Core Directory",
+      "CorrelationId": "00000000-0000-0000-0000-000000000001",
+      "TargetResources": "[{\"id\":\"00000000-0000-0000-0000-000000000002\",\"displayName\":\"Stratus Red Team sample application 164fa856\",\"type\":\"ServicePrincipal\",\"modifiedProperties\":[{\"displayName\":\"Included Updated Properties\",\"oldValue\":null,\"newValue\":\"\\\"\\\"\"}],\"administrativeUnits\":[],\"agentType\":\"notAgentic\"}]"
+    },
+    {
+      "TimeGenerated": "2027-01-01T16:14:00.2639623Z",
+      "OperationName": "Update service principal",
+      "Result": "success",
+      "Category": "ApplicationManagement",
+      "LoggedByService": "Core Directory",
+      "CorrelationId": "00000000-0000-0000-0000-000000000003",
+      "TargetResources": "[{\"id\":\"00000000-0000-0000-0000-000000000002\",\"displayName\":\"Stratus Red Team sample application 164fa856\",\"type\":\"ServicePrincipal\",\"modifiedProperties\":[{\"displayName\":\"Included Updated Properties\",\"oldValue\":null,\"newValue\":\"\\\"\\\"\"}],\"administrativeUnits\":[],\"agentType\":\"notAgentic\"}]"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+AuditLogs
+| extend TargetResources = tostring(TargetResources)
+| where OperationName startswith "Update application – Certificates and secrets management" and Result =~ "success" and TargetResources contains "KeyDescription\",\"oldValue\":\"[]\",\"newValue\":\"["

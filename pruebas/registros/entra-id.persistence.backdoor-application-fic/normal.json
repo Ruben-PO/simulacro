@@ -1,0 +1,14 @@
+{
+  "origen": "Captura real anonimizada: quitar la credencial federada (limpieza) y otra modificación de aplicación ajena al ataque.",
+  "eventos": [
+    {
+      "TimeGenerated": "2027-01-01T16:13:58.307729Z",
+      "OperationName": "Update application",
+      "Result": "success",
+      "Category": "ApplicationManagement",
+      "LoggedByService": "Core Directory",
+      "CorrelationId": "00000000-0000-0000-0000-000000000001",
+      "TargetResources": "[{\"id\":\"00000000-0000-0000-0000-000000000002\",\"displayName\":\"TERRAFORM_UPDATE_2d8e13c1-71ee-a9c6-e4ad-00429a38f07a\",\"type\":\"Application\",\"modifiedProperties\":[{\"displayName\":\"DisplayName\",\"oldValue\":\"[\\\"Stratus Red Team sample application 164fa856\\\"]\",\"newValue\":\"[\\\"TERRAFORM_UPDATE_2d8e13c1-71ee-a9c6-e4ad-00429a38f07a\\\"]\"},{\"displayName\":\"Included Updated Properties\",\"oldValue\":null,\"newValue\":\"\\\"DisplayName\\\"\"}],\"administrativeUnits\":[],\"agentType\":\"notAgentic\"}]"
+    }
+  ]
+}

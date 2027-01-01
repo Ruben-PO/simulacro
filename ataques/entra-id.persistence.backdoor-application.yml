@@ -1,0 +1,8 @@
+id: entra-id.persistence.backdoor-application
+nombre: Añadir una contraseña a una aplicación
+regla: entra_contrasena_en_aplicacion.yml
+# Solo a mano: cambia Entra ID, y la identidad de GitHub no debe poder hacerlo.
+espera_tras_preparar: 60
+rastro:
+  operacion: Update application – Certificates and secrets management
+  objetivo: Stratus Red Team sample application

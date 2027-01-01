@@ -11,9 +11,12 @@ on:
         options:
           - azure.impact.resource-lock
           - azure.exfiltration.disk-export
+          - azure.exfiltration.storage-sas-export
           - azure.execution.vm-run-command
           - azure.execution.vm-custom-script-extension
-          # Falta a propósito backdoor-managed-identity-fic: se lanza a mano.
+          # Solo están los ataques a Azure Activity. Los que tocan Entra ID
+          # (3 y 7 a 10) se lanzan a mano: darían a GitHub permisos sobre el
+          # directorio o sobre toda la cuenta, peores que el propio ataque.
   # Actívalo cuando el botón haya funcionado varias veces seguidas:
   # schedule:
   #   - cron: "17 2 * * *"

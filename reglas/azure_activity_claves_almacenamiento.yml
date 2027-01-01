@@ -1,0 +1,31 @@
+title: Claves de un almacenamiento de Azure consultadas
+id: eb8d2dcb-2e00-4fcf-993e-cbc377a00fe3
+status: experimental
+description: |
+    Detecta que alguien ha pedido las claves de una cuenta de almacenamiento. Con
+    ellas se firman enlaces (SAS) que dan acceso a los datos desde cualquier
+    sitio, y crear esos enlaces no deja rastro en Azure Activity.
+    Muchas herramientas legítimas piden las claves a diario: la alerta sirve para
+    investigar junto con otras, no para actuar por sí sola.
+references:
+    - https://stratus-red-team.cloud/attack-techniques/azure/azure.exfiltration.storage-sas-export/
+    - https://learn.microsoft.com/azure/storage/common/storage-sas-overview
+author: Ruben-PO
+date: 2027-01-01
+tags:
+    - attack.exfiltration
+    - attack.t1537
+logsource:
+    product: azure
+    service: activitylogs
+detection:
+    selection:
+        operationName: MICROSOFT.STORAGE/STORAGEACCOUNTS/LISTKEYS/ACTION
+        resultType:
+            - Success
+            - Succeeded
+    condition: selection
+falsepositives:
+    - Terraform, que las pide varias veces al crear o borrar un almacenamiento
+    - El portal de Azure y el Explorador de Storage al abrir una cuenta
+level: low

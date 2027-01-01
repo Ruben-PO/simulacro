@@ -9,13 +9,19 @@ import json
 import time
 from datetime import datetime, timedelta
 
-from .catalogo import Ataque, a_kql, leer_regla
+from .catalogo import ENTRA, Ataque, a_kql, leer_regla, tabla
 
 DETECTADO = "detectado"
 NO_DETECTADO = "no_detectado"      # el registro llegó y la regla no saltó
 SIN_REGISTRO = "sin_registro"      # el registro no llegó: no se puede juzgar la regla
 
 MARGEN = timedelta(seconds=30)     # diferencia entre relojes
+
+# La auditoría de Entra ID marca sus eventos con el momento en que los procesa,
+# no el de la llamada: puede ir uno o dos minutos por detrás. Como la ventana se
+# calcula una sola vez, un margen corto dejaría el evento fuera para siempre.
+MARGEN_ENTRA_ANTES = timedelta(minutes=2)
+MARGEN_ENTRA_DESPUES = timedelta(minutes=15)
 
 # Azure Activity tarda de 3 a 20 minutos en llegar. Con los 5 minutos por
 # defecto, la regla miraría una ventana que ya ha pasado y no vería nada.
@@ -28,6 +34,9 @@ TACTICAS = {"impact": "Impact", "persistence": "Persistence", "execution": "Exec
 
 def cuerpo_regla(ataque: Ataque) -> dict:
     """La regla Sigma en el formato que pide la API de Sentinel."""
+    detalles = {"Correlacion": "CorrelationId"}
+    if tabla(ataque.regla) != ENTRA:
+        detalles["Grupo"] = "ResourceGroup"
     regla = leer_regla(ataque.regla)
     tacticas = [TACTICAS[e.name] for e in regla.tags if e.name in TACTICAS]
     consulta = (
@@ -52,7 +61,7 @@ def cuerpo_regla(ataque: Ataque) -> dict:
             "suppressionDuration": "PT1H",
             "suppressionEnabled": False,
             "eventGroupingSettings": {"aggregationKind": "AlertPerResult"},
-            "customDetails": {"Correlacion": "CorrelationId", "Grupo": "ResourceGroup"},
+            "customDetails": detalles,
         },
     }
 
@@ -62,11 +71,23 @@ def _fecha(texto: str) -> datetime:
 
 
 def consulta_rastro(ataque: Ataque, inicio: str, fin: str) -> str:
-    desde = (_fecha(inicio) - MARGEN).isoformat()
-    hasta = (_fecha(fin) + MARGEN).isoformat()
+    es_entra = tabla(ataque.regla) == ENTRA
+    antes = MARGEN_ENTRA_ANTES if es_entra else MARGEN
+    despues = MARGEN_ENTRA_DESPUES if es_entra else MARGEN
+    desde = (_fecha(inicio) - antes).isoformat()
+    hasta = (_fecha(fin) + despues).isoformat()
+    momento = f"| where TimeGenerated between (datetime({desde}) .. datetime({hasta}))\n"
+    if es_entra:
+        objetivo = (f"| where tostring(TargetResources) contains '{ataque.objetivo}'\n"
+                    if ataque.objetivo else "")
+        return (
+            f"AuditLogs\n{momento}"
+            # startswith: Entra ID deja un espacio al final de algunos nombres.
+            f"| where OperationName startswith '{ataque.operacion}'\n{objetivo}"
+            "| project TimeGenerated, Llegada=ingestion_time(), CorrelationId, Result"
+        )
     return (
-        "AzureActivity\n"
-        f"| where TimeGenerated between (datetime({desde}) .. datetime({hasta}))\n"
+        f"AzureActivity\n{momento}"
         f"| where OperationNameValue =~ '{ataque.operacion}'\n"
         f"| where ResourceGroup startswith '{ataque.prefijo_grupo}'\n"
         "| project TimeGenerated, Llegada=ingestion_time(), CorrelationId, ActivityStatusValue"

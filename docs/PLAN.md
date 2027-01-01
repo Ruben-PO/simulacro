@@ -8,7 +8,7 @@ Qué he cambiado de mi idea inicial al ponerme a construirla, y por qué. El obj
 
 | Idea inicial | Problema | Solución |
 |---|---|---|
-| Convertir la regla con `sigma-cli` | El conversor no conoce Azure Activity y falla | Mapeo propio en `reglas/mapeo_azure_activity.yml` |
+| Convertir la regla con `sigma-cli` | El conversor no conoce Azure Activity y falla | Mapeo propio en `reglas/mapeo_azure.yml` |
 | Instalar `sigma-cli` sin más | Las últimas versiones no son compatibles con el conversor de KQL | Versiones fijadas en `pyproject.toml` |
 | La regla filtra solo por operación | Cada borrado deja varios eventos: alertas repetidas, y también por intentos fallidos | Solo cuenta el evento de éxito |
 | «¿Hay alerta para este ataque?» | La limpieza de Stratus también borra un bloqueo y haría saltar la misma alerta | Se compara el `CorrelationId` del ataque, dentro de su ventana de tiempo |
@@ -47,7 +47,7 @@ La primera se escapa de la regla actual. Queda documentada como fallo conocido h
 - **2, `storage-sas-export`:** generar el SAS no deja rastro en Azure Activity. Lo que se ve es `listKeys`, que muchas herramientas legítimas llaman a diario: tendrá muchos falsos positivos. En el ataque 3, Terraform la llamó 8 veces solo para crear y borrar un almacenamiento.
 - **3, `backdoor-managed-identity-fic`:**
   - Se lanza solo a mano. La preparación asigna un rol de Entra ID, y dar ese poder a GitHub sería peor que el ataque.
-  - Azure Activity no dice en qué emisor se confía. Conectar GitHub con Azure deja el mismo rastro que la puerta trasera: los dos casos de este laboratorio están en `falsos-conocidos.json`, y `validar` los cuenta. No los excluyo por nombre: sería un punto ciego justo en las identidades con más permisos.
+  - Azure Activity no dice en qué emisor se confía; la auditoría de Entra ID sí, también para identidades administradas. Conectar GitHub con Azure deja el mismo rastro que la puerta trasera: los dos casos de este laboratorio están en `falsos-conocidos.json`, y `validar` los cuenta. No los excluyo por nombre: sería un punto ciego justo en las identidades con más permisos.
   - Stratus escribe en pantalla los tokens robados. El programa los tapa.
 - **5 y 6:** nombres confirmados con `stratus list` 2.39.0. Son las dos que crean una máquina virtual: 0,199 $ por hora en West US, a 1 de enero de 2027.
 - **5, `vm-run-command`:** la regla ya cubre también `runCommands/write`, la variante que puede escaparse. Falta comprobarla con un ataque real en la fase 3.
@@ -82,16 +82,27 @@ La primera se escapa de la regla actual. Queda documentada como fallo conocido h
 
 ### Fase 2: diez ataques y bloqueo automático
 
-La puerta ya funciona con un ataque. `main` está protegida. Van cinco ataques; faltan cinco.
+La puerta funciona con los diez ataques y `main` está protegida. **Fase 2 cerrada.** Los diez se han detectado con un ataque real; los tiempos están en el README.
 
 - [x] GitHub rechaza una regla estropeada a propósito: [propuesta 4](https://github.com/Ruben-PO/simulacro/pull/4)
 - [x] 1, `resource-lock`
-- [x] 3, `backdoor-managed-identity-fic`: detectado en 12,3 minutos
-- [x] 4, `disk-export`: detectado en 9,2 minutos
-- [x] 5, `vm-run-command`: detectado en 12,5 minutos
-- [x] 6, `vm-custom-script-extension`: detectado en 12,3 minutos
+- [x] 2, `storage-sas-export`: 8 falsos positivos conocidos, todos de Terraform
+- [x] 3, `backdoor-managed-identity-fic`
+- [x] 4, `disk-export`
+- [x] 5, `vm-run-command`
+- [x] 6, `vm-custom-script-extension`
+- [x] 7, `backdoor-application`
+- [x] 8, `backdoor-application-sp`
+- [x] 9, `backdoor-application-fic`
+- [x] 10, `root-user-access-administrator`
 
-El 4 se ha adelantado al 2 porque el rastro del 2 (`listKeys`) también lo deja Terraform al crear cualquier almacenamiento, y habrá que tratar esos falsos positivos.
+Lo que enseñaron los ataques a Entra ID (7 a 10):
+
+- La **auditoría de Entra ID se envía con la licencia gratuita**; solo los inicios de sesión piden P1 o P2. El laboratorio envía a Sentinel únicamente `AuditLogs`.
+- Esa auditoría marca sus eventos con el momento en que los procesa, **uno o dos minutos por detrás** de la llamada. El margen de 30 s que vale para Azure Activity dejaba el evento fuera de la ventana; ahora Entra ID usa un margen amplio.
+- El nombre de la operación en la tabla de Sentinel **no es el de la API de Graph**. La contraseña en la entidad de servicio es `Add service principal credentials`, no `Update service principal`.
+- Añadir y quitar una credencial comparten operación y ambos llevan el `KeyIdentifier`; la regla distingue la adición porque la credencial pasa de vacía a llena.
+- La auditoría de Entra ID **sí guarda el emisor** de una credencial federada, que Azure Activity no registra (ataque 3).
 
 ### Fase 3: variantes, panel e informe
 

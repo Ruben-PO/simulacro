@@ -1,0 +1,3 @@
+AuditLogs
+| extend TargetResources = tostring(TargetResources)
+| where OperationName startswith "User has elevated their access to User Access Administrator" and Result =~ "success"

@@ -1,0 +1,27 @@
+{
+  "origen": "Captura real anonimizada: crear y borrar la cuenta de almacenamiento. No piden las claves, así que no deben disparar la regla.",
+  "eventos": [
+    {
+      "TimeGenerated": "2027-01-01T14:43:06.3129194Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.STORAGE/STORAGEACCOUNTS/WRITE",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "STRATUS-RED-TEAM-STORAGE-STORAGE-25D8414A",
+      "CorrelationId": "00000000-0000-0000-0000-000000000001",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/stratus-red-team-storage-storage-25d8414a/providers/microsoft.storage/storageaccounts/stratusredteam25d8414a"
+    },
+    {
+      "TimeGenerated": "2027-01-01T14:47:00.1105876Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.STORAGE/STORAGEACCOUNTS/DELETE",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "STRATUS-RED-TEAM-STORAGE-STORAGE-25D8414A",
+      "CorrelationId": "00000000-0000-0000-0000-000000000003",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/stratus-red-team-storage-storage-25d8414a/providers/microsoft.storage/storageaccounts/stratusredteam25d8414a"
+    }
+  ]
+}

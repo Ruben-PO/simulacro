@@ -5,8 +5,9 @@ description: |
     Detecta que alguien ha añadido o cambiado una credencial federada en una
     identidad administrada. Con ella, quien controle el emisor externo entra en
     Azure como esa identidad, sin contraseña y cuando quiera.
-    El registro no dice en qué emisor se confía: hay que abrir la credencial y
-    comprobar que el emisor y el sujeto son conocidos.
+    Azure Activity no dice en qué emisor se confía. Para investigarla, hay que
+    buscar el mismo cambio en la auditoría de Entra ID, que guarda el emisor y el
+    sujeto, y comprobar que son conocidos.
 references:
     - https://stratus-red-team.cloud/attack-techniques/azure/azure.persistence.backdoor-managed-identity-fic/
     - https://dirkjanm.io/persisting-with-federated-credentials-entra-apps-managed-identities/

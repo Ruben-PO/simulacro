@@ -1,0 +1,3 @@
+AuditLogs
+| extend TargetResources = tostring(TargetResources)
+| where ((OperationName startswith "Update application" or OperationName startswith "Update service principal") and TargetResources contains "\"displayName\":\"FederatedIdentityCredentials\"" and Result =~ "success") and (not(TargetResources contains "\"newValue\":\"[]\""))

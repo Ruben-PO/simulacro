@@ -1,0 +1,14 @@
+{
+  "origen": "captura real anonimizada",
+  "eventos": [
+    {
+      "TimeGenerated": "2027-01-01T15:09:12.4121433Z",
+      "OperationName": "Update application",
+      "Result": "success",
+      "Category": "ApplicationManagement",
+      "LoggedByService": "Core Directory",
+      "CorrelationId": "00000000-0000-0000-0000-000000000001",
+      "TargetResources": "[{\"id\":\"00000000-0000-0000-0000-000000000002\",\"displayName\":\"Stratus Red Team FIC application 889edbf0\",\"type\":\"Application\",\"modifiedProperties\":[{\"displayName\":\"FederatedIdentityCredentials\",\"oldValue\":\"[]\",\"newValue\":\"[{\\\"Name\\\":\\\"stratus-red-team-oidc-fic-889edbf0\\\",\\\"Issuer\\\":\\\"https://stratusficapp889edbf0.blob.core.windows.net/oidc\\\",\\\"Subject\\\":\\\"stratus-red-team-oidc\\\",\\\"Id\\\":\\\"00000000-0000-0000-0000-000000000003\\\",\\\"Description\\\":\\\"stratus-red-team-oidc-fic-889edbf0\\\",\\\"Audiences\\\":[\\\"api://AzureADTokenExchange\\\"],\\\"ClaimsMatchingExpressionValue\\\":null,\\\"ClaimsMatchingExpressionLanguageVersion\\\":0,\\\"EncodingVersion\\\":2,\\\"TrustedIssuer\\\":null}]\"},{\"displayName\":\"Included Updated Properties\",\"oldValue\":null,\"newValue\":\"\\\"FederatedIdentityCredentials\\\"\"}],\"administrativeUnits\":[],\"agentType\":\"notAgentic\"}]"
+    }
+  ]
+}

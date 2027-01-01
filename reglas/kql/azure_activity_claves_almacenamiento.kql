@@ -1,0 +1,2 @@
+AzureActivity
+| where OperationNameValue =~ "MICROSOFT.STORAGE/STORAGEACCOUNTS/LISTKEYS/ACTION" and (ActivityStatusValue in~ ("Success", "Succeeded"))

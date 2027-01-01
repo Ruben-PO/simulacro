@@ -6,7 +6,7 @@
 
 Un simulacro de incendio para la nube: ataca un laboratorio de Azure con técnicas reales, comprueba si salta la alerta y bloquea los cambios que rompen una detección.
 
-> **Estado:** primera detección comprobada con un ataque real el 29 de diciembre de 2026. Fase 1 terminada, y fase 2 en marcha con 5 de 10 ataques: un solo botón instala la regla, ataca, comprueba la alerta y limpia.
+> **Estado:** primera detección comprobada con un ataque real el 29 de diciembre de 2026. Fase 1 terminada, y fase 2 en marcha con 10 de 10 ataques: los diez: un solo botón instala la regla, ataca, comprueba la alerta y limpia.
 
 | Ataque | Ejecución | El registro tardó | La alerta tardó | Veredicto |
 |---|---|---|---|---|
@@ -16,6 +16,11 @@ Un simulacro de incendio para la nube: ataca un laboratorio de Azure con técnic
 | Puerta trasera en una identidad | A mano, 1 ene 2027 | 8,7 min | 12,3 min | Detectado |
 | Ejecutar órdenes en una máquina | A mano, 1 ene 2027 | 2,8 min | 12,5 min | Detectado |
 | Ejecutar código con una extensión | A mano, 1 ene 2027 | 5,7 min | 12,3 min | Detectado |
+| Generar un enlace a un almacenamiento | A mano, 1 ene 2027 | 7,3 min | 11,9 min | Detectado |
+| Añadir una contraseña a una aplicación | A mano, 1 ene 2027 | 3,2 min | 9,0 min | Detectado |
+| Añadir una contraseña a una entidad de servicio | A mano, 1 ene 2027 | 4,2 min | 9,0 min | Detectado |
+| Puerta trasera en una aplicación (FIC) | A mano, 1 ene 2027 | 2,4 min | 7,4 min | Detectado |
+| Tomar el control de todas las suscripciones | A mano, 1 ene 2027 | 2,8 min | 5,1 min | Detectado |
 
 ## El problema
 
@@ -49,7 +54,10 @@ El evaluador da uno de tres veredictos:
 
 ## Falsos positivos conocidos
 
-Azure no registra en qué emisor confía una credencial federada. Por eso, conectar GitHub con Azure deja el mismo rastro que la puerta trasera, y la regla salta en los dos casos. Los dos que dejó este laboratorio están guardados, y `validar` los cuenta en vez de esconderlos.
+Hay actividad legítima que deja el mismo rastro que un ataque. Está guardada en `falsos-conocidos.json`, y `validar` la cuenta en vez de esconderla.
+
+- **Credencial federada:** conectar GitHub con Azure hace saltar la regla. Azure Activity no dice en qué emisor se confía; la auditoría de Entra ID sí.
+- **Claves de un almacenamiento:** Terraform las pidió 8 veces para crear y borrar uno solo.
 
 ## La puerta en acción
 

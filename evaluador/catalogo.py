@@ -15,7 +15,8 @@ RAIZ = Path(__file__).resolve().parent.parent
 ATAQUES = RAIZ / "ataques"
 REGLAS = RAIZ / "reglas"
 REGISTROS = RAIZ / "pruebas" / "registros"
-TABLA = "AzureActivity"
+ACTIVIDAD, ENTRA = "AzureActivity", "AuditLogs"
+TABLAS = {"activitylogs": ACTIVIDAD, "auditlogs": ENTRA}
 
 # Todo lo que crea Stratus empieza de una de estas formas. Es también el freno
 # del barrido: sin él, un error en un YAML podría borrar grupos ajenos al ataque.
@@ -28,7 +29,8 @@ class Ataque:
     nombre: str
     regla: Path
     operacion: str
-    prefijo_grupo: str
+    prefijo_grupo: str | None = None  # los ataques a Entra ID no siempre crean un grupo
+    objetivo: str | None = None       # texto que identifica a la víctima en Entra ID
     espera_tras_preparar: int = 0  # segundos
 
 
@@ -39,16 +41,19 @@ def cargar_ataque(ruta: Path) -> Ataque:
         nombre=datos["nombre"],
         regla=REGLAS / datos["regla"],
         operacion=datos["rastro"]["operacion"],
-        prefijo_grupo=datos["rastro"]["prefijo_grupo"],
+        prefijo_grupo=datos["rastro"].get("prefijo_grupo"),
+        objetivo=datos["rastro"].get("objetivo"),
         espera_tras_preparar=datos.get("espera_tras_preparar", 0),
     )
     if ataque.id != ruta.stem:
         raise ValueError(f"{ruta.name}: el id «{ataque.id}» no coincide con el archivo")
-    if not ataque.prefijo_grupo.startswith(PREFIJOS_PERMITIDOS):
+    if ataque.prefijo_grupo is not None and not ataque.prefijo_grupo.startswith(PREFIJOS_PERMITIDOS):
         permitidos = " o ".join(PREFIJOS_PERMITIDOS)
         raise ValueError(f"{ruta.name}: prefijo_grupo debe empezar por {permitidos}")
     if not ataque.regla.is_file():
         raise ValueError(f"{ruta.name}: no existe la regla {ataque.regla.name}")
+    if tabla(ataque.regla) == ACTIVIDAD and ataque.prefijo_grupo is None:
+        raise ValueError(f"{ruta.name}: falta prefijo_grupo")
     return ataque
 
 
@@ -69,12 +74,17 @@ def _coleccion(regla: Path) -> SigmaCollection:
 
 def _mapeo() -> ProcessingPipeline:
     return ProcessingPipeline.from_yaml(
-        (REGLAS / "mapeo_azure_activity.yml").read_text(encoding="utf-8")
+        (REGLAS / "mapeo_azure.yml").read_text(encoding="utf-8")
     )
 
 
 def leer_regla(regla: Path) -> SigmaRule:
     return _coleccion(regla).rules[0]
+
+
+def tabla(regla: Path) -> str:
+    """La tabla de Sentinel que lee la regla, según su «logsource»."""
+    return TABLAS[leer_regla(regla).logsource.service]
 
 
 def a_kql(regla: Path) -> str:
@@ -83,8 +93,14 @@ def a_kql(regla: Path) -> str:
     El segundo pipeline comprueba que cada columna existe en la tabla: si falta
     un campo en el mapeo, la conversión falla aquí y no en Azure.
     """
-    pipeline = _mapeo() + azure_monitor_pipeline(query_table=TABLA)
-    return KustoBackend(processing_pipeline=pipeline).convert(_coleccion(regla))[0]
+    origen = tabla(regla)
+    pipeline = _mapeo() + azure_monitor_pipeline(query_table=origen)
+    consulta = KustoBackend(processing_pipeline=pipeline).convert(_coleccion(regla))[0]
+    if origen == ENTRA:
+        # Es una columna dinámica: sin pasarla a texto, buscar comillas no funciona.
+        consulta = consulta.replace(
+            f"{ENTRA}\n", f"{ENTRA}\n| extend TargetResources = tostring(TargetResources)\n", 1)
+    return consulta
 
 
 def a_sql(regla: Path) -> str:

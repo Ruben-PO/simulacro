@@ -1,0 +1,93 @@
+{
+  "origen": "Captura real anonimizada: Terraform crea y borra un almacenamiento durante el ataque 3.",
+  "eventos": [
+    {
+      "TimeGenerated": "2027-01-01T12:33:27.0600032Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.STORAGE/STORAGEACCOUNTS/LISTKEYS/ACTION",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "STRATUS-FIC-MI-7DF068B7",
+      "CorrelationId": "00000000-0000-0000-0000-000000000001",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/stratus-fic-mi-7df068b7/providers/microsoft.storage/storageaccounts/stratusficmi7df068b7"
+    },
+    {
+      "TimeGenerated": "2027-01-01T12:33:38.7144881Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.STORAGE/STORAGEACCOUNTS/LISTKEYS/ACTION",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "STRATUS-FIC-MI-7DF068B7",
+      "CorrelationId": "00000000-0000-0000-0000-000000000001",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/stratus-fic-mi-7df068b7/providers/microsoft.storage/storageaccounts/stratusficmi7df068b7"
+    },
+    {
+      "TimeGenerated": "2027-01-01T12:34:01.4588245Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.STORAGE/STORAGEACCOUNTS/LISTKEYS/ACTION",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "STRATUS-FIC-MI-7DF068B7",
+      "CorrelationId": "00000000-0000-0000-0000-000000000001",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/stratus-fic-mi-7df068b7/providers/microsoft.storage/storageaccounts/stratusficmi7df068b7"
+    },
+    {
+      "TimeGenerated": "2027-01-01T12:34:12.4455222Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.STORAGE/STORAGEACCOUNTS/LISTKEYS/ACTION",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "STRATUS-FIC-MI-7DF068B7",
+      "CorrelationId": "00000000-0000-0000-0000-000000000001",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/stratus-fic-mi-7df068b7/providers/microsoft.storage/storageaccounts/stratusficmi7df068b7"
+    },
+    {
+      "TimeGenerated": "2027-01-01T12:34:24.6869628Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.STORAGE/STORAGEACCOUNTS/LISTKEYS/ACTION",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "STRATUS-FIC-MI-7DF068B7",
+      "CorrelationId": "00000000-0000-0000-0000-000000000001",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/stratus-fic-mi-7df068b7/providers/microsoft.storage/storageaccounts/stratusficmi7df068b7"
+    },
+    {
+      "TimeGenerated": "2027-01-01T12:41:56.0195156Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.STORAGE/STORAGEACCOUNTS/LISTKEYS/ACTION",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "STRATUS-FIC-MI-7DF068B7",
+      "CorrelationId": "00000000-0000-0000-0000-000000000003",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/stratus-fic-mi-7df068b7/providers/microsoft.storage/storageaccounts/stratusficmi7df068b7"
+    },
+    {
+      "TimeGenerated": "2027-01-01T12:41:57.6370343Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.STORAGE/STORAGEACCOUNTS/LISTKEYS/ACTION",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "STRATUS-FIC-MI-7DF068B7",
+      "CorrelationId": "00000000-0000-0000-0000-000000000003",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/stratus-fic-mi-7df068b7/providers/microsoft.storage/storageaccounts/stratusficmi7df068b7"
+    },
+    {
+      "TimeGenerated": "2027-01-01T12:41:59.1456631Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.STORAGE/STORAGEACCOUNTS/LISTKEYS/ACTION",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "STRATUS-FIC-MI-7DF068B7",
+      "CorrelationId": "00000000-0000-0000-0000-000000000003",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/stratus-fic-mi-7df068b7/providers/microsoft.storage/storageaccounts/stratusficmi7df068b7"
+    }
+  ]
+}

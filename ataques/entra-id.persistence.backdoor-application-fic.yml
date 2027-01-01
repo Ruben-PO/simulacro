@@ -1,0 +1,10 @@
+id: entra-id.persistence.backdoor-application-fic
+nombre: Dejar una puerta trasera en una aplicación
+regla: entra_identidad_federada.yml
+# Solo a mano: cambia Entra ID, y la identidad de GitHub no debe poder hacerlo.
+# La espera es por el permiso sobre el almacenamiento, como en la identidad administrada.
+espera_tras_preparar: 300
+rastro:
+  operacion: Update application
+  objetivo: Stratus Red Team FIC application
+  prefijo_grupo: stratus-fic-app-

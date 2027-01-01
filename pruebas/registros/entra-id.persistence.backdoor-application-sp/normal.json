@@ -1,0 +1,23 @@
+{
+  "origen": "Captura real anonimizada: quitar la credencial (limpieza) y crear la entidad de servicio (preparación).",
+  "eventos": [
+    {
+      "TimeGenerated": "2027-01-01T16:19:13.4601454Z",
+      "OperationName": "Remove service principal credentials",
+      "Result": "success",
+      "Category": "ApplicationManagement",
+      "LoggedByService": "Core Directory",
+      "CorrelationId": "00000000-0000-0000-0000-000000000001",
+      "TargetResources": "[{\"id\":\"00000000-0000-0000-0000-000000000002\",\"displayName\":\"Stratus Red Team sample application 2e56a0ae\",\"type\":\"ServicePrincipal\",\"modifiedProperties\":[{\"displayName\":\"KeyDescription\",\"oldValue\":\"[\\\"[KeyIdentifier=00000000-0000-0000-0000-000000000003,KeyType=Password,KeyUsage=Verify,DisplayName=]\\\"]\",\"newValue\":\"[]\"},{\"displayName\":\"Included Updated Properties\",\"oldValue\":null,\"newValue\":\"\\\"KeyDescription\\\"\"}],\"administrativeUnits\":[],\"agentType\":\"notAgentic\"}]"
+    },
+    {
+      "TimeGenerated": "2027-01-01T16:13:59.6386333Z",
+      "OperationName": "Add service principal",
+      "Result": "success",
+      "Category": "ApplicationManagement",
+      "LoggedByService": "Core Directory",
+      "CorrelationId": "00000000-0000-0000-0000-000000000004",
+      "TargetResources": "[{\"id\":\"00000000-0000-0000-0000-000000000005\",\"displayName\":\"Stratus Red Team sample application 164fa856\",\"type\":\"ServicePrincipal\",\"modifiedProperties\":[{\"displayName\":\"AccountEnabled\",\"oldValue\":\"[]\",\"newValue\":\"[true]\"},{\"displayName\":\"AppPrincipalId\",\"oldValue\":\"[]\",\"newValue\":\"[\\\"00000000-0000-0000-0000-000000000006\\\"]\"},{\"displayName\":\"DisplayName\",\"oldValue\":\"[]\",\"newValue\":\"[\\\"Stratus Red Team sample application 164fa856\\\"]\"},{\"displayName\":\"ServicePrincipalName\",\"oldValue\":\"[]\",\"newValue\":\"[\\\"00000000-0000-0000-0000-000000000006\\\"]\"},{\"displayName\":\"Credential\",\"oldValue\":\"[]\",\"newValue\":\"[{\\\"CredentialType\\\":2,\\\"KeyStoreId\\\":\\\"00000000-0000-0000-0000-000000000007\\\",\\\"KeyGroupId\\\":\\\"00000000-0000-0000-0000-000000000007\\\"}]\"},{\"displayName\":\"ExplicitAccessGrantRequired\",\"oldValue\":\"[]\",\"newValue\":\"[true]\"},{\"displayName\":\"Included Updated Properties\",\"oldValue\":null,\"newValue\":\"\\\"AccountEnabled, AppPrincipalId, DisplayName, ServicePrincipalName, Credential, ExplicitAccessGrantRequired\\\"\"}],\"administrativeUnits\":[],\"agentType\":\"notAgentic\"}]"
+    }
+  ]
+}

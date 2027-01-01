@@ -1,7 +1,7 @@
-# Mapeo propio: el conversor de KQL no trae ninguno para Azure Activity.
+# Mapeo propio: el conversor de KQL no trae ninguno para estas dos tablas.
 # Ojo con OperationName: existe, pero en los registros reales llega vacío.
 # El identificador de la operación está en OperationNameValue.
-name: Azure Activity a la tabla AzureActivity
+name: Azure Activity y auditoría de Entra ID
 priority: 5
 transformations:
   - id: campos_azure_activity
@@ -16,3 +16,13 @@ transformations:
       - type: logsource
         product: azure
         service: activitylogs
+  - id: campos_entra_auditoria
+    type: field_name_mapping
+    mapping:
+      operationName: OperationName
+      result: Result
+      targetResources: TargetResources
+    rule_conditions:
+      - type: logsource
+        product: azure
+        service: auditlogs

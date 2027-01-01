@@ -60,6 +60,17 @@ resource "azurerm_monitor_diagnostic_setting" "actividad" {
   }
 }
 
+# Auditoría de Entra ID: cambios en aplicaciones y en permisos de toda la cuenta.
+# Los inicios de sesión no se envían: piden licencia P1 o P2.
+resource "azurerm_monitor_aad_diagnostic_setting" "entra" {
+  name                       = "simulacro-entra"
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.base.id
+
+  enabled_log {
+    category = "AuditLogs"
+  }
+}
+
 resource "azurerm_consumption_budget_subscription" "aviso" {
   name            = "simulacro-presupuesto"
   subscription_id = local.ambito

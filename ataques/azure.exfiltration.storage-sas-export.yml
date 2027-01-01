@@ -1,0 +1,9 @@
+id: azure.exfiltration.storage-sas-export
+nombre: Generar un enlace a un almacenamiento
+regla: azure_activity_claves_almacenamiento.yml
+# Terraform también pide las claves al preparar el ataque. La pausa separa sus
+# peticiones de la del ataque.
+espera_tras_preparar: 60
+rastro:
+  operacion: MICROSOFT.STORAGE/STORAGEACCOUNTS/LISTKEYS/ACTION
+  prefijo_grupo: stratus-red-team-storage-storage-

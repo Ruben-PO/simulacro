@@ -1,0 +1,31 @@
+title: Credencial añadida a una aplicación de Entra ID
+id: 169e9e52-8c69-4986-a4c4-2cdd1dccd619
+status: experimental
+description: |
+    Detecta que alguien ha añadido una contraseña o un certificado a una
+    aplicación. Con ellos se entra como la aplicación, con sus permisos, aunque
+    la persona atacada cambie su contraseña.
+references:
+    - https://stratus-red-team.cloud/attack-techniques/entra-id/entra-id.persistence.backdoor-application/
+author: Ruben-PO
+date: 2027-01-01
+tags:
+    - attack.persistence
+    - attack.t1098.001
+logsource:
+    product: azure
+    service: auditlogs
+detection:
+    # El nombre real acaba en un espacio: comparar el nombre exacto no funciona.
+    selection:
+        operationName|startswith: Update application – Certificates and secrets management
+        result: success
+        # Añadir y quitar una credencial comparten operación. Solo la adición deja
+        # la credencial pasar de vacío a lleno; el borrado es al revés. Distinguir
+        # por el KeyIdentifier a secas no vale: el borrado también lo lleva, en el
+        # valor antiguo.
+        targetResources|contains: 'KeyDescription","oldValue":"[]","newValue":"['
+    condition: selection
+falsepositives:
+    - Renovar la contraseña o el certificado de una aplicación antes de que caduque
+level: medium

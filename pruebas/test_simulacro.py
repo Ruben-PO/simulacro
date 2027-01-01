@@ -49,6 +49,24 @@ def test_un_campo_sin_mapear_no_se_convierte(tmp_path):
         a_kql(rota)
 
 
+def test_la_ventana_de_entra_es_amplia():
+    """La auditoría de Entra ID llega con retraso: la ventana debe abarcarlo."""
+    from datetime import datetime
+    ataque = buscar_ataque("entra-id.persistence.backdoor-application-fic")
+    q = ev.consulta_rastro(ataque, "2027-01-01T10:00:00+00:00", "2027-01-01T10:00:05+00:00")
+    assert "AuditLogs" in q
+    # Un evento marcado 10 min después del ataque sigue dentro de la ventana.
+    import re
+    hasta = re.search(r"\.\. datetime\(([^)]+)\)", q)[1]
+    assert datetime.fromisoformat(hasta) >= datetime.fromisoformat("2027-01-01T10:10:00+00:00")
+
+
+def test_la_ventana_de_azure_activity_es_estrecha():
+    ataque = buscar_ataque("azure.impact.resource-lock")
+    q = ev.consulta_rastro(ataque, "2027-01-01T10:00:00+00:00", "2027-01-01T10:00:05+00:00")
+    assert "AzureActivity" in q and "10:10:00" not in q
+
+
 def test_detectado_con_tiempos():
     assert ev.juzgar(RASTRO, [alerta(CORR)]) == {
         "veredicto": ev.DETECTADO, "retraso_registro_s": 360, "retraso_alerta_s": 720}
@@ -120,6 +138,10 @@ def test_anonimizar_mantiene_relaciones():
     limpio = anonimizar(f"{CORR} {CORR.upper()} ana@empresa.es 10.1.2.3")
     a, b, correo, ip = limpio.split()
     assert a == b != CORR and correo == "persona@ejemplo.com" and ip == "192.0.2.1"
+
+
+def test_anonimizar_quita_el_dominio_de_la_cuenta():
+    assert anonimizar('["nombreapellido.onmicrosoft.com"]') == '["ejemplo.onmicrosoft.com"]'
 
 
 def test_capturar_no_saca_datos_personales(monkeypatch, tmp_path):
@@ -198,3 +220,12 @@ def test_la_otra_via_de_run_command_tambien_salta():
     evento = {"OperationNameValue": "Microsoft.Compute/virtualMachines/runCommands/write",
               "ActivityStatusValue": "Success"}
     assert eventos_detectados(a_sql(regla), [evento])
+
+
+@pytest.mark.parametrize("linea", [
+    "   --data-urlencode 'client_secret=aB~8Q.x_y-z'  \\\\",
+    "\t--password aB~8Q.x_y-z",
+])
+def test_no_se_publican_las_contrasenas(linea):
+    tapada = modulo_ataque.tapar_secretos(linea)
+    assert "aB~8Q" not in tapada and "[contraseña oculta]" in tapada

@@ -1,0 +1,6 @@
+id: azure.privilege-escalation.root-user-access-administrator
+nombre: Tomar el control de todas las suscripciones
+regla: entra_acceso_elevado.yml
+# Solo a mano: lo tiene que lanzar un administrador global.
+rastro:
+  operacion: User has elevated their access to User Access Administrator

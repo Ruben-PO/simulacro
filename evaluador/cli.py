@@ -9,21 +9,27 @@ from pathlib import Path
 from . import evaluar as ev
 from .ataque import atacar
 from .azure import Azure, ErrorAzure
-from .catalogo import a_kql, buscar_ataque, cargar_ataques, leer_regla
+from .catalogo import ACTIVIDAD, ENTRA, a_kql, buscar_ataque, cargar_ataques, leer_regla, tabla
 from .sin_azure import falsos_conocidos, reglas_huerfanas, ruta_kql, validar_ataque
 
 CODIGOS = {ev.DETECTADO: 0, ev.NO_DETECTADO: 1, ev.SIN_REGISTRO: 2}
 _GUID = re.compile(r"\b[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}\b", re.I)
 _CORREO = re.compile(r"[\w.+%-]+@[\w-]+(\.[\w-]+)+")
+# El dominio de una cuenta personal suele llevar el nombre de su dueño.
+_DOMINIO = re.compile(r"\b[\w-]+\.onmicrosoft\.com\b", re.I)
 _IP = re.compile(r"\b\d{1,3}(\.\d{1,3}){3}\b")
-# Solo estas columnas salen de Azure. Otras, como Claims, llevan el nombre
-# completo de la persona y no se podrían anonimizar con seguridad.
-COLUMNAS = ("TimeGenerated, OperationName, OperationNameValue, ActivityStatusValue, "
-            "ResourceGroup, CorrelationId, Caller, CallerIpAddress, _ResourceId")
+# Solo estas columnas salen de Azure. Otras, como Claims o InitiatedBy, llevan el
+# nombre completo de la persona y no se podrían anonimizar con seguridad.
+COLUMNAS = {
+    ACTIVIDAD: "TimeGenerated, OperationName, OperationNameValue, ActivityStatusValue, "
+               "ResourceGroup, CorrelationId, Caller, CallerIpAddress, _ResourceId",
+    ENTRA: "TimeGenerated, OperationName, Result, Category, LoggedByService, "
+           "CorrelationId, TargetResources=tostring(TargetResources)",
+}
 
 
 def anonimizar(texto: str) -> str:
-    """Quita identificadores, correos e IP. Aun así, revísalo antes de publicar."""
+    """Quita identificadores, correos, dominios e IP. Aun así, revísalo antes de publicar."""
     vistos: dict[str, str] = {}
 
     def guid(m: re.Match) -> str:
@@ -31,7 +37,8 @@ def anonimizar(texto: str) -> str:
         return vistos.setdefault(
             m[0].lower(), f"00000000-0000-0000-0000-{len(vistos) + 1:012d}")
 
-    return _IP.sub("192.0.2.1", _CORREO.sub("persona@ejemplo.com", _GUID.sub(guid, texto)))
+    texto = _CORREO.sub("persona@ejemplo.com", _GUID.sub(guid, texto))
+    return _IP.sub("192.0.2.1", _DOMINIO.sub("ejemplo.onmicrosoft.com", texto))
 
 
 def validar(_args) -> int:
@@ -98,7 +105,7 @@ def capturar(args) -> int:
     ataque, azure = buscar_ataque(args.ataque), Azure()
     ejecucion = json.loads((args.salida / "ejecucion.json").read_text())
     consulta = ev.consulta_rastro(ataque, ejecucion["inicio"], ejecucion["fin"])
-    filas = azure.consultar(f"{consulta.rsplit(chr(10), 1)[0]}\n| project {COLUMNAS}")
+    filas = azure.consultar(f"{consulta.rsplit(chr(10), 1)[0]}\n| project {COLUMNAS[tabla(ataque.regla)]}")
     for fila in filas:
         if fila.get("CallerIpAddress"):
             fila["CallerIpAddress"] = "192.0.2.1"  # también cubre IPv6
@@ -113,7 +120,8 @@ def capturar(args) -> int:
 def barrer(_args) -> int:
     azure = Azure()
     azure.comprobar_laboratorio()
-    restos = sorted({g for a in cargar_ataques() for g in azure.grupos(a.prefijo_grupo)})
+    restos = sorted({g for a in cargar_ataques() if a.prefijo_grupo
+                     for g in azure.grupos(a.prefijo_grupo)})
     for grupo in restos:
         print(f"Borrando {grupo}")
         azure.borrar_grupo(grupo)

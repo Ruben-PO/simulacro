@@ -17,13 +17,14 @@ def ahora() -> str:
 
 
 def tapar_secretos(linea: str) -> str:
-    """Quita los enlaces SAS y los tokens de acceso.
+    """Quita los enlaces SAS, los tokens de acceso y las contraseñas.
 
     Algunos ataques escriben en pantalla lo que han robado, y los registros de
     GitHub Actions de este repositorio son públicos.
     """
     linea = re.sub(r"https?://[^\s\"']+\?[^\s\"']+", "[enlace oculto]", linea)
-    return re.sub(r"\beyJ[\w-]+\.[\w-]+\.[\w-]*", "[token oculto]", linea)
+    linea = re.sub(r"\beyJ[\w-]+\.[\w-]+\.[\w-]*", "[token oculto]", linea)
+    return re.sub(r"(client_secret=|--password\s+)[^\s'\"]+", r"\1[contraseña oculta]", linea)
 
 
 def _stratus(orden: str, id_ataque: str) -> None:

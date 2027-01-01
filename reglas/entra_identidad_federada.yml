@@ -1,0 +1,35 @@
+title: Credencial federada añadida en Entra ID
+id: 0aaac20a-73a3-48a9-aa5c-235e61f5c842
+status: experimental
+description: |
+    Detecta que alguien ha añadido una credencial federada a una aplicación o a
+    una identidad administrada. Con ella, quien controle el emisor externo entra
+    como esa identidad sin contraseña.
+    El registro guarda el emisor (Issuer) y el sujeto (Subject): si no son
+    conocidos, es una puerta trasera.
+references:
+    - https://stratus-red-team.cloud/attack-techniques/entra-id/entra-id.persistence.backdoor-application-fic/
+    - https://dirkjanm.io/persisting-with-federated-credentials-entra-apps-managed-identities/
+author: Ruben-PO
+date: 2027-01-01
+tags:
+    - attack.persistence
+    - attack.t1098.001
+logsource:
+    product: azure
+    service: auditlogs
+detection:
+    # Las identidades administradas aparecen como entidades de servicio.
+    selection:
+        operationName|startswith:
+            - Update application
+            - Update service principal
+        targetResources|contains: '"displayName":"FederatedIdentityCredentials"'
+        result: success
+    # Quitar una credencial deja la misma operación, con la lista nueva vacía.
+    borrado:
+        targetResources|contains: '"newValue":"[]"'
+    condition: selection and not borrado
+falsepositives:
+    - Conectar GitHub Actions, Kubernetes u otro servicio con Azure sin contraseñas
+level: medium

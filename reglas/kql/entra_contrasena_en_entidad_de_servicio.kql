@@ -1,0 +1,3 @@
+AuditLogs
+| extend TargetResources = tostring(TargetResources)
+| where OperationName startswith "Add service principal credentials" and Result =~ "success"

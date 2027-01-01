@@ -1,0 +1,14 @@
+{
+  "origen": "captura real anonimizada",
+  "eventos": [
+    {
+      "TimeGenerated": "2027-01-01T15:01:24.6517817Z",
+      "OperationName": "User has elevated their access to User Access Administrator for their Azure Resources",
+      "Result": "success",
+      "Category": "AzureRBACRoleManagementElevateAccess",
+      "LoggedByService": "Azure RBAC (Elevated Access)",
+      "CorrelationId": "00000000-0000-0000-0000-000000000001",
+      "TargetResources": "[{\"id\":null,\"displayName\":null,\"modifiedProperties\":[],\"administrativeUnits\":[],\"agentType\":\"notAgentic\"}]"
+    }
+  ]
+}

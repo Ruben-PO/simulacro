@@ -1,0 +1,27 @@
+{
+  "origen": "captura real anonimizada",
+  "eventos": [
+    {
+      "TimeGenerated": "2027-01-01T14:45:14.791181Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.STORAGE/STORAGEACCOUNTS/LISTKEYS/ACTION",
+      "ActivityStatusValue": "Start",
+      "ResourceGroup": "STRATUS-RED-TEAM-STORAGE-STORAGE-25D8414A",
+      "CorrelationId": "00000000-0000-0000-0000-000000000001",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/stratus-red-team-storage-storage-25d8414a/providers/microsoft.storage/storageaccounts/stratusredteam25d8414a"
+    },
+    {
+      "TimeGenerated": "2027-01-01T14:45:14.9161842Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.STORAGE/STORAGEACCOUNTS/LISTKEYS/ACTION",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "STRATUS-RED-TEAM-STORAGE-STORAGE-25D8414A",
+      "CorrelationId": "00000000-0000-0000-0000-000000000001",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/stratus-red-team-storage-storage-25d8414a/providers/microsoft.storage/storageaccounts/stratusredteam25d8414a"
+    }
+  ]
+}
