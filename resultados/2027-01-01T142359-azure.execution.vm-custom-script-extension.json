@@ -1,0 +1,11 @@
+{
+  "ataque": "azure.execution.vm-custom-script-extension",
+  "inicio": "2027-01-01T14:23:59.929171+00:00",
+  "fin": "2027-01-01T14:26:07.474974+00:00",
+  "nombre": "Ejecutar código con una extensión",
+  "regla": "Extensión instalada en una máquina virtual",
+  "veredicto": "detectado",
+  "retraso_registro_s": 342,
+  "retraso_alerta_s": 736,
+  "huella_regla": "9882fc083569"
+}

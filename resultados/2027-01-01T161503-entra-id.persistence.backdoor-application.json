@@ -1,0 +1,11 @@
+{
+  "ataque": "entra-id.persistence.backdoor-application",
+  "inicio": "2027-01-01T16:15:03.332684+00:00",
+  "fin": "2027-01-01T16:15:07.761124+00:00",
+  "nombre": "Añadir una contraseña a una aplicación",
+  "regla": "Credencial añadida a una aplicación de Entra ID",
+  "veredicto": "detectado",
+  "retraso_registro_s": 194,
+  "retraso_alerta_s": 540,
+  "huella_regla": "898d208b7021"
+}

@@ -24,6 +24,20 @@ PREFIJOS_PERMITIDOS = ("stratus-", "srt-")
 
 
 @dataclass(frozen=True)
+class Variante:
+    """Otra forma de hacer el mismo daño, que puede esquivar la regla.
+
+    No la lanza Stratus: cada una tiene su propio lanzador en variante.py.
+    """
+    id: str
+    nombre: str
+    operacion: str
+    lanzador: str
+    prefijo_grupo: str | None = None
+    objetivo: str | None = None
+
+
+@dataclass(frozen=True)
 class Ataque:
     id: str
     nombre: str
@@ -32,6 +46,7 @@ class Ataque:
     prefijo_grupo: str | None = None  # los ataques a Entra ID no siempre crean un grupo
     objetivo: str | None = None       # texto que identifica a la víctima en Entra ID
     espera_tras_preparar: int = 0  # segundos
+    variantes: tuple[Variante, ...] = ()
 
 
 def cargar_ataque(ruta: Path) -> Ataque:
@@ -44,17 +59,36 @@ def cargar_ataque(ruta: Path) -> Ataque:
         prefijo_grupo=datos["rastro"].get("prefijo_grupo"),
         objetivo=datos["rastro"].get("objetivo"),
         espera_tras_preparar=datos.get("espera_tras_preparar", 0),
+        variantes=tuple(
+            Variante(
+                id=v["id"], nombre=v["nombre"], lanzador=v["lanzador"],
+                operacion=v["rastro"]["operacion"],
+                prefijo_grupo=v["rastro"].get("prefijo_grupo"),
+                objetivo=v["rastro"].get("objetivo"),
+            )
+            for v in datos.get("variantes", [])
+        ),
     )
     if ataque.id != ruta.stem:
         raise ValueError(f"{ruta.name}: el id «{ataque.id}» no coincide con el archivo")
-    if ataque.prefijo_grupo is not None and not ataque.prefijo_grupo.startswith(PREFIJOS_PERMITIDOS):
-        permitidos = " o ".join(PREFIJOS_PERMITIDOS)
-        raise ValueError(f"{ruta.name}: prefijo_grupo debe empezar por {permitidos}")
+    grupos = [ataque.prefijo_grupo] + [v.prefijo_grupo for v in ataque.variantes]
+    for prefijo in grupos:
+        if prefijo is not None and not prefijo.startswith(PREFIJOS_PERMITIDOS):
+            permitidos = " o ".join(PREFIJOS_PERMITIDOS)
+            raise ValueError(f"{ruta.name}: prefijo_grupo debe empezar por {permitidos}")
     if not ataque.regla.is_file():
         raise ValueError(f"{ruta.name}: no existe la regla {ataque.regla.name}")
     if tabla(ataque.regla) == ACTIVIDAD and ataque.prefijo_grupo is None:
         raise ValueError(f"{ruta.name}: falta prefijo_grupo")
     return ataque
+
+
+def como_ataque(ataque: Ataque, variante: Variante) -> Ataque:
+    """La variante, vista como un ataque: misma regla, otra operación y grupo."""
+    from dataclasses import replace
+    return replace(ataque, id=f"{ataque.id}::{variante.id}", nombre=variante.nombre,
+                   operacion=variante.operacion, prefijo_grupo=variante.prefijo_grupo,
+                   objetivo=variante.objetivo, variantes=())
 
 
 def cargar_ataques() -> list[Ataque]:

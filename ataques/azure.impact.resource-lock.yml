@@ -6,3 +6,13 @@ regla: azure_activity_bloqueo_eliminado.yml
 rastro:
   operacion: MICROSOFT.AUTHORIZATION/LOCKS/DELETE
   prefijo_grupo: stratus-red-team-lock-storage-
+variantes:
+  - id: rebajar
+    nombre: Rebajar el bloqueo de solo lectura a «no borrar»
+    lanzador: rebajar_bloqueo
+    rastro:
+      operacion: MICROSOFT.AUTHORIZATION/LOCKS/WRITE
+      prefijo_grupo: stratus-red-team-lock-variante-
+# Textos del informe para dirección.
+riesgo: Se pierde la protección que impide borrar copias o datos
+accion: Reponer el bloqueo y revisar qué se borró después

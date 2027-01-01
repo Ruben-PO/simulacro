@@ -6,3 +6,6 @@ espera_tras_preparar: 60
 rastro:
   operacion: Update application – Certificates and secrets management
   objetivo: Stratus Red Team sample application
+# Textos del informe para dirección.
+riesgo: El atacante conserva el acceso con la contraseña de una aplicación
+accion: Borrar la credencial y revisar los accesos de la aplicación

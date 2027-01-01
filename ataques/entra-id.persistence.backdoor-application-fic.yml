@@ -8,3 +8,6 @@ rastro:
   operacion: Update application
   objetivo: Stratus Red Team FIC application
   prefijo_grupo: stratus-fic-app-
+# Textos del informe para dirección.
+riesgo: Un tercero puede entrar sin contraseña como una aplicación
+accion: Quitar la confianza añadida y revisar los accesos

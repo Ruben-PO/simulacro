@@ -1,0 +1,11 @@
+{
+  "ataque": "azure.execution.vm-run-command",
+  "inicio": "2027-01-01T14:23:46.308292+00:00",
+  "fin": "2027-01-01T14:25:35.448050+00:00",
+  "nombre": "Ejecutar órdenes en una máquina",
+  "regla": "Orden ejecutada en una máquina virtual desde Azure",
+  "veredicto": "detectado",
+  "retraso_registro_s": 169,
+  "retraso_alerta_s": 750,
+  "huella_regla": "b658de6a77d1"
+}

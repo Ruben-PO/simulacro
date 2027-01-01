@@ -40,7 +40,7 @@ Una variante útil consigue **lo mismo con otra operación**:
 | `disk-export` | Hacer una instantánea del disco y exportar la instantánea |
 | `storage-sas-export` | Un SAS firmado con identidad de usuario, que no pide las claves de la cuenta |
 
-La primera se escapa de la regla actual. Queda documentada como fallo conocido hasta la fase 3.
+La primera se escapa de la regla actual, comprobado el 1 de enero de 2027. No es exactamente el mismo daño: el recurso se puede modificar, pero sigue sin poder borrarse.
 
 ### Correcciones por ataque
 
@@ -99,14 +99,19 @@ La puerta funciona con los diez ataques y `main` está protegida. **Fase 2 cerra
 Lo que enseñaron los ataques a Entra ID (7 a 10):
 
 - La **auditoría de Entra ID se envía con la licencia gratuita**; solo los inicios de sesión piden P1 o P2. El laboratorio envía a Sentinel únicamente `AuditLogs`.
-- Esa auditoría marca sus eventos con el momento en que los procesa, **uno o dos minutos por detrás** de la llamada. El margen de 30 s que vale para Azure Activity dejaba el evento fuera de la ventana; ahora Entra ID usa un margen amplio.
-- El nombre de la operación en la tabla de Sentinel **no es el de la API de Graph**. La contraseña en la entidad de servicio es `Add service principal credentials`, no `Update service principal`.
+- Justo después de activar ese envío **se perdieron eventos**: dos ataques de las 15:02 no llegaron nunca a Sentinel. El veredicto correcto fue «sin conclusión», y hubo que repetirlos.
+- El nombre de la operación del ataque 7 **acaba en un espacio**: comparar el nombre exacto no funciona.
 - Añadir y quitar una credencial comparten operación y ambos llevan el `KeyIdentifier`; la regla distingue la adición porque la credencial pasa de vacía a llena.
 - La auditoría de Entra ID **sí guarda el emisor** de una credencial federada, que Azure Activity no registra (ataque 3).
 
 ### Fase 3: variantes, panel e informe
 
-Sin empezar.
+- [x] Medir la resistencia de una regla con ataques reales
+- [x] Rebajar un bloqueo: **se escapa**. Resistencia de la regla 1: 1 de 2
+- [ ] Decidir si la regla 1 debe cubrirlo: crear un bloqueo legítimo también es `locks/write`, y Azure Activity no siempre permite distinguirlos
+- [ ] `runCommands/write`, instantánea de disco y SAS con identidad de usuario
+- [x] Panel e informe generados desde `resultados/`
+- [x] Un «detectado» caduca si la regla cambia después de la prueba
 
 ## Lo que enseñó el primer ataque real
 

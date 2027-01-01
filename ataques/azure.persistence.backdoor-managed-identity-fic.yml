@@ -10,3 +10,6 @@ espera_tras_preparar: 300
 rastro:
   operacion: MICROSOFT.MANAGEDIDENTITY/USERASSIGNEDIDENTITIES/FEDERATEDIDENTITYCREDENTIALS/WRITE
   prefijo_grupo: stratus-fic-mi-
+# Textos del informe para dirección.
+riesgo: Un tercero puede entrar sin contraseña como una identidad de la empresa
+accion: Quitar la confianza añadida y revisar qué hizo la identidad

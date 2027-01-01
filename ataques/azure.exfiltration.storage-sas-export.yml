@@ -7,3 +7,6 @@ espera_tras_preparar: 60
 rastro:
   operacion: MICROSOFT.STORAGE/STORAGEACCOUNTS/LISTKEYS/ACTION
   prefijo_grupo: stratus-red-team-storage-storage-
+# Textos del informe para dirección.
+riesgo: Con las claves se pueden leer o copiar los datos del almacenamiento
+accion: Renovar las claves y revisar los accesos

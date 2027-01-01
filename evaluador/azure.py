@@ -44,6 +44,16 @@ class Azure:
         return self._tokens[recurso]
 
     def _pedir(self, metodo: str, url: str, recurso: str, cuerpo: dict | None = None) -> dict:
+        try:
+            return self._enviar(metodo, url, recurso, cuerpo)
+        except ErrorAzure as error:
+            if error.codigo != 401:
+                raise
+            # El token caduca durante las esperas largas: se pide otro una vez.
+            self._tokens.pop(recurso, None)
+            return self._enviar(metodo, url, recurso, cuerpo)
+
+    def _enviar(self, metodo: str, url: str, recurso: str, cuerpo: dict | None) -> dict:
         peticion = urllib.request.Request(
             url, method=metodo,
             data=json.dumps(cuerpo).encode() if cuerpo is not None else None,

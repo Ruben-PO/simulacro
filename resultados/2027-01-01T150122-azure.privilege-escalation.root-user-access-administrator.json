@@ -1,0 +1,11 @@
+{
+  "ataque": "azure.privilege-escalation.root-user-access-administrator",
+  "inicio": "2027-01-01T15:01:22.506066+00:00",
+  "fin": "2027-01-01T15:01:24.694969+00:00",
+  "nombre": "Tomar el control de todas las suscripciones",
+  "regla": "Un administrador global ha tomado el control de todas las suscripciones",
+  "veredicto": "detectado",
+  "retraso_registro_s": 167,
+  "retraso_alerta_s": 306,
+  "huella_regla": "aee25c20fbc8"
+}

@@ -5,8 +5,9 @@ import pytest
 from evaluador import ataque as modulo_ataque
 from evaluador import cli
 from evaluador import evaluar as ev
-from evaluador.azure import Azure
-from evaluador.catalogo import a_kql, a_sql, buscar_ataque, cargar_ataque, cargar_ataques
+from evaluador import publicar as pub
+from evaluador.azure import Azure, ErrorAzure
+from evaluador.catalogo import a_kql, a_sql, buscar_ataque, cargar_ataque, cargar_ataques, como_ataque
 from evaluador.cli import anonimizar
 from evaluador.sin_azure import eventos_detectados, falsos_conocidos, validar_ataque
 
@@ -47,24 +48,6 @@ def test_un_campo_sin_mapear_no_se_convierte(tmp_path):
     rota = regla_rota(tmp_path, "operationName:", "campoInventado:")
     with pytest.raises(Exception, match="campoInventado"):
         a_kql(rota)
-
-
-def test_la_ventana_de_entra_es_amplia():
-    """La auditoría de Entra ID llega con retraso: la ventana debe abarcarlo."""
-    from datetime import datetime
-    ataque = buscar_ataque("entra-id.persistence.backdoor-application-fic")
-    q = ev.consulta_rastro(ataque, "2027-01-01T10:00:00+00:00", "2027-01-01T10:00:05+00:00")
-    assert "AuditLogs" in q
-    # Un evento marcado 10 min después del ataque sigue dentro de la ventana.
-    import re
-    hasta = re.search(r"\.\. datetime\(([^)]+)\)", q)[1]
-    assert datetime.fromisoformat(hasta) >= datetime.fromisoformat("2027-01-01T10:10:00+00:00")
-
-
-def test_la_ventana_de_azure_activity_es_estrecha():
-    ataque = buscar_ataque("azure.impact.resource-lock")
-    q = ev.consulta_rastro(ataque, "2027-01-01T10:00:00+00:00", "2027-01-01T10:00:05+00:00")
-    assert "AzureActivity" in q and "10:10:00" not in q
 
 
 def test_detectado_con_tiempos():
@@ -131,7 +114,7 @@ def test_cuerpo_de_la_regla():
     p = ev.cuerpo_regla(ATAQUE)["properties"]
     assert p["severity"] == "Medium" and p["tactics"] == ["Impact"]
     assert p["queryFrequency"] == "PT5M" and p["queryPeriod"] == "PT1H"
-    assert "ingestion_time() > ago(5m)" in p["query"]
+    assert "ingestion_time() > ago(5m) and ingestion_time() <= now()" in p["query"]
 
 
 def test_anonimizar_mantiene_relaciones():
@@ -229,3 +212,56 @@ def test_la_otra_via_de_run_command_tambien_salta():
 def test_no_se_publican_las_contrasenas(linea):
     tapada = modulo_ataque.tapar_secretos(linea)
     assert "aB~8Q" not in tapada and "[contraseña oculta]" in tapada
+
+
+def test_la_limpieza_queda_fuera_de_la_ventana():
+    """Quitar la credencial deja la misma operación 60 s después del ataque."""
+    ataque = buscar_ataque("entra-id.persistence.backdoor-application")
+    consulta = ev.consulta_rastro(ataque, "2027-01-01T10:00:00Z", "2027-01-01T10:00:05Z")
+    assert "datetime(2027-01-01T10:00:35+00:00)" in consulta
+
+
+def test_renueva_el_token_caducado(monkeypatch):
+    azure, intentos = Azure("suscripcion"), []
+    azure._tokens["r"] = "viejo"
+
+    def enviar(*_):
+        intentos.append(azure._tokens.get("r"))
+        if len(intentos) == 1:
+            raise ErrorAzure(401, "caducado")
+        return {"ok": True}
+
+    monkeypatch.setattr(azure, "_enviar", enviar)
+    assert azure._pedir("GET", "u", "r") == {"ok": True}
+    assert intentos == ["viejo", None]
+
+
+def test_resistencia_cuenta_la_variante_que_se_escapa():
+    variante = como_ataque(ATAQUE, ATAQUE.variantes[0])
+    casos = [{"id": "original", "nombre": "a", "ataque": ATAQUE, "ejecucion": EJECUCION},
+             {"id": "rebajar", "nombre": "b", "ataque": variante, "ejecucion": EJECUCION}]
+    horas = iter([0, 10_000])
+    azure = AzureFalso([RASTRO, [alerta(CORR)], RASTRO, []])
+    r = ev.resistencia(azure, ATAQUE, casos, reloj=lambda: next(horas), dormir=lambda _: None)
+    assert r["resistencia"] == 0.5 and "50%" in ev.resumen_resistencia_markdown(r)
+
+
+def test_un_detectado_caduca_si_cambia_la_regla():
+    prueba = {"veredicto": ev.DETECTADO, "huella_regla": "a"}
+    escapa = {"huella_regla": "a", "casos": [{"veredicto": ev.NO_DETECTADO}]}
+    assert pub.estado("a", [prueba], None) == ev.DETECTADO
+    assert pub.estado("a", [prueba], escapa) == pub.HUECO
+    assert pub.estado("b", [prueba], None) == pub.CAMBIADA
+    assert pub.estado("a", [], None) == pub.SIN_PROBAR
+
+
+def test_archivar_no_publica_campos_desconocidos(tmp_path):
+    archivo = pub.archivar({"ataque": ATAQUE.id, "inicio": EJECUCION["inicio"],
+                            "suscripcion": "secreta"}, ATAQUE.regla, tmp_path)
+    assert "secreta" not in archivo.read_text() and "huella_regla" in archivo.read_text()
+
+
+def test_lo_publicado_coincide_con_los_resultados(tmp_path):
+    """Como con el KQL: si alguien edita el panel a mano, la puerta lo rechaza."""
+    for archivo in pub.publicar(tmp_path):
+        assert archivo.read_text() == (pub.RAIZ / "docs" / archivo.name).read_text()

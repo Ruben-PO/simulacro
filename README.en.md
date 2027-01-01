@@ -4,7 +4,7 @@
 
 A fire drill for the cloud: it attacks an Azure lab with real techniques, checks whether the alert fires, and blocks changes that break a detection.
 
-> **Status:** first detection proven with a real attack on 29 December 2026. Phase 1 done, phase 2 under way with 10 of 10 attacks: all ten: one button installs the rule, attacks, checks the alert and cleans up.
+> **Status:** first detection proven with a real attack on 29 December 2026. Phases 1 and 2 done: all 10 planned attacks are detected. One button installs the rule, attacks, checks the alert and cleans up; the five attacks that touch Entra ID are launched by hand.
 
 | Attack | Run | Log delay | Alert delay | Verdict |
 |---|---|---|---|---|
@@ -15,10 +15,14 @@ A fire drill for the cloud: it attacks an Azure lab with real techniques, checks
 | Run commands on a VM | Manual, 1 Jan 2027 | 2.8 min | 12.5 min | Detected |
 | Run code through a VM extension | Manual, 1 Jan 2027 | 5.7 min | 12.3 min | Detected |
 | Generate a link to storage | Manual, 1 Jan 2027 | 7.3 min | 11.9 min | Detected |
-| Add a password to an application | Manual, 1 Jan 2027 | 3.2 min | 9.0 min | Detected |
-| Add a password to a service principal | Manual, 1 Jan 2027 | 4.2 min | 9.0 min | Detected |
-| Backdoor an application (FIC) | Manual, 1 Jan 2027 | 2.4 min | 7.4 min | Detected |
+| Add a password to an application | Manual, 1 Jan 2027 | 3.9 min | 9.0 min | Detected |
+| Add a password to a service principal | Manual, 1 Jan 2027 | 3.5 min | 9.0 min | Detected |
+| Backdoor an application (FIC) | Manual, 1 Jan 2027 | 2.4 min | 12.3 min | Detected |
 | Take over every subscription | Manual, 1 Jan 2027 | 2.8 min | 5.1 min | Detected |
+
+**Variants:** the lock rule catches a deleted lock, but not one downgraded from read-only to "cannot delete". It catches 1 of 2 forms.
+
+The full history, failed attempts included, is in [`resultados/`](resultados/). It feeds the [management report](docs/INFORME.md) and the dashboard (`docs/panel.html`, open it in a browser), both in Spanish.
 
 ## The problem
 

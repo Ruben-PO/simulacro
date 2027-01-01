@@ -9,8 +9,11 @@ from pathlib import Path
 from . import evaluar as ev
 from .ataque import atacar
 from .azure import Azure, ErrorAzure
-from .catalogo import ACTIVIDAD, ENTRA, a_kql, buscar_ataque, cargar_ataques, leer_regla, tabla
+from .catalogo import (ACTIVIDAD, ENTRA, a_kql, buscar_ataque, cargar_ataques,
+                        como_ataque, leer_regla, tabla)
+from .publicar import archivar, publicar
 from .sin_azure import falsos_conocidos, reglas_huerfanas, ruta_kql, validar_ataque
+from .variante import lanzar_variante
 
 CODIGOS = {ev.DETECTADO: 0, ev.NO_DETECTADO: 1, ev.SIN_REGISTRO: 2}
 _GUID = re.compile(r"\b[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}\b", re.I)
@@ -90,6 +93,35 @@ def lanzar(args) -> int:
     return 0
 
 
+def resistencia(args) -> int:
+    ataque, azure = buscar_ataque(args.ataque), Azure()
+    if not ataque.variantes:
+        raise ValueError(f"{ataque.id} no tiene variantes")
+    azure.comprobar_laboratorio()
+    titulo = leer_regla(ataque.regla).title
+    azure.retirar_regla(titulo)
+    azure.instalar_regla(ev.cuerpo_regla(ataque))
+    casos = []
+    try:
+        ej = atacar(ataque)
+        casos.append({"id": "original", "nombre": ataque.nombre, "ataque": ataque,
+                      "ejecucion": {**ej, "ataque": ataque.id}})
+        for v in ataque.variantes:
+            ej = lanzar_variante(azure, v)
+            atq = como_ataque(ataque, v)
+            casos.append({"id": v.id, "nombre": v.nombre, "ataque": atq,
+                          "ejecucion": {**ej, "ataque": atq.id}})
+        resultado = ev.resistencia(azure, ataque, casos, limite_min=args.limite)
+    finally:
+        azure.retirar_regla(titulo)
+    args.salida.mkdir(parents=True, exist_ok=True)
+    (args.salida / "resistencia.json").write_text(
+        json.dumps(resultado, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    (args.salida / "resistencia.md").write_text(ev.resumen_resistencia_markdown(resultado))
+    print(ev.resumen_resistencia_markdown(resultado))
+    return 0
+
+
 def evaluar(args) -> int:
     ataque, azure = buscar_ataque(args.ataque), Azure()
     ejecucion = json.loads((args.salida / "ejecucion.json").read_text())
@@ -117,11 +149,26 @@ def capturar(args) -> int:
     return 0
 
 
+def guardar_resultado(args) -> int:
+    ataque = buscar_ataque(args.ataque)
+    resultado = json.loads(args.archivo.read_text(encoding="utf-8"))
+    if resultado["ataque"] != ataque.id:
+        raise ValueError(f"{args.archivo} es de {resultado['ataque']}, no de {ataque.id}")
+    print(archivar(resultado, ataque.regla))
+    return 0
+
+
+def publicar_todo(_args) -> int:
+    for archivo in publicar():
+        print(archivo)
+    return 0
+
+
 def barrer(_args) -> int:
     azure = Azure()
     azure.comprobar_laboratorio()
-    restos = sorted({g for a in cargar_ataques() if a.prefijo_grupo
-                     for g in azure.grupos(a.prefijo_grupo)})
+    prefijos = {x.prefijo_grupo for a in cargar_ataques() for x in (a, *a.variantes)}
+    restos = sorted({g for p in prefijos if p for g in azure.grupos(p)})
     for grupo in restos:
         print(f"Borrando {grupo}")
         azure.borrar_grupo(grupo)
@@ -148,7 +195,12 @@ def main() -> None:
     orden("atacar", lanzar, "lanza el ataque y limpia sus recursos", True, True)
     e = orden("evaluar", evaluar, "comprueba si saltó la alerta", True, True)
     e.add_argument("--limite", type=int, default=45, help="minutos de espera")
+    r = orden("resistencia", resistencia, "mide cuántas variantes detecta la regla", True, True)
+    r.add_argument("--limite", type=int, default=20, help="minutos de espera")
     orden("capturar", capturar, "guarda los registros del ataque, anonimizados", True, True)
+    g = orden("archivar", guardar_resultado, "añade un resultado al historial público", True)
+    g.add_argument("archivo", type=Path, help="resultado.json o resistencia.json")
+    orden("publicar", publicar_todo, "genera docs/panel.html y docs/INFORME.md")
     orden("retirar", retirar, "quita la regla de Sentinel", True)
     orden("barrer", barrer, "borra los restos de ataques anteriores")
 

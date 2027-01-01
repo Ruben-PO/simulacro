@@ -1,0 +1,11 @@
+{
+  "ataque": "azure.impact.resource-lock",
+  "inicio": "2026-12-29T21:55:26.112479+00:00",
+  "fin": "2026-12-29T21:55:27.298079+00:00",
+  "nombre": "Borrar un bloqueo de recursos",
+  "regla": "Bloqueo de recursos de Azure eliminado",
+  "veredicto": "detectado",
+  "retraso_registro_s": 471,
+  "retraso_alerta_s": 641,
+  "huella_regla": "ede0d618ab79"
+}

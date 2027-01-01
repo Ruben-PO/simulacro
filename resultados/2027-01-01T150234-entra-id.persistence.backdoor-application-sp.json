@@ -1,0 +1,9 @@
+{
+  "ataque": "entra-id.persistence.backdoor-application-sp",
+  "inicio": "2027-01-01T15:02:34.248506+00:00",
+  "fin": "2027-01-01T15:02:38.736641+00:00",
+  "nombre": "Añadir una contraseña a una entidad de servicio",
+  "regla": "Credencial añadida a una entidad de servicio de Entra ID",
+  "veredicto": "sin_registro",
+  "huella_regla": "2680f63c85fb"
+}

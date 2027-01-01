@@ -6,7 +6,7 @@
 
 Un simulacro de incendio para la nube: ataca un laboratorio de Azure con técnicas reales, comprueba si salta la alerta y bloquea los cambios que rompen una detección.
 
-> **Estado:** primera detección comprobada con un ataque real el 29 de diciembre de 2026. Fase 1 terminada, y fase 2 en marcha con 10 de 10 ataques: los diez: un solo botón instala la regla, ataca, comprueba la alerta y limpia.
+> **Estado:** primera detección comprobada con un ataque real el 29 de diciembre de 2026. Fases 1 y 2 terminadas: los 10 ataques del plan están detectados. Un solo botón instala la regla, ataca, comprueba la alerta y limpia; los cinco ataques que tocan Entra ID se lanzan a mano.
 
 | Ataque | Ejecución | El registro tardó | La alerta tardó | Veredicto |
 |---|---|---|---|---|
@@ -17,10 +17,14 @@ Un simulacro de incendio para la nube: ataca un laboratorio de Azure con técnic
 | Ejecutar órdenes en una máquina | A mano, 1 ene 2027 | 2,8 min | 12,5 min | Detectado |
 | Ejecutar código con una extensión | A mano, 1 ene 2027 | 5,7 min | 12,3 min | Detectado |
 | Generar un enlace a un almacenamiento | A mano, 1 ene 2027 | 7,3 min | 11,9 min | Detectado |
-| Añadir una contraseña a una aplicación | A mano, 1 ene 2027 | 3,2 min | 9,0 min | Detectado |
-| Añadir una contraseña a una entidad de servicio | A mano, 1 ene 2027 | 4,2 min | 9,0 min | Detectado |
-| Puerta trasera en una aplicación (FIC) | A mano, 1 ene 2027 | 2,4 min | 7,4 min | Detectado |
+| Añadir una contraseña a una aplicación | A mano, 1 ene 2027 | 3,9 min | 9,0 min | Detectado |
+| Añadir una contraseña a una entidad de servicio | A mano, 1 ene 2027 | 3,5 min | 9,0 min | Detectado |
+| Puerta trasera en una aplicación (FIC) | A mano, 1 ene 2027 | 2,4 min | 12,3 min | Detectado |
 | Tomar el control de todas las suscripciones | A mano, 1 ene 2027 | 2,8 min | 5,1 min | Detectado |
+
+**Variantes:** la regla del bloqueo detecta que se borre, pero no que se rebaje de «solo lectura» a «no borrar». Detecta 1 de 2 formas.
+
+El historial completo, con los intentos fallidos, está en [`resultados/`](resultados/). De ahí salen el [informe para dirección](docs/INFORME.md) y el panel (`docs/panel.html`, se abre en el navegador).
 
 ## El problema
 

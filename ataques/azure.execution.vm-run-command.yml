@@ -4,3 +4,6 @@ regla: azure_activity_orden_en_maquina.yml
 rastro:
   operacion: MICROSOFT.COMPUTE/VIRTUALMACHINES/RUNCOMMAND/ACTION
   prefijo_grupo: srt-vmrc-rg-
+# Textos del informe para dirección.
+riesgo: Alguien ejecuta órdenes en un servidor con el máximo permiso
+accion: Aislar la máquina y revisar la orden ejecutada

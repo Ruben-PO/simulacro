@@ -1,0 +1,25 @@
+{
+  "ataque": "azure.impact.resource-lock",
+  "inicio": "2027-01-01T17:06:00+00:00",
+  "nombre": "Borrar un bloqueo de recursos",
+  "regla": "Bloqueo de recursos de Azure eliminado",
+  "resistencia": 0.5,
+  "detectadas": 1,
+  "lanzadas": 2,
+  "casos": [
+    {
+      "id": "original",
+      "nombre": "Borrar un bloqueo de recursos",
+      "veredicto": "detectado",
+      "retraso_registro_s": 518,
+      "retraso_alerta_s": 966
+    },
+    {
+      "id": "rebajar",
+      "nombre": "Rebajar el bloqueo de solo lectura a «no borrar»",
+      "veredicto": "no_detectado",
+      "retraso_registro_s": 422
+    }
+  ],
+  "huella_regla": "ede0d618ab79"
+}

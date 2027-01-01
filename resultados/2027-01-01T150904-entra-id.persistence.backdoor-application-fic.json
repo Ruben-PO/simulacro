@@ -1,0 +1,11 @@
+{
+  "ataque": "entra-id.persistence.backdoor-application-fic",
+  "inicio": "2027-01-01T15:09:04.643919+00:00",
+  "fin": "2027-01-01T15:09:43.553920+00:00",
+  "nombre": "Dejar una puerta trasera en una aplicación",
+  "regla": "Credencial federada añadida en Entra ID",
+  "veredicto": "detectado",
+  "retraso_registro_s": 144,
+  "retraso_alerta_s": 444,
+  "huella_regla": "67207b6dbef1"
+}

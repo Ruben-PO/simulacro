@@ -17,11 +17,6 @@ SIN_REGISTRO = "sin_registro"      # el registro no llegó: no se puede juzgar l
 
 MARGEN = timedelta(seconds=30)     # diferencia entre relojes
 
-# La auditoría de Entra ID marca sus eventos con el momento en que los procesa,
-# no el de la llamada: puede ir uno o dos minutos por detrás. Como la ventana se
-# calcula una sola vez, un margen corto dejaría el evento fuera para siempre.
-MARGEN_ENTRA_ANTES = timedelta(minutes=2)
-MARGEN_ENTRA_DESPUES = timedelta(minutes=15)
 
 # Azure Activity tarda de 3 a 20 minutos en llegar. Con los 5 minutos por
 # defecto, la regla miraría una ventana que ya ha pasado y no vería nada.
@@ -43,7 +38,9 @@ def cuerpo_regla(ataque: Ataque) -> dict:
         f"{a_kql(ataque.regla)}\n"
         # Se mira una hora atrás, pero cada evento cuenta solo cuando llega:
         # así no se pierden los que tardan ni se repiten las alertas.
-        f"| where ingestion_time() > ago({FRECUENCIA})"
+        # El límite superior evita alertas dobles: Sentinel ejecuta la regla con
+        # el reloj atrasado, y sin él un evento reciente entra en dos ventanas.
+        f"| where ingestion_time() > ago({FRECUENCIA}) and ingestion_time() <= now()"
     )
     return {
         "kind": "Scheduled",
@@ -71,13 +68,11 @@ def _fecha(texto: str) -> datetime:
 
 
 def consulta_rastro(ataque: Ataque, inicio: str, fin: str) -> str:
-    es_entra = tabla(ataque.regla) == ENTRA
-    antes = MARGEN_ENTRA_ANTES if es_entra else MARGEN
-    despues = MARGEN_ENTRA_DESPUES if es_entra else MARGEN
-    desde = (_fecha(inicio) - antes).isoformat()
-    hasta = (_fecha(fin) + despues).isoformat()
+    # Ampliar este margen mezclaría el ataque con su limpieza, que va 60 s después.
+    desde = (_fecha(inicio) - MARGEN).isoformat()
+    hasta = (_fecha(fin) + MARGEN).isoformat()
     momento = f"| where TimeGenerated between (datetime({desde}) .. datetime({hasta}))\n"
-    if es_entra:
+    if tabla(ataque.regla) == ENTRA:
         objetivo = (f"| where tostring(TargetResources) contains '{ataque.objetivo}'\n"
                     if ataque.objetivo else "")
         return (
@@ -141,6 +136,50 @@ def evaluar(azure, ataque: Ataque, ejecucion: dict, limite_min: int = 45,
         if juicio["veredicto"] == DETECTADO or reloj() >= limite:
             return {**ejecucion, "nombre": ataque.nombre, "regla": titulo, **juicio}
         dormir(pausa_s)
+
+
+def resistencia(azure, ataque, casos: list[dict], limite_min: int = 20,
+                pausa_s: int = 60, reloj=time.monotonic, dormir=time.sleep) -> dict:
+    """Evalúa el original y sus variantes a la vez y mide cuántas detecta la regla.
+
+    casos: cada uno {id, nombre, ataque (Ataque), ejecucion}. Se consultan todos
+    en cada ronda, así la espera es la de uno, no la suma.
+    """
+    titulo = leer_regla(ataque.regla).title
+    pendientes = {c["id"]: c for c in casos}
+    hecho: dict[str, dict] = {}
+    limite = reloj() + limite_min * 60
+    while pendientes:
+        for cid, caso in list(pendientes.items()):
+            atq, ej = caso["ataque"], caso["ejecucion"]
+            rastro = azure.consultar(consulta_rastro(atq, ej["inicio"], ej["fin"]))
+            alertas = azure.consultar(consulta_alertas(titulo, ej["inicio"])) if rastro else []
+            juicio = juzgar(rastro, alertas)
+            if juicio["veredicto"] == DETECTADO or reloj() >= limite:
+                hecho[cid] = {"id": cid, "nombre": caso["nombre"], **juicio}
+                del pendientes[cid]
+        if pendientes:
+            dormir(pausa_s)
+    resultados = [hecho[c["id"]] for c in casos]
+    detectadas = sum(r["veredicto"] == DETECTADO for r in resultados)
+    return {
+        "ataque": ataque.id, "inicio": casos[0]["ejecucion"]["inicio"],
+        "nombre": ataque.nombre, "regla": titulo,
+        "resistencia": round(detectadas / len(resultados), 2),
+        "detectadas": detectadas, "lanzadas": len(resultados), "casos": resultados,
+    }
+
+
+def resumen_resistencia_markdown(r: dict) -> str:
+    lineas = [f"## Resistencia: {r['nombre']}", "",
+              f"La regla detecta **{r['detectadas']} de {r['lanzadas']}** formas de "
+              f"conseguir un efecto parecido. Resistencia: **{r['resistencia'] * 100:.0f}%**.",
+              "", "| Forma | Veredicto |", "|---|---|"]
+    icono = {DETECTADO: "✅ Detectada", NO_DETECTADO: "❌ Se escapa",
+             SIN_REGISTRO: "⚠️ Sin conclusión"}
+    for c in r["casos"]:
+        lineas.append(f"| {c['nombre']} | {icono[c['veredicto']]} |")
+    return "\n".join(lineas + [""])
 
 
 def resumen_markdown(r: dict) -> str:

@@ -1,0 +1,11 @@
+{
+  "ataque": "azure.persistence.backdoor-managed-identity-fic",
+  "inicio": "2027-01-01T12:39:57.402599+00:00",
+  "fin": "2027-01-01T12:40:36.205430+00:00",
+  "nombre": "Dejar una puerta trasera en una identidad",
+  "regla": "Credencial federada añadida a una identidad de Azure",
+  "veredicto": "detectado",
+  "retraso_registro_s": 519,
+  "retraso_alerta_s": 740,
+  "huella_regla": "df2bfffd21c8"
+}

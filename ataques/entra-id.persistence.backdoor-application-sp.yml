@@ -6,3 +6,6 @@ espera_tras_preparar: 60
 rastro:
   operacion: Add service principal credentials
   objetivo: Stratus Red Team sample application
+# Textos del informe para dirección.
+riesgo: El atacante conserva el acceso con una credencial poco visible
+accion: Borrar la credencial y revisar los accesos de la aplicación

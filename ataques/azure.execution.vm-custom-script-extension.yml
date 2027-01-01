@@ -4,3 +4,6 @@ regla: azure_activity_extension_en_maquina.yml
 rastro:
   operacion: MICROSOFT.COMPUTE/VIRTUALMACHINES/EXTENSIONS/WRITE
   prefijo_grupo: srt-vmcse-rg-
+# Textos del informe para dirección.
+riesgo: Alguien instala código en un servidor con el máximo permiso
+accion: Aislar la máquina y retirar la extensión

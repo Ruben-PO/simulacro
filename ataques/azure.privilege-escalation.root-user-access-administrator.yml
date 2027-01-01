@@ -4,3 +4,6 @@ regla: entra_acceso_elevado.yml
 # Solo a mano: lo tiene que lanzar un administrador global.
 rastro:
   operacion: User has elevated their access to User Access Administrator
+# Textos del informe para dirección.
+riesgo: Una sola cuenta pasa a controlar los permisos de todas las suscripciones
+accion: Retirar el acceso y comprobar que la cuenta no está robada
