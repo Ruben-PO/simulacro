@@ -6,7 +6,7 @@
 
 Un simulacro de incendio para la nube: ataca un laboratorio de Azure con técnicas reales, comprueba si salta la alerta y bloquea los cambios que rompen una detección.
 
-> **Estado:** primera detección comprobada con un ataque real el 29 de diciembre de 2026. Fases 1 y 2 terminadas: los 10 ataques del plan están detectados. Un solo botón instala la regla, ataca, comprueba la alerta y limpia; los cinco ataques que tocan Entra ID se lanzan a mano.
+> **Estado:** proyecto terminado, con las tres fases cerradas. Los 10 ataques del plan se detectan con un ataque real; un solo botón instala la regla, ataca, comprueba la alerta y limpia (los cinco de Entra ID, a mano). Se prueban además variantes de cada ataque para medir la resistencia de la regla, y de ahí salen un panel y un informe para dirección. Primera detección: 29 de diciembre de 2026.
 
 | Ataque | Ejecución | El registro tardó | La alerta tardó | Veredicto |
 |---|---|---|---|---|
@@ -22,9 +22,7 @@ Un simulacro de incendio para la nube: ataca un laboratorio de Azure con técnic
 | Puerta trasera en una aplicación (FIC) | A mano, 1 ene 2027 | 2,4 min | 12,3 min | Detectado |
 | Tomar el control de todas las suscripciones | A mano, 1 ene 2027 | 2,8 min | 5,1 min | Detectado |
 
-**Variantes.** Cambiando de método para conseguir lo mismo, tres reglas tienen un punto ciego y una no:
-
-Probar con variantes destapó tres puntos ciegos. Dos se cerraron ampliando la regla; el del bloqueo se deja a propósito:
+**Variantes.** Probar cada ataque por otra vía que consigue lo mismo destapó tres puntos ciegos. Dos se cerraron ampliando la regla; el del bloqueo se deja a propósito:
 
 | Regla | Variante probada | Antes | Ahora |
 |---|---|---|---|

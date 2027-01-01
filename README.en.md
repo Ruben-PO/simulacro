@@ -4,7 +4,7 @@
 
 A fire drill for the cloud: it attacks an Azure lab with real techniques, checks whether the alert fires, and blocks changes that break a detection.
 
-> **Status:** first detection proven with a real attack on 29 December 2026. Phases 1 and 2 done: all 10 planned attacks are detected. One button installs the rule, attacks, checks the alert and cleans up; the five attacks that touch Entra ID are launched by hand.
+> **Status:** finished, all three phases done. All 10 planned attacks are detected with a real attack; one button installs the rule, attacks, checks the alert and cleans up (the five Entra ID ones by hand). It also tries variants of each attack to measure a rule's resistance, which feed a dashboard and a management report. First detection: 29 December 2026.
 
 | Attack | Run | Log delay | Alert delay | Verdict |
 |---|---|---|---|---|
@@ -20,9 +20,7 @@ A fire drill for the cloud: it attacks an Azure lab with real techniques, checks
 | Backdoor an application (FIC) | Manual, 1 Jan 2027 | 2.4 min | 12.3 min | Detected |
 | Take over every subscription | Manual, 1 Jan 2027 | 2.8 min | 5.1 min | Detected |
 
-**Variants.** Switching method to achieve the same thing, three rules have a blind spot and one does not:
-
-Testing with variants exposed three blind spots. Two were closed by widening the rule; the lock one is left on purpose:
+**Variants.** Trying each attack by another route that achieves the same thing exposed three blind spots. Two were closed by widening the rule; the lock one is left on purpose:
 
 | Rule | Variant tried | Before | Now |
 |---|---|---|---|

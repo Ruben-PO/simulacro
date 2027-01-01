@@ -155,10 +155,16 @@ def panel(filas: list[dict]) -> str:
         f'<td class="n">{_minutos(p.get("retraso_registro_s"))}</td><td class="n">'
         f'<span class="barra" style="width:{(p.get("retraso_alerta_s") or 0) / mayor * 140:.0f}px"></span>'
         f'{_minutos(p.get("retraso_alerta_s"))}</td></tr>' for f, p in pruebas)
+    # Solo las variantes, no el caso original (ya está en la matriz de arriba).
+    casos_var = [(f, c) for f in filas if f["medida"]
+                 for c in f["medida"]["casos"] if c["id"] != "original"]
     variantes = "".join(
         f'<tr><td>{escape(f["nombre"])}</td><td>{escape(c["nombre"])}</td>'
-        f'<td class="n">{_estado_html(c["veredicto"])}</td></tr>'
-        for f in filas if f["medida"] for c in f["medida"]["casos"])
+        f'<td class="n">{_estado_html(c["veredicto"])}</td></tr>' for f, c in casos_var)
+    pilladas = sum(c["veredicto"] == DETECTADO for _, c in casos_var)
+    resumen_var = (f"De {len(casos_var)} formas distintas de conseguir un efecto parecido, "
+                   f"las reglas detectan {pilladas}." if casos_var
+                   else "Sin medir todavía.")
     bien = sum(f["estado"] in (DETECTADO, HUECO) for f in filas)
     return f"""<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
@@ -167,8 +173,8 @@ def panel(filas: list[dict]) -> str:
 <p class="suave">Cada estado sale del último ataque real contra un laboratorio de Azure.
 Si la regla cambia después, deja de contar hasta repetir el ataque.</p>
 <h2>Técnicas de MITRE ATT&amp;CK</h2><div class="matriz">{"".join(columnas)}</div>
-<h2>Variantes</h2><p class="suave">Otras formas de conseguir un efecto parecido.</p>
-<div class="tabla"><table><thead><tr><th>Ataque</th><th>Forma</th><th>Resultado</th></tr></thead>
+<h2>Variantes</h2><p class="suave">{resumen_var} Una regla resiste si detecta también el ataque hecho de otra forma.</p>
+<div class="tabla"><table><thead><tr><th>Ataque</th><th>Otra forma de hacerlo</th><th>Resultado</th></tr></thead>
 <tbody>{variantes or '<tr><td colspan="3">Sin medir todavía</td></tr>'}</tbody></table></div>
 <h2>Historial</h2><div class="tabla"><table><thead><tr><th>Fecha</th><th>Ataque</th><th>Resultado</th>
 <th>El registro tardó</th><th>La alerta tardó</th></tr></thead><tbody>{historial}</tbody></table></div>
