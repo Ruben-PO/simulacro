@@ -1,0 +1,6 @@
+id: azure.execution.vm-run-command
+nombre: Ejecutar órdenes en una máquina
+regla: azure_activity_orden_en_maquina.yml
+rastro:
+  operacion: MICROSOFT.COMPUTE/VIRTUALMACHINES/RUNCOMMAND/ACTION
+  prefijo_grupo: srt-vmrc-rg-

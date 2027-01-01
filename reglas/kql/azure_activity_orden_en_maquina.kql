@@ -1,0 +1,2 @@
+AzureActivity
+| where (OperationNameValue in~ ("MICROSOFT.COMPUTE/VIRTUALMACHINES/RUNCOMMAND/ACTION", "MICROSOFT.COMPUTE/VIRTUALMACHINES/RUNCOMMANDS/WRITE")) and (ActivityStatusValue in~ ("Success", "Succeeded"))

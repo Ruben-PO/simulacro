@@ -11,6 +11,8 @@ on:
         options:
           - azure.impact.resource-lock
           - azure.exfiltration.disk-export
+          - azure.execution.vm-run-command
+          - azure.execution.vm-custom-script-extension
           # Falta a propósito backdoor-managed-identity-fic: se lanza a mano.
   # Actívalo cuando el botón haya funcionado varias veces seguidas:
   # schedule:

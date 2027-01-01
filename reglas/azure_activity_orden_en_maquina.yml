@@ -1,0 +1,32 @@
+title: Orden ejecutada en una máquina virtual desde Azure
+id: 6c35d1de-491a-453a-b20c-5f5d3204dbde
+status: experimental
+description: |
+    Detecta que alguien ha ejecutado órdenes dentro de una máquina virtual con
+    Run Command. Se ejecutan con los permisos máximos (SYSTEM o root), sin
+    iniciar sesión en la máquina ni tener sus puertos abiertos.
+    Azure ofrece dos vías, runCommand y runCommands, y la regla cubre las dos.
+references:
+    - https://stratus-red-team.cloud/attack-techniques/azure/azure.execution.vm-run-command/
+    - https://learn.microsoft.com/azure/virtual-machines/run-command-overview
+author: Ruben-PO
+date: 2027-01-01
+tags:
+    - attack.execution
+    - attack.t1651
+logsource:
+    product: azure
+    service: activitylogs
+detection:
+    selection:
+        operationName:
+            - MICROSOFT.COMPUTE/VIRTUALMACHINES/RUNCOMMAND/ACTION
+            - MICROSOFT.COMPUTE/VIRTUALMACHINES/RUNCOMMANDS/WRITE
+        resultType:
+            - Success
+            - Succeeded
+    condition: selection
+falsepositives:
+    - Administradores que arreglan una máquina sin conectarse a ella
+    - Automatización que configura máquinas con Run Command
+level: high

@@ -191,3 +191,10 @@ def test_los_falsos_positivos_conocidos_se_cuentan():
     ataque = buscar_ataque("azure.persistence.backdoor-managed-identity-fic")
     assert len(falsos_conocidos(ataque)) == 2
     assert falsos_conocidos(ATAQUE) == []
+
+
+def test_la_otra_via_de_run_command_tambien_salta():
+    regla = buscar_ataque("azure.execution.vm-run-command").regla
+    evento = {"OperationNameValue": "Microsoft.Compute/virtualMachines/runCommands/write",
+              "ActivityStatusValue": "Success"}
+    assert eventos_detectados(a_sql(regla), [evento])

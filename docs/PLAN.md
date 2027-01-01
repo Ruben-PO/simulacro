@@ -49,7 +49,9 @@ La primera se escapa de la regla actual. Queda documentada como fallo conocido h
   - Se lanza solo a mano. La preparación asigna un rol de Entra ID, y dar ese poder a GitHub sería peor que el ataque.
   - Azure Activity no dice en qué emisor se confía. Conectar GitHub con Azure deja el mismo rastro que la puerta trasera: los dos casos de este laboratorio están en `falsos-conocidos.json`, y `validar` los cuenta. No los excluyo por nombre: sería un punto ciego justo en las identidades con más permisos.
   - Stratus escribe en pantalla los tokens robados. El programa los tapa.
-- **5 y 6:** nombres confirmados con `stratus list` 2.39.0. Son las dos que crean una máquina virtual.
+- **5 y 6:** nombres confirmados con `stratus list` 2.39.0. Son las dos que crean una máquina virtual: 0,199 $ por hora en West US, a 1 de enero de 2027.
+- **5, `vm-run-command`:** la regla ya cubre también `runCommands/write`, la variante que puede escaparse. Falta comprobarla con un ataque real en la fase 3.
+- **6, `vm-custom-script-extension`:** Azure Activity no dice el tipo de extensión, solo el nombre, y ese lo elige el atacante. La regla salta con todas.
 - **7 a 9:** la auditoría de Entra ID no pide licencia de pago; los inicios de sesión sí (P1 o P2). La identidad atacante necesitará permisos sobre toda la cuenta de Entra.
 - **10:** la lanza un administrador global. Se hará a mano, sin dar ese permiso a GitHub.
 
@@ -86,6 +88,8 @@ La puerta ya funciona con un ataque. `main` está protegida. Van tres ataques; f
 - [x] 1, `resource-lock`
 - [x] 3, `backdoor-managed-identity-fic`: detectado en 12,3 minutos
 - [x] 4, `disk-export`: detectado en 9,2 minutos
+- [ ] 5, `vm-run-command`: regla y pruebas listas, falta el ataque real
+- [ ] 6, `vm-custom-script-extension`: regla y pruebas listas, falta el ataque real
 
 El 4 se ha adelantado al 2 porque el rastro del 2 (`listKeys`) también lo deja Terraform al crear cualquier almacenamiento, y habrá que tratar esos falsos positivos.
 

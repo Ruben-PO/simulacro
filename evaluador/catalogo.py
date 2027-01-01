@@ -17,9 +17,9 @@ REGLAS = RAIZ / "reglas"
 REGISTROS = RAIZ / "pruebas" / "registros"
 TABLA = "AzureActivity"
 
-# Todo lo que crea Stratus empieza así. Es también el freno del barrido: sin
-# este prefijo, un error en un YAML podría borrar grupos que no son del ataque.
-PREFIJO_OBLIGATORIO = "stratus-"
+# Todo lo que crea Stratus empieza de una de estas formas. Es también el freno
+# del barrido: sin él, un error en un YAML podría borrar grupos ajenos al ataque.
+PREFIJOS_PERMITIDOS = ("stratus-", "srt-")
 
 
 @dataclass(frozen=True)
@@ -44,8 +44,9 @@ def cargar_ataque(ruta: Path) -> Ataque:
     )
     if ataque.id != ruta.stem:
         raise ValueError(f"{ruta.name}: el id «{ataque.id}» no coincide con el archivo")
-    if not ataque.prefijo_grupo.startswith(PREFIJO_OBLIGATORIO):
-        raise ValueError(f"{ruta.name}: prefijo_grupo debe empezar por {PREFIJO_OBLIGATORIO}")
+    if not ataque.prefijo_grupo.startswith(PREFIJOS_PERMITIDOS):
+        permitidos = " o ".join(PREFIJOS_PERMITIDOS)
+        raise ValueError(f"{ruta.name}: prefijo_grupo debe empezar por {permitidos}")
     if not ataque.regla.is_file():
         raise ValueError(f"{ruta.name}: no existe la regla {ataque.regla.name}")
     return ataque

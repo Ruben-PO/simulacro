@@ -1,0 +1,32 @@
+title: Extensión instalada en una máquina virtual
+id: 082e4260-ae3b-4e0e-84de-9236c7af0088
+status: experimental
+description: |
+    Detecta que alguien ha instalado o cambiado una extensión en una máquina
+    virtual. La extensión Custom Script ejecuta cualquier código con los permisos
+    máximos.
+    La regla salta con cualquier extensión, porque la operación es la misma y el
+    nombre lo elige quien la instala: filtrar por él sería fácil de esquivar. Hay
+    que abrir la extensión y mirar su tipo.
+references:
+    - https://stratus-red-team.cloud/attack-techniques/azure/azure.execution.vm-custom-script-extension/
+    - https://learn.microsoft.com/azure/virtual-machines/extensions/custom-script-windows
+author: Ruben-PO
+date: 2027-01-01
+tags:
+    - attack.execution
+    - attack.t1651
+logsource:
+    product: azure
+    service: activitylogs
+detection:
+    selection:
+        operationName: MICROSOFT.COMPUTE/VIRTUALMACHINES/EXTENSIONS/WRITE
+        resultType:
+            - Success
+            - Succeeded
+    condition: selection
+falsepositives:
+    - Agentes de supervisión, copia de seguridad o antivirus, que se instalan como extensiones
+    - Terraform u otra automatización que configura máquinas nuevas
+level: medium

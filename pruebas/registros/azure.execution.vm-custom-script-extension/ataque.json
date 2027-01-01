@@ -1,0 +1,38 @@
+{
+  "origen": "Sintético, a partir de la documentación de Stratus. Pendiente de sustituir por la captura real.",
+  "eventos": [
+    {
+      "TimeGenerated": "2027-01-01T10:00:00Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.COMPUTE/VIRTUALMACHINES/EXTENSIONS/WRITE",
+      "ActivityStatusValue": "Start",
+      "ResourceGroup": "SRT-VMCSE-RG-ABCD",
+      "CorrelationId": "00000000-0000-0000-0000-000000000001",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000009/resourcegroups/srt-vmcse-rg-abcd/providers/microsoft.compute/virtualmachines/srt-vm-vmcse/extensions/customscriptextension-stratusredteam-example"
+    },
+    {
+      "TimeGenerated": "2027-01-01T10:00:00Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.COMPUTE/VIRTUALMACHINES/EXTENSIONS/WRITE",
+      "ActivityStatusValue": "Accept",
+      "ResourceGroup": "SRT-VMCSE-RG-ABCD",
+      "CorrelationId": "00000000-0000-0000-0000-000000000001",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000009/resourcegroups/srt-vmcse-rg-abcd/providers/microsoft.compute/virtualmachines/srt-vm-vmcse/extensions/customscriptextension-stratusredteam-example"
+    },
+    {
+      "TimeGenerated": "2027-01-01T10:00:00Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.COMPUTE/VIRTUALMACHINES/EXTENSIONS/WRITE",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "SRT-VMCSE-RG-ABCD",
+      "CorrelationId": "00000000-0000-0000-0000-000000000001",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000009/resourcegroups/srt-vmcse-rg-abcd/providers/microsoft.compute/virtualmachines/srt-vm-vmcse/extensions/customscriptextension-stratusredteam-example"
+    }
+  ]
+}
