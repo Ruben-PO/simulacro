@@ -93,7 +93,9 @@ class Azure:
         datos = self._pedir("POST", f"{LOGS}/v1/workspaces/{area}/query", LOGS, {"query": kql})
         tabla = datos["tables"][0]
         nombres = [columna["name"] for columna in tabla["columns"]]
-        return [dict(zip(nombres, fila)) for fila in tabla["rows"]]
+        # strict: si una fila no trae tantos valores como columnas, mejor fallar
+        # que emparejar mal los datos en silencio.
+        return [dict(zip(nombres, fila, strict=True)) for fila in tabla["rows"]]
 
     @property
     def _reglas(self) -> str:
