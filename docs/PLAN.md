@@ -45,6 +45,10 @@ La primera se escapa de la regla actual. Queda documentada como fallo conocido h
 ### Correcciones por ataque
 
 - **2, `storage-sas-export`:** generar el SAS no deja rastro en Azure Activity. Lo que se ve es `listKeys`, que muchas herramientas legítimas llaman a diario: tendrá muchos falsos positivos.
+- **3, `backdoor-managed-identity-fic`:**
+  - Se lanza solo a mano. La preparación asigna un rol de Entra ID, y dar ese poder a GitHub sería peor que el ataque.
+  - Azure Activity no dice en qué emisor se confía. Conectar GitHub con Azure deja el mismo rastro que la puerta trasera: los dos casos de este laboratorio están en `falsos-conocidos.json`, y `validar` los cuenta. No los excluyo por nombre: sería un punto ciego justo en las identidades con más permisos.
+  - Stratus escribe en pantalla los tokens robados. El programa los tapa.
 - **5 y 6:** nombres confirmados con `stratus list` 2.39.0. Son las dos que crean una máquina virtual.
 - **7 a 9:** la auditoría de Entra ID no pide licencia de pago; los inicios de sesión sí (P1 o P2). La identidad atacante necesitará permisos sobre toda la cuenta de Entra.
 - **10:** la lanza un administrador global. Se hará a mano, sin dar ese permiso a GitHub.
@@ -80,6 +84,7 @@ La puerta ya funciona con un ataque. `main` está protegida. Van dos ataques; fa
 
 - [x] GitHub rechaza una regla estropeada a propósito: [propuesta 4](https://github.com/Ruben-PO/simulacro/pull/4)
 - [x] 1, `resource-lock`
+- [ ] 3, `backdoor-managed-identity-fic`: regla y pruebas listas, falta el ataque real
 - [x] 4, `disk-export`: detectado en 9,2 minutos
 
 El 4 se ha adelantado al 2 porque el rastro del 2 (`listKeys`) también lo deja Terraform al crear cualquier almacenamiento, y habrá que tratar esos falsos positivos.

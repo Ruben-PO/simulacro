@@ -1,0 +1,71 @@
+{
+  "origen": "Captura real anonimizada (crear identidades), salvo los dos últimos eventos, un borrado y un intento fallido, que son sintéticos.",
+  "eventos": [
+    {
+      "TimeGenerated": "2026-12-29T20:35:20.6828207Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.MANAGEDIDENTITY/USERASSIGNEDIDENTITIES/WRITE",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "RG-SIMULACRO",
+      "CorrelationId": "00000000-0000-0000-0000-000000000001",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/rg-simulacro/providers/microsoft.managedidentity/userassignedidentities/id-simulacro-atacante"
+    },
+    {
+      "TimeGenerated": "2026-12-29T20:35:20.834842Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.MANAGEDIDENTITY/USERASSIGNEDIDENTITIES/WRITE",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "RG-SIMULACRO",
+      "CorrelationId": "00000000-0000-0000-0000-000000000001",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/rg-simulacro/providers/microsoft.managedidentity/userassignedidentities/id-simulacro-evaluador"
+    },
+    {
+      "TimeGenerated": "2026-12-29T20:45:20.5193375Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.MANAGEDIDENTITY/USERASSIGNEDIDENTITIES/WRITE",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "RG-SIMULACRO",
+      "CorrelationId": "00000000-0000-0000-0000-000000000001",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/rg-simulacro/providers/microsoft.managedidentity/userassignedidentities/id-simulacro-atacante"
+    },
+    {
+      "TimeGenerated": "2026-12-29T20:45:21.4937227Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.MANAGEDIDENTITY/USERASSIGNEDIDENTITIES/WRITE",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "RG-SIMULACRO",
+      "CorrelationId": "00000000-0000-0000-0000-000000000001",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/rg-simulacro/providers/microsoft.managedidentity/userassignedidentities/id-simulacro-evaluador"
+    },
+    {
+      "TimeGenerated": "2027-01-01T10:00:00Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.MANAGEDIDENTITY/USERASSIGNEDIDENTITIES/FEDERATEDIDENTITYCREDENTIALS/DELETE",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "STRATUS-FIC-MI-ABCD",
+      "CorrelationId": "00000000-0000-0000-0000-000000000003",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000004/resourcegroups/stratus-fic-mi-abcd/providers/microsoft.managedidentity/userassignedidentities/stratus-victim-mi-abcd/federatedidentitycredentials/stratus-red-team-oidc-fic-abcd"
+    },
+    {
+      "TimeGenerated": "2027-01-01T10:00:00Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.MANAGEDIDENTITY/USERASSIGNEDIDENTITIES/FEDERATEDIDENTITYCREDENTIALS/WRITE",
+      "ActivityStatusValue": "Failure",
+      "ResourceGroup": "STRATUS-FIC-MI-ABCD",
+      "CorrelationId": "00000000-0000-0000-0000-000000000005",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000004/resourcegroups/stratus-fic-mi-abcd/providers/microsoft.managedidentity/userassignedidentities/stratus-victim-mi-abcd/federatedidentitycredentials/stratus-red-team-oidc-fic-abcd"
+    }
+  ]
+}

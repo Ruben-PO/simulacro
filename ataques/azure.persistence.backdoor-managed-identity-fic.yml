@@ -1,0 +1,12 @@
+id: azure.persistence.backdoor-managed-identity-fic
+nombre: Dejar una puerta trasera en una identidad
+regla: azure_activity_identidad_federada.yml
+# Solo a mano: la preparación asigna un rol de Entra ID, y para eso la identidad
+# de GitHub tendría que ser casi administradora de toda la cuenta.
+#
+# Stratus se da permiso para escribir en un almacenamiento y lo usa enseguida,
+# pero Azure tarda unos minutos en aplicarlo.
+espera_tras_preparar: 300
+rastro:
+  operacion: MICROSOFT.MANAGEDIDENTITY/USERASSIGNEDIDENTITIES/FEDERATEDIDENTITYCREDENTIALS/WRITE
+  prefijo_grupo: stratus-fic-mi-

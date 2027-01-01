@@ -1,0 +1,49 @@
+{
+  "origen": "Captura real anonimizada: Terraform conecta GitHub con las dos identidades del laboratorio.",
+  "eventos": [
+    {
+      "TimeGenerated": "2026-12-29T20:35:46.6215556Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.MANAGEDIDENTITY/USERASSIGNEDIDENTITIES/FEDERATEDIDENTITYCREDENTIALS/WRITE",
+      "ActivityStatusValue": "Start",
+      "ResourceGroup": "RG-SIMULACRO",
+      "CorrelationId": "00000000-0000-0000-0000-000000000001",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/rg-simulacro/providers/microsoft.managedidentity/userassignedidentities/id-simulacro-atacante/federatedidentitycredentials/github-atacante"
+    },
+    {
+      "TimeGenerated": "2026-12-29T20:35:46.6799578Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.MANAGEDIDENTITY/USERASSIGNEDIDENTITIES/FEDERATEDIDENTITYCREDENTIALS/WRITE",
+      "ActivityStatusValue": "Start",
+      "ResourceGroup": "RG-SIMULACRO",
+      "CorrelationId": "00000000-0000-0000-0000-000000000001",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/rg-simulacro/providers/microsoft.managedidentity/userassignedidentities/id-simulacro-evaluador/federatedidentitycredentials/github-evaluador"
+    },
+    {
+      "TimeGenerated": "2026-12-29T20:35:47.0080987Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.MANAGEDIDENTITY/USERASSIGNEDIDENTITIES/FEDERATEDIDENTITYCREDENTIALS/WRITE",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "RG-SIMULACRO",
+      "CorrelationId": "00000000-0000-0000-0000-000000000001",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/rg-simulacro/providers/microsoft.managedidentity/userassignedidentities/id-simulacro-evaluador/federatedidentitycredentials/github-evaluador"
+    },
+    {
+      "TimeGenerated": "2026-12-29T20:35:47.0278011Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.MANAGEDIDENTITY/USERASSIGNEDIDENTITIES/FEDERATEDIDENTITYCREDENTIALS/WRITE",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "RG-SIMULACRO",
+      "CorrelationId": "00000000-0000-0000-0000-000000000001",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/rg-simulacro/providers/microsoft.managedidentity/userassignedidentities/id-simulacro-atacante/federatedidentitycredentials/github-atacante"
+    }
+  ]
+}

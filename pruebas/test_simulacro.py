@@ -8,7 +8,7 @@ from evaluador import evaluar as ev
 from evaluador.azure import Azure
 from evaluador.catalogo import a_kql, a_sql, buscar_ataque, cargar_ataque, cargar_ataques
 from evaluador.cli import anonimizar
-from evaluador.sin_azure import eventos_detectados, validar_ataque
+from evaluador.sin_azure import eventos_detectados, falsos_conocidos, validar_ataque
 
 ATAQUE = buscar_ataque("azure.impact.resource-lock")
 CORR = "aaaaaaaa-0000-0000-0000-000000000001"
@@ -170,3 +170,24 @@ def test_no_se_publica_el_enlace_de_descarga(monkeypatch, tmp_path, capsys):
     assert "SAS URL at [enlace oculto]" in salida and "SECRETO" not in salida
     with pytest.raises(modulo_ataque.subprocess.CalledProcessError):
         modulo_ataque._stratus("detonate", "x")
+
+
+def test_no_se_publican_los_tokens_robados():
+    linea = 'az login --federated-token "eyJhbGci.eyJpc3Mi.fir-ma_1" --tenant x'
+    assert modulo_ataque.tapar_secretos(linea) == \
+        'az login --federated-token "[token oculto]" --tenant x'
+
+
+def test_espera_entre_preparar_y_atacar(monkeypatch):
+    pasos = []
+    monkeypatch.setattr(modulo_ataque, "_stratus", lambda orden, _id: pasos.append(orden))
+    monkeypatch.setattr(modulo_ataque.time, "sleep", pasos.append)
+    modulo_ataque.atacar(buscar_ataque("azure.persistence.backdoor-managed-identity-fic"), pausa=60)
+    assert pasos == ["warmup", 300, "detonate", 60, "cleanup"]
+
+
+def test_los_falsos_positivos_conocidos_se_cuentan():
+    """GitHub conectado a Azure deja el mismo rastro que la puerta trasera."""
+    ataque = buscar_ataque("azure.persistence.backdoor-managed-identity-fic")
+    assert len(falsos_conocidos(ataque)) == 2
+    assert falsos_conocidos(ATAQUE) == []

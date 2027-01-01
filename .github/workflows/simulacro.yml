@@ -11,6 +11,7 @@ on:
         options:
           - azure.impact.resource-lock
           - azure.exfiltration.disk-export
+          # Falta a propósito backdoor-managed-identity-fic: se lanza a mano.
   # Actívalo cuando el botón haya funcionado varias veces seguidas:
   # schedule:
   #   - cron: "17 2 * * *"

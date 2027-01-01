@@ -1,0 +1,27 @@
+{
+  "origen": "Sintético, a partir de la documentación de Stratus. Pendiente de sustituir por la captura real.",
+  "eventos": [
+    {
+      "TimeGenerated": "2027-01-01T10:00:00Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.MANAGEDIDENTITY/USERASSIGNEDIDENTITIES/FEDERATEDIDENTITYCREDENTIALS/WRITE",
+      "ActivityStatusValue": "Start",
+      "ResourceGroup": "STRATUS-FIC-MI-ABCD",
+      "CorrelationId": "00000000-0000-0000-0000-000000000001",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/stratus-fic-mi-abcd/providers/microsoft.managedidentity/userassignedidentities/stratus-victim-mi-abcd/federatedidentitycredentials/stratus-red-team-oidc-fic-abcd"
+    },
+    {
+      "TimeGenerated": "2027-01-01T10:00:00Z",
+      "OperationName": "",
+      "OperationNameValue": "MICROSOFT.MANAGEDIDENTITY/USERASSIGNEDIDENTITIES/FEDERATEDIDENTITYCREDENTIALS/WRITE",
+      "ActivityStatusValue": "Success",
+      "ResourceGroup": "STRATUS-FIC-MI-ABCD",
+      "CorrelationId": "00000000-0000-0000-0000-000000000001",
+      "Caller": "persona@ejemplo.com",
+      "CallerIpAddress": "192.0.2.1",
+      "_ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourcegroups/stratus-fic-mi-abcd/providers/microsoft.managedidentity/userassignedidentities/stratus-victim-mi-abcd/federatedidentitycredentials/stratus-red-team-oidc-fic-abcd"
+    }
+  ]
+}

@@ -61,6 +61,15 @@ def validar_ataque(ataque: Ataque) -> list[str]:
     return fallos
 
 
+def falsos_conocidos(ataque: Ataque) -> list[dict]:
+    """Actividad legítima que hace saltar la regla porque el registro no la distingue.
+
+    Se guarda aparte de normal.json para contarla en vez de esconderla.
+    """
+    eventos = _leer(REGISTROS / ataque.id / "falsos-conocidos.json")
+    return eventos_detectados(a_sql(ataque.regla), eventos) if eventos else []
+
+
 def reglas_huerfanas() -> list[str]:
     """Reglas que ningún ataque pone a prueba."""
     probadas = {ataque.regla.name for ataque in cargar_ataques()}

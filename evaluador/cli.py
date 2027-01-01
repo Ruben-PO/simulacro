@@ -10,7 +10,7 @@ from . import evaluar as ev
 from .ataque import atacar
 from .azure import Azure, ErrorAzure
 from .catalogo import a_kql, buscar_ataque, cargar_ataques, leer_regla
-from .sin_azure import reglas_huerfanas, ruta_kql, validar_ataque
+from .sin_azure import falsos_conocidos, reglas_huerfanas, ruta_kql, validar_ataque
 
 CODIGOS = {ev.DETECTADO: 0, ev.NO_DETECTADO: 1, ev.SIN_REGISTRO: 2}
 _GUID = re.compile(r"\b[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}\b", re.I)
@@ -41,6 +41,8 @@ def validar(_args) -> int:
         print(f"{'FALLO' if fallos else 'OK   '} {ataque.id}")
         for fallo in fallos:
             print(f"      - {fallo}")
+        if conocidos := falsos_conocidos(ataque):
+            print(f"      aviso: {len(conocidos)} falsos positivos conocidos")
         malos += bool(fallos)
     for regla in reglas_huerfanas():
         print(f"FALLO {regla}: ningún ataque la pone a prueba")

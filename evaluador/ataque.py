@@ -16,13 +16,14 @@ def ahora() -> str:
     return datetime.now(timezone.utc).isoformat()
 
 
-def tapar_enlaces(linea: str) -> str:
-    """Quita la firma de los enlaces SAS.
+def tapar_secretos(linea: str) -> str:
+    """Quita los enlaces SAS y los tokens de acceso.
 
-    Algunos ataques escriben en pantalla un enlace que da acceso a los datos,
-    y los registros de GitHub Actions de este repositorio son públicos.
+    Algunos ataques escriben en pantalla lo que han robado, y los registros de
+    GitHub Actions de este repositorio son públicos.
     """
-    return re.sub(r"https?://[^\s\"']+\?[^\s\"']+", "[enlace oculto]", linea)
+    linea = re.sub(r"https?://[^\s\"']+\?[^\s\"']+", "[enlace oculto]", linea)
+    return re.sub(r"\beyJ[\w-]+\.[\w-]+\.[\w-]*", "[token oculto]", linea)
 
 
 def _stratus(orden: str, id_ataque: str) -> None:
@@ -30,7 +31,7 @@ def _stratus(orden: str, id_ataque: str) -> None:
     with subprocess.Popen(ejecucion, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                           text=True, errors="replace") as proceso:
         for linea in proceso.stdout:
-            print(tapar_enlaces(linea), end="", flush=True)
+            print(tapar_secretos(linea), end="", flush=True)
     if proceso.returncode:
         raise subprocess.CalledProcessError(proceso.returncode, ejecucion)
 
@@ -39,6 +40,7 @@ def atacar(ataque: Ataque, pausa: int = PAUSA_ANTES_DE_LIMPIAR) -> dict:
     """Prepara, ataca y limpia. La limpieza se hace aunque el ataque falle."""
     try:
         _stratus("warmup", ataque.id)
+        time.sleep(ataque.espera_tras_preparar)
         inicio = ahora()
         _stratus("detonate", ataque.id)
         fin = ahora()

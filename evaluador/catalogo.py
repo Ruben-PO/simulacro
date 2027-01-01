@@ -19,7 +19,7 @@ TABLA = "AzureActivity"
 
 # Todo lo que crea Stratus empieza así. Es también el freno del barrido: sin
 # este prefijo, un error en un YAML podría borrar grupos que no son del ataque.
-PREFIJO_OBLIGATORIO = "stratus-red-team-"
+PREFIJO_OBLIGATORIO = "stratus-"
 
 
 @dataclass(frozen=True)
@@ -29,6 +29,7 @@ class Ataque:
     regla: Path
     operacion: str
     prefijo_grupo: str
+    espera_tras_preparar: int = 0  # segundos
 
 
 def cargar_ataque(ruta: Path) -> Ataque:
@@ -39,6 +40,7 @@ def cargar_ataque(ruta: Path) -> Ataque:
         regla=REGLAS / datos["regla"],
         operacion=datos["rastro"]["operacion"],
         prefijo_grupo=datos["rastro"]["prefijo_grupo"],
+        espera_tras_preparar=datos.get("espera_tras_preparar", 0),
     )
     if ataque.id != ruta.stem:
         raise ValueError(f"{ruta.name}: el id «{ataque.id}» no coincide con el archivo")
