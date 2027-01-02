@@ -5,6 +5,8 @@
 A fire drill for the cloud: it attacks an Azure lab with real techniques, checks whether the alert fires, and blocks changes that break a detection.
 
 > **Status:** finished, all three phases done. All 10 planned attacks are detected with a real attack; one button installs the rule, attacks, checks the alert and cleans up (the five Entra ID ones by hand). Four of them are also tried with a variant, to see whether the rule holds. The results feed a dashboard and a management report. First detection: 29 December 2026.
+>
+> The lab was taken down in January 2027 so no resources were left running, and the button is disabled. It can be rebuilt with the [setup guide](docs/PUESTA-EN-MARCHA.md) (in Spanish). The offline tests still run on every change.
 
 | Attack | Run | Log delay | Alert delay | Verdict |
 |---|---|---|---|---|

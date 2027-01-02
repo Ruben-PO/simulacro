@@ -7,6 +7,8 @@
 Un simulacro de incendio para la nube: ataca un laboratorio de Azure con técnicas reales, comprueba si salta la alerta y bloquea los cambios que rompen una detección.
 
 > **Estado:** proyecto terminado, con las tres fases cerradas. Los 10 ataques del plan se detectan con un ataque real; un solo botón instala la regla, ataca, comprueba la alerta y limpia (los cinco de Entra ID, a mano). En cuatro de ellos se prueba además una variante, para ver si la regla resiste. Los resultados alimentan un panel y un informe para dirección. Primera detección: 29 de diciembre de 2026.
+>
+> El laboratorio se desmontó en enero de 2027 para no dejar recursos encendidos, así que el botón está desactivado. Se puede volver a montar con la [guía](docs/PUESTA-EN-MARCHA.md). Las pruebas sin nube siguen en marcha con cada cambio.
 
 | Ataque | Ejecución | El registro tardó | La alerta tardó | Veredicto |
 |---|---|---|---|---|

@@ -72,7 +72,7 @@ uv run simulacro capturar $A     # registros reales, anonimizados, en salida/ata
 uv run simulacro retirar $A
 ```
 
-Revisa `salida/ataque.json` y ponlo en lugar del registro sintético. Después prueba el botón: *Actions → Simulacro real → Run workflow*.
+Revisa `salida/ataque.json` y ponlo en lugar del registro sintético. Después prueba el botón: *Actions → Simulacro real → Run workflow*. Si está desactivado, pulsa antes *Enable workflow*.
 
 La primera vez, los registros pueden tardar más de lo normal en empezar a llegar. Si sale «sin conclusión», repite `evaluar` más tarde con el mismo archivo de ejecución.
 
